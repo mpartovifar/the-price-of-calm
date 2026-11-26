@@ -54,6 +54,7 @@ from utils import (  # noqa: E402
     analysis,
     config as cfg,
     external,
+    holdout,
     inference,
     ingestion,
     peers,
@@ -1030,6 +1031,48 @@ class TestEvidenciaExterna:
         pd.testing.assert_series_equal(
             ventanas["HM_vs_OMX_bps"], resultados["peer_windows"]["HM_vs_OMX_bps"]
         )
+
+
+# =============================================================================
+# 15. PRUEBA FUERA DE MUESTRA PRE-REGISTRADA
+# =============================================================================
+class TestPreregistro:
+    """
+    El pre-registro debe existir, fijar las mismas pruebas que ejecuta el
+    código, y la muestra de holdout no puede solaparse con la de exploración.
+    """
+
+    def test_el_holdout_empieza_donde_acaba_la_exploracion(self):
+        assert cfg.HOLDOUT_START == cfg.END_DATE
+        assert pd.Timestamp(cfg.HOLDOUT_END) > pd.Timestamp(cfg.HOLDOUT_START)
+
+    def test_el_holdout_vive_en_su_propia_carpeta(self):
+        assert holdout.HOLDOUT_DIR != cfg.RAW_DIR
+        assert holdout.HOLDOUT_DIR.parent == cfg.DATA_DIR
+
+    def test_el_preregistro_fija_las_pruebas_del_codigo(self):
+        texto = (PROJECT_DIR / "PREREGISTRATION.md").read_text(encoding="utf-8")
+        for marca in ("H1a", "H1b", "H2", "H3", "S1", "S2", "S3", "Holm",
+                      cfg.HOLDOUT_START, "v2-preregistered"):
+            assert marca in texto, f"PREREGISTRATION.md no menciona {marca}"
+
+    def test_la_ventana_secundaria_es_el_pico_de_bodas_del_ine(self, resultados):
+        resumen = resultados["season_summary"].loc["Marriages_share_%"]
+        nombres = external.MONTH_NAMES
+        etiqueta = f"{nombres[cfg.SECONDARY_WINDOW[0] - 1]}-{nombres[cfg.SECONDARY_WINDOW[-1] - 1]}"
+        assert resumen["Best_window"] == etiqueta
+
+    def test_la_regla_de_decision(self):
+        familia = pd.DataFrame(
+            {"Test": ["a", "b", "c"], "Estimate": [1.0, 1.0, -1.0],
+             "Unit": ["bps/day"] * 3, "p_Holm": [0.01, 0.2, 0.01],
+             "Significant_after_Holm": [True, False, True]},
+            index=["H1a", "H1b", "H3"],
+        )
+        v = holdout.holdout_verdicts(familia)["Holdout verdict"]
+        assert v["H1a"].startswith("CONFIRMED")
+        assert "not significant" in v["H1b"]
+        assert "wrong direction" in v["H3"]
 
 
 # =============================================================================

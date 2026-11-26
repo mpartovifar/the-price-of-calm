@@ -48,7 +48,13 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from utils import (  # noqa: E402
-    analysis, audit, config as cfg, features, ingestion, robustness, viz,
+    analysis,
+    audit,
+    config as cfg,
+    features,
+    ingestion,
+    robustness,
+    viz,
 )
 
 

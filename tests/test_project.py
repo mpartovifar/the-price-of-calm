@@ -39,17 +39,17 @@ import matplotlib
 matplotlib.use("Agg")   # backend sin ventana: obligatorio en CI y en tests
 
 import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np               # noqa: E402
-import pandas as pd              # noqa: E402
-import pytest                    # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+import pytest  # noqa: E402
 
 # --- Hacer importable el paquete del proyecto --------------------------------
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 SRC_DIR = PROJECT_DIR / "src"
 sys.path.insert(0, str(SRC_DIR))
 
-from utils import analysis, config as cfg, features, ingestion, robustness, viz  # noqa: E402
-import main as pipeline                                             # noqa: E402
+import main as pipeline  # noqa: E402
+from utils import analysis, config as cfg, ingestion, robustness, viz  # noqa: E402
 
 TOLERANCIA = 1e-9
 

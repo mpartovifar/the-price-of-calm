@@ -21,7 +21,6 @@ import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-import numpy as np
 import pandas as pd
 import streamlit as st
 
@@ -30,7 +29,7 @@ import streamlit as st
 SRC_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SRC_DIR))
 
-from utils import analysis, config as cfg, features, viz  # noqa: E402
+from utils import analysis, config as cfg, viz  # noqa: E402
 
 viz.apply_style()   # misma identidad visual que los PNG del informe
 

@@ -232,7 +232,7 @@ def chart1_cumulative_returns(
     )
     ax.legend(
         [h for h, _ in pairs],
-        [l for _, l in pairs],
+        [label for _, label in pairs],
         loc="upper left",
         ncol=2,
         handlelength=1.8,

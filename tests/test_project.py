@@ -55,6 +55,7 @@ from utils import (  # noqa: E402
     config as cfg,
     inference,
     ingestion,
+    peers,
     robustness,
     viz,
 )
@@ -935,6 +936,55 @@ class TestInferencia:
         assert v2.iloc[1]["v2 verdict"].startswith("SUPPORTED")
         assert v2.iloc[2]["v2 verdict"].startswith("NOT ESTABLISHED")
         assert (cfg.TABLES_DIR / "verdicts_v2.md").exists()
+
+
+# =============================================================================
+# 13. CONTROL PAR: H&M, MISMO MODELO, SIN TEMPORADA BBC
+# =============================================================================
+class TestControlPar:
+    """
+    Si el patrón abril-junio de Zara fuera de verdad la temporada española de
+    bodas y comuniones, H&M (mismo modelo, sin temporada BBC) no debería
+    mostrarlo. Lo muestra: el patrón es estacionalidad del sector.
+    """
+
+    def test_los_datos_del_par_estan_completos(self, resultados):
+        r = resultados["peer_returns"]
+        assert list(r.columns) == [cfg.PEER, cfg.PEER_BENCHMARK]
+        assert r.isna().sum().sum() == 0
+        assert len(r) > 900
+
+    def test_el_did_es_la_resta_de_los_dos_diferenciales(self, resultados):
+        r, g, pr = resultados["returns"], resultados["genuine"], resultados["peer_returns"]
+        did = peers.did_spread(r, g, pr)
+        dia = did.index[100]
+        esperado = ((r.loc[dia, cfg.TARGET] - r.loc[dia, cfg.BENCHMARK])
+                    - (pr.loc[dia, cfg.PEER] - pr.loc[dia, cfg.PEER_BENCHMARK]))
+        assert abs(did.loc[dia] - esperado) < TOLERANCIA
+        assert did.index.isin(pr.index).all()
+
+    def test_abril_junio_tambien_es_la_mejor_ventana_de_hm(self, resultados):
+        """Hallazgo: H&M gana a su índice en abril-junio casi igual que Zara."""
+        ventanas = resultados["peer_windows"]
+        assert ventanas.loc["Apr-Jun", "Rank_HM"] == 1
+        assert ventanas.loc["Apr-Jun", "Rank_ITX"] == 1
+        diferencia = (ventanas.loc["Apr-Jun", "ITX_vs_IBEX_bps"]
+                      - ventanas.loc["Apr-Jun", "HM_vs_OMX_bps"])
+        assert abs(diferencia) < 5
+
+    def test_no_hay_componente_especifico_de_espana(self, resultados):
+        fila = resultados["peer_tests"].loc[
+            ("Spain-specific DiD: (ITX-IBEX) - (HM-OMX)", "BBC mean")
+        ]
+        assert fila["p_HAC_one_sided"] > 0.10
+
+    def test_hm_no_tiene_ni_subida_de_q2_ni_pico_de_dividendo(self, resultados):
+        """El pico de volumen ex-dividendo es propio de Inditex, no general."""
+        m = resultados["peer_volume_fit"]
+        assert m.loc["M0: BBC + year effects", "p_HAC_one_sided"] > 0.10
+        assert m.loc["M2: + ex-dividend window", "Dividend_window_uplift_%"] < 25
+        itx = resultados["h3_models"].loc["M2: + ex-dividend window", "Dividend_window_uplift_%"]
+        assert itx > 3 * m.loc["M2: + ex-dividend window", "Dividend_window_uplift_%"]
 
 
 # =============================================================================

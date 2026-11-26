@@ -6,7 +6,7 @@ PIP     := .venv/bin/pip
 RAW_DIR := src/data/raw
 
 .DEFAULT_GOAL := help
-.PHONY: help venv install install-locked analysis download app test lint checksums verify-data lock clean
+.PHONY: help venv install install-locked analysis holdout download app test lint checksums verify-data lock clean
 
 help:  ## Show this list
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-15s %s\n", $$1, $$2}'
@@ -22,6 +22,9 @@ install-locked: venv  ## Install the exact pinned versions (byte-for-byte reprod
 
 analysis:  ## Re-run the full pipeline from the frozen raw CSVs (no network)
 	MPLBACKEND=Agg $(PY) src/main.py --offline
+
+holdout:  ## Run the pre-registered out-of-sample test (PREREGISTRATION.md)
+	MPLBACKEND=Agg $(PY) src/main.py --offline --no-charts --holdout
 
 download:  ## Re-download from Yahoo Finance (changes the raw snapshot!)
 	MPLBACKEND=Agg $(PY) src/main.py

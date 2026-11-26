@@ -53,6 +53,7 @@ from utils import (  # noqa: E402
     config as cfg,
     external,
     features,
+    holdout,
     inference,
     ingestion,
     peers,
@@ -525,9 +526,35 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="Skip chart rendering (tables only).",
     )
+    parser.add_argument(
+        "--holdout",
+        action="store_true",
+        help="Also run the pre-registered out-of-sample test (PREREGISTRATION.md) "
+             "from the frozen CSVs in src/data/holdout.",
+    )
+    parser.add_argument(
+        "--download-holdout",
+        action="store_true",
+        help="Download the holdout data into src/data/holdout first (implies --holdout).",
+    )
     return parser.parse_args(argv)
+
+
+def run_holdout_section(results: dict[str, object], download: bool = False) -> dict:
+    """STEP F: the pre-registered out-of-sample test, printed and saved."""
+    audit.banner("STEP F | PRE-REGISTERED OUT-OF-SAMPLE TEST (PREREGISTRATION.md)")
+    out = holdout.run_holdout(download=download,
+                              explore_per_season=results["per_season"])
+    show(out["n_sessions"], "F.0 Holdout sample")
+    show(out["verdicts"], "F.1 Pre-registered verdicts")
+    show(out["secondary"], "F.2 Secondary tests (not in the Holm family)")
+    show(out["per_season"], "F.3 Holdout season by season")
+    show(out["pooled"], "F.4 Season-level tests, exploration + holdout")
+    return out
 
 
 if __name__ == "__main__":
     args = parse_args()
-    run(offline=args.offline, charts=not args.no_charts)
+    results = run(offline=args.offline, charts=not args.no_charts)
+    if args.holdout or args.download_holdout:
+        run_holdout_section(results, download=args.download_holdout)

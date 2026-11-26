@@ -59,6 +59,17 @@ VOLUME_TICKERS: list[str] = [TARGET, COMPETITOR]
 START_DATE: str = "2021-01-01"
 END_DATE: str = "2024-11-01"
 
+# Out-of-sample holdout (src/utils/holdout.py, PREREGISTRATION.md). Starts
+# where the exploration sample ends and covers the 2025 and 2026 BBC seasons,
+# both in the Temu era. Its prices are downloaded into their own folder ONLY
+# after the pre-registration commit, so the exploration snapshot is never
+# touched and the order can be checked in the git history.
+HOLDOUT_START: str = "2024-11-01"
+HOLDOUT_END: str = "2026-11-01"
+# Secondary window for the holdout: the INE wedding peak (May-Jul), chosen
+# from official marriage statistics, NOT from any price series.
+SECONDARY_WINDOW: tuple[int, int, int] = (5, 6, 7)
+
 # -----------------------------------------------------------------------------
 # 4. THE CULTURAL EVENT WINDOW  ("La Temporada de BBC")
 # -----------------------------------------------------------------------------

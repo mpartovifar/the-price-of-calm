@@ -85,7 +85,7 @@ my-eda-project/
 ├── Makefile                   # common tasks: `make help`
 ├── ruff.toml                  # lint rules
 ├── tests/
-│   └── test_project.py          # 113 verification tests
+│   └── test_project.py          # 118 verification tests
 ├── presentation/                # the presentation deliverable
 └── src/
     ├── main.py                  # end-to-end pipeline (CLI)
@@ -104,6 +104,7 @@ my-eda-project/
         ├── analysis.py          # H1 / H2 / H3 tables and tests
         ├── robustness.py        # placebo windows, per-season, bootstrap CI
         ├── inference.py         # v2: HAC errors, calendar controls, power, Holm
+        ├── peers.py             # H&M as a same-model control group
         └── viz.py               # the four 300-DPI charts
 └── reports/
     ├── figures/                 # 4 PNGs at 300 DPI for the presentation
@@ -141,7 +142,7 @@ streamlit run src/app.py
 # 4. The report
 jupyter lab src/memoria.ipynb
 
-# 5. Verify everything works (113 tests, ~50 s)
+# 5. Verify everything works (118 tests, ~50 s)
 python -m pytest tests/ -v
 ```
 
@@ -174,11 +175,11 @@ Two moments prepared for the defence:
 python -m pytest tests/ -v
 ```
 
-**113 tests** in [`tests/test_project.py`](tests/test_project.py), no network
-required. Twelve blocks: repo structure, ingestion, **data hygiene**, feature
+**118 tests** in [`tests/test_project.py`](tests/test_project.py), no network
+required. Thirteen blocks: repo structure, ingestion, **data hygiene**, feature
 engineering, statistics, **the three hypothesis verdicts**, charts, dashboard,
-notebooks, documentation links, **robustness of the BBC window** and the
-**v2 inference re-test**.
+notebooks, documentation links, **robustness of the BBC window**, the
+**v2 inference re-test** and the **H&M peer control**.
 
 The most valuable ones pin the conclusions down: if the data ever stopped
 supporting what the report and the slides claim, the tests say so **before**
@@ -248,6 +249,27 @@ at the volume profile, so
 shows every width from 0 to ±15: the narrower the window, the more uplift is
 left (+21% at ±5, still significant), which is why the verdict is "not
 established" rather than "rejected".
+
+## Peer control: does H&M have a "BBC season" too?
+
+H&M runs the same fast-fashion model and the same spring/summer collection
+cycle as Inditex, but Sweden has no wedding-and-communion season. If Zara's
+Apr–Jun excess were really the BBC season, H&M should not show it
+([`src/utils/peers.py`](src/utils/peers.py), tables `reports/tables/peer_*.md`):
+
+* **H&M beats the OMX Stockholm 30 in Apr–Jun by +13.3 bps/day** — almost
+  exactly Zara's +13.5 bps/day over the IBEX — and Apr–Jun is H&M's best
+  window of the 12 as well.
+* **No Spain-specific component.** The difference-in-differences
+  (ITX − IBEX) − (HM − OMX) in Apr–Jun is −1.5 bps/day (p=0.55). Madrid and
+  Stockholm close at the same time, so the two spreads are synchronous.
+* **H&M's volume shows no Q2 buildup and no ex-dividend spike** (+7% in its
+  dividend window vs +96% for Inditex). The ex-dividend volume effect that
+  explains most of H3 is specific to Inditex, not a general mechanism.
+
+**Reading:** the spring outperformance is consistent with fashion-sector
+seasonality, which Zara shares with its closest peer. There is no evidence that
+the Spanish BBC season adds anything on top of it.
 
 ---
 

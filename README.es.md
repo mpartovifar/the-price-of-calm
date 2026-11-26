@@ -86,7 +86,7 @@ my-eda-project/
 ├── Makefile                   # tareas habituales: `make help`
 ├── ruff.toml                  # reglas de lint
 ├── tests/
-│   └── test_project.py          # 113 tests de verificación
+│   └── test_project.py          # 118 tests de verificación
 ├── presentation/                # el entregable de presentación
 └── src/
     ├── main.py                  # pipeline end-to-end (CLI)
@@ -105,6 +105,7 @@ my-eda-project/
         ├── analysis.py          # tablas y tests de H1 / H2 / H3
         ├── robustness.py        # ventanas placebo, por temporada, IC bootstrap
         ├── inference.py         # v2: errores HAC, controles de calendario, potencia, Holm
+        ├── peers.py             # H&M como grupo de control del mismo modelo
         └── viz.py               # los 4 gráficos a 300 DPI
 └── reports/
     ├── figures/                 # 4 PNG a 300 DPI para la presentación
@@ -137,7 +138,7 @@ streamlit run src/app.py
 # 4. Memoria
 jupyter lab src/memoria.ipynb
 
-# 5. Verificar que todo funciona (113 tests, ~50 s)
+# 5. Verificar que todo funciona (118 tests, ~50 s)
 python -m pytest tests/ -v
 ```
 
@@ -170,11 +171,12 @@ Dos momentos preparados para la defensa:
 python -m pytest tests/ -v
 ```
 
-**113 tests** en [`tests/test_project.py`](tests/test_project.py), sin necesidad
-de conexión. Cubren doce bloques: estructura del repositorio, ingesta,
+**118 tests** en [`tests/test_project.py`](tests/test_project.py), sin necesidad
+de conexión. Cubren trece bloques: estructura del repositorio, ingesta,
 **higiene de datos**, feature engineering, análisis estadístico, **los
 veredictos de las tres hipótesis**, gráficos, dashboard, notebooks, enlaces de
-la documentación, **robustez de la ventana BBC** y la **inferencia v2**.
+la documentación, **robustez de la ventana BBC**, la **inferencia v2** y el
+**control par con H&M**.
 
 Los más valiosos son los que blindan las conclusiones: si algún día los datos
 dejaran de respaldar lo que dicen la memoria y la presentación, los tests
@@ -245,6 +247,30 @@ La ventana de ±10 sesiones se eligió tras ver el perfil de volumen, por eso
 muestra todos los anchos de 0 a ±15: cuanto más estrecha la ventana, más
 aumento queda (+21% con ±5, aún significativo), y por eso el veredicto es "no
 demostrada" y no "rechazada".
+
+## Control par: ¿tiene H&M también "temporada BBC"?
+
+H&M tiene el mismo modelo de moda rápida y el mismo ciclo de colección
+primavera/verano que Inditex, pero Suecia no tiene temporada de bodas y
+comuniones. Si el exceso de Zara en abril–junio fuera de verdad la temporada
+BBC, H&M no debería mostrarlo
+([`src/utils/peers.py`](src/utils/peers.py), tablas `reports/tables/peer_*.md`):
+
+* **H&M bate al OMX Stockholm 30 en abril–junio por +13,3 pb/día** — casi
+  exactamente los +13,5 pb/día de Zara sobre el IBEX — y abril–junio es
+  también la mejor de sus 12 ventanas.
+* **Sin componente específico de España.** La diferencia en diferencias
+  (ITX − IBEX) − (HM − OMX) en abril–junio es −1,5 pb/día (p=0,55). Madrid y
+  Estocolmo cierran a la misma hora, así que los dos diferenciales son
+  síncronos.
+* **El volumen de H&M no repunta en Q2 ni tiene pico ex-dividendo** (+7% en
+  su ventana de dividendo frente a +96% en Inditex). El efecto de volumen
+  ex-dividendo que explica la mayor parte de H3 es propio de Inditex, no un
+  mecanismo general.
+
+**Lectura:** la mejor rentabilidad de primavera es compatible con la
+estacionalidad del sector moda, que Zara comparte con su competidor más
+cercano. No hay evidencia de que la temporada BBC española añada nada encima.
 
 ---
 

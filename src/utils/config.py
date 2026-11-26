@@ -70,6 +70,16 @@ BBC_MONTHS: tuple[int, int, int] = (4, 5, 6)
 BBC_LABEL: str = "BBC Season (Weddings/Communions)"
 OFF_LABEL: str = "Off-Season"
 
+# Temu's first market launch (United States). It reached Spain in 2023, so
+# every BBC season that starts before this date is NOT a Zara-vs-Temu test:
+# PDD was still essentially Pinduoduo, a domestic Chinese marketplace.
+TEMU_LAUNCH_DATE: str = "2022-09-01"
+
+# Robustness checks (src/utils/robustness.py).
+BOOTSTRAP_BLOCK_DAYS: int = 10     # ~two trading weeks: keeps vol clustering
+BOOTSTRAP_REPS: int = 5000
+RANDOM_SEED: int = 42              # fixed so every re-run prints the same CI
+
 TRADING_DAYS_PER_YEAR: int = 252   # annualisation constant for vol and returns
 
 # Threshold used to count "extreme negative-return days" in H2.

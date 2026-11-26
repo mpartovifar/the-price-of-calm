@@ -47,7 +47,9 @@ import pandas as pd
 # module, or imported from a notebook in src/notebooks/.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from utils import analysis, audit, config as cfg, features, ingestion, viz  # noqa: E402
+from utils import (  # noqa: E402
+    analysis, audit, config as cfg, features, ingestion, robustness, viz,
+)
 
 
 # =============================================================================
@@ -189,6 +191,32 @@ def run(offline: bool = False, charts: bool = True) -> dict[str, object]:
     analysis.to_markdown(corr_delta, "synthesis_corr_delta.md",
                          "Correlation difference")
 
+    # ------------------------------------------------------- ROBUSTNESS -----
+    print("\n### ROBUSTNESS | IS THE BBC WINDOW ACTUALLY SPECIAL? "
+          "(placebo windows, per-season, Temu era, block bootstrap)")
+    placebo = robustness.placebo_windows(returns, volume)
+    placebo_summary = robustness.placebo_summary(placebo)
+    per_season = robustness.per_season_table(returns, volume)
+    era = robustness.era_summary(per_season)
+    alpha_ci = robustness.bootstrap_alpha_ci(returns)
+
+    show(placebo, "R.1 Same statistics on all 12 rolling three-month windows")
+    show(placebo_summary, "R.2 Where Apr-Jun ranks among the 12 windows")
+    show(per_season, "R.3 Season by season")
+    show(era, "R.4 Seasons won, before vs after Temu's launch")
+    show(alpha_ci, "R.5 Block-bootstrap 95% CI for BBC-season alpha")
+
+    analysis.to_markdown(placebo, "robustness_placebo_windows.md",
+                         "Robustness - placebo windows")
+    analysis.to_markdown(placebo_summary, "robustness_placebo_summary.md",
+                         "Robustness - BBC window rank among placebo windows")
+    analysis.to_markdown(per_season, "robustness_per_season.md",
+                         "Robustness - season by season")
+    analysis.to_markdown(era, "robustness_temu_era.md",
+                         "Robustness - before vs after Temu's launch")
+    analysis.to_markdown(alpha_ci, "robustness_bootstrap_ci.md",
+                         "Robustness - block-bootstrap CI for BBC alpha")
+
     # =========================================================================
     # STEP D - VISUALISATION
     # =========================================================================
@@ -261,6 +289,11 @@ def run(offline: bool = False, charts: bool = True) -> dict[str, object]:
         "corr_season": corr_season,
         "corr_off": corr_off,
         "corr_delta": corr_delta,
+        "placebo": placebo,
+        "placebo_summary": placebo_summary,
+        "per_season": per_season,
+        "era": era,
+        "alpha_ci": alpha_ci,
         "verdicts": verdicts,
         "ledger": ledger,
         "figures": figures,

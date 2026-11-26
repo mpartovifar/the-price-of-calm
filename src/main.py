@@ -51,6 +51,7 @@ from utils import (  # noqa: E402
     analysis,
     audit,
     config as cfg,
+    external,
     features,
     inference,
     ingestion,
@@ -290,6 +291,27 @@ def run(offline: bool = False, charts: bool = True) -> dict[str, object]:
     ):
         analysis.to_markdown(frame, filename, title)
 
+    # -------------------------------------------------- EXTERNAL EVIDENCE -----
+    print("\n### EXTERNAL EVIDENCE | DOES THE REAL ECONOMY HAVE A BBC SEASON? (INE)")
+    marriages, retail = external.load_external(refresh=not offline)
+    season_monthly = external.monthly_table(marriages, retail)
+    season_windows = external.window_ranking(season_monthly, peer_windows, h3_placebo_ctl)
+    season_summary = external.window_summary(season_windows)
+
+    show(season_monthly, "E.1 Share of the year's weddings and clothing sales, by month")
+    show(season_windows, "E.2 Every three-month window, real economy next to markets")
+    show(season_summary, "E.3 Where Apr-Jun ranks, by whose data")
+
+    for frame, filename, title in (
+        (season_monthly, "external_monthly_profile.md",
+         "External evidence - INE weddings and clothing sales by month"),
+        (season_windows, "external_window_ranking.md",
+         "External evidence - every three-month window ranked"),
+        (season_summary, "external_window_summary.md",
+         "External evidence - where Apr-Jun ranks"),
+    ):
+        analysis.to_markdown(frame, filename, title)
+
     # =========================================================================
     # STEP D - VISUALISATION
     # =========================================================================
@@ -391,6 +413,9 @@ def run(offline: bool = False, charts: bool = True) -> dict[str, object]:
         "peer_windows": peer_windows,
         "peer_seasons": peer_seasons,
         "peer_volume_fit": peer_volume_fit,
+        "season_monthly": season_monthly,
+        "season_windows": season_windows,
+        "season_summary": season_summary,
         "ledger": ledger,
         "figures": figures,
     }

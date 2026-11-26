@@ -11,6 +11,7 @@ Reusable building blocks of the Zara vs Temu EDA.
     robustness  placebo windows, per-season, CI (STEP C-bis)
     inference   HAC, calendar controls, Holm    (STEP C-ter)
     peers       H&M as a same-model control     (STEP C-quater)
+    external    INE weddings and clothing sales (STEP C-quinquies)
     viz         the four 300-DPI charts         (STEP D)
 
 The package deliberately contains NO analysis logic of its own: `main.py`
@@ -22,6 +23,7 @@ from . import (  # noqa: F401
     analysis,
     audit,
     config,
+    external,
     features,
     inference,
     ingestion,
@@ -30,4 +32,4 @@ from . import (  # noqa: F401
     viz,
 )
 
-__all__ = ["config", "audit", "ingestion", "features", "analysis", "robustness", "inference", "peers", "viz"]
+__all__ = ["config", "audit", "ingestion", "features", "analysis", "robustness", "inference", "peers", "external", "viz"]

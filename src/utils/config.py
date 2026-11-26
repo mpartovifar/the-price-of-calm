@@ -82,6 +82,14 @@ PEER_LABELS: dict[str, str] = {
     PEER_BENCHMARK: "OMX Stockholm 30",
 }
 
+# Real-economy evidence for the season (src/utils/external.py), from INE's
+# public API (servicios.ine.es/wstempus). Monthly, not seasonally adjusted.
+INE_TABLE_MARRIAGES: int = 77171   # Matrimonios por CCAA, mes y forma de celebración
+INE_TABLE_RETAIL: int = 59787      # ICM especiales agregados: Equipo personal (4751+4771+4772)
+INE_RETAIL_SERIES: str = "Equipo personal (4751+4771+4772). Índice."
+# Pandemic years distort both series (weddings postponed, shops closed).
+EXTERNAL_EXCLUDE_YEARS: tuple[int, ...] = (2020, 2021)
+
 # Temu's first market launch (United States). It reached Spain in 2023, so
 # every BBC season that starts before this date is NOT a Zara-vs-Temu test:
 # PDD was still essentially Pinduoduo, a domestic Chinese marketplace.

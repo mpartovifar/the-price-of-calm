@@ -77,7 +77,7 @@ my-eda-project/
 ├── SETUP.md / SETUP.en.md       # step-by-step install guide (ES / EN)
 ├── requirements.txt
 ├── tests/
-│   └── test_project.py          # 85 verification tests
+│   └── test_project.py          # 97 verification tests
 ├── presentation/                # the presentation deliverable
 └── src/
     ├── main.py                  # end-to-end pipeline (CLI)
@@ -94,6 +94,7 @@ my-eda-project/
         ├── ingestion.py         # download, cache, calendar alignment
         ├── features.py          # returns, base 100, event mask
         ├── analysis.py          # H1 / H2 / H3 tables and tests
+        ├── robustness.py        # placebo windows, per-season, bootstrap CI
         └── viz.py               # the four 300-DPI charts
 └── reports/
     ├── figures/                 # 4 PNGs at 300 DPI for the presentation
@@ -131,7 +132,7 @@ streamlit run src/app.py
 # 4. The report
 jupyter lab src/memoria.ipynb
 
-# 5. Verify everything works (85 tests, ~50 s)
+# 5. Verify everything works (97 tests, ~50 s)
 python -m pytest tests/ -v
 ```
 
@@ -162,14 +163,45 @@ Two moments prepared for the defence:
 python -m pytest tests/ -v
 ```
 
-**85 tests** in [`tests/test_project.py`](tests/test_project.py), no network
-required. Ten blocks: repo structure, ingestion, **data hygiene**, feature
+**97 tests** in [`tests/test_project.py`](tests/test_project.py), no network
+required. Eleven blocks: repo structure, ingestion, **data hygiene**, feature
 engineering, statistics, **the three hypothesis verdicts**, charts, dashboard,
-notebooks and documentation links.
+notebooks, documentation links and **robustness of the BBC window**.
 
 The most valuable ones pin the conclusions down: if the data ever stopped
 supporting what the report and the slides claim, the tests say so **before**
 the defence rather than during it.
+
+---
+
+## Robustness: is the BBC window actually special?
+
+The window was fixed to April–June from cultural knowledge, not derived from
+market data. That is an assumption, so it gets tested
+([`src/utils/robustness.py`](src/utils/robustness.py), tables
+`reports/tables/robustness_*.md`):
+
+* **Placebo windows.** The same statistics are run on all 12 rolling
+  three-month windows of the calendar. Against the IBEX, Apr–Jun is the
+  **best of the 12** (+13.5 bps/day). That is consistent with a seasonal effect,
+  but the honest permutation p-value is 1/12 ≈ 0.08: with month-level
+  structure, the choice of window alone cannot be shown significant at 5%.
+  Against PDD, Apr–Jun ranks **11th of 12**.
+* **Volume peaks earlier than the weddings.** Inditex's largest volume uplift
+  is in **Mar–May** (+52%), not Apr–Jun (+39%). March is when Inditex reports
+  full-year results, so H3's "Q2 buildup" may be partly a corporate-calendar
+  effect rather than a wedding-season one.
+* **Season by season.** Zara beat the IBEX in **4 of 4** seasons, but beat PDD
+  in only **2 of 4**, and the pooled result is dominated by a single season: PDD out-ran Zara by ~43 points in spring 2022.
+* **Temu era.** Temu launched in September 2022, so only the 2023 and 2024
+  seasons are a real Zara-vs-Temu test, and they split 1–1.
+* **Block bootstrap.** Within-season returns are autocorrelated, so a circular
+  block bootstrap (10-day blocks, 5,000 reps) gives a more honest 95% interval
+  for the BBC-season alpha than the t-test.
+
+Next steps: validate the window with external data (INE monthly marriage
+statistics, Google Trends for *vestido invitada*) and control for Inditex
+results and ex-dividend dates.
 
 ---
 
@@ -224,6 +256,6 @@ Correlation is not causation: we measured that the pattern exists, not that
 weddings cause it. PDD is an imperfect proxy for Shein (it includes Pinduoduo,
 which does not compete with Zara). Series are in local currency — converting to
 a single currency would have blended EUR/USD volatility into PDD's risk
-profile. There are only 4 BBC seasons in the window, and the period covers both
+profile. There are only 4 BBC seasons in the window (only 2 of them after Temu's launch), and the period covers both
 the post-COVID reopening and the 2022 inflation shock. Section 8.3 of the
 report develops this.

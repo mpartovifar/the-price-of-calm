@@ -77,7 +77,7 @@ my-eda-project/
 ├── SETUP.md / SETUP.en.md       # guía de instalación paso a paso (ES / EN)
 ├── requirements.txt
 ├── tests/
-│   └── test_project.py          # 85 tests de verificación
+│   └── test_project.py          # 97 tests de verificación
 ├── presentation/                # el entregable de presentación
 └── src/
     ├── main.py                  # pipeline end-to-end (CLI)
@@ -94,6 +94,7 @@ my-eda-project/
         ├── ingestion.py         # descarga, caché, alineación de calendarios
         ├── features.py          # retornos, base 100, máscara de evento
         ├── analysis.py          # tablas y tests de H1 / H2 / H3
+        ├── robustness.py        # ventanas placebo, por temporada, IC bootstrap
         └── viz.py               # los 4 gráficos a 300 DPI
 └── reports/
     ├── figures/                 # 4 PNG a 300 DPI para la presentación
@@ -126,7 +127,7 @@ streamlit run src/app.py
 # 4. Memoria
 jupyter lab src/memoria.ipynb
 
-# 5. Verificar que todo funciona (85 tests, ~50 s)
+# 5. Verificar que todo funciona (97 tests, ~50 s)
 python -m pytest tests/ -v
 ```
 
@@ -157,15 +158,47 @@ Dos momentos preparados para la defensa:
 python -m pytest tests/ -v
 ```
 
-**85 tests** en [`tests/test_project.py`](tests/test_project.py), sin necesidad
-de conexión. Cubren diez bloques: estructura del repositorio, ingesta,
+**97 tests** en [`tests/test_project.py`](tests/test_project.py), sin necesidad
+de conexión. Cubren once bloques: estructura del repositorio, ingesta,
 **higiene de datos**, feature engineering, análisis estadístico, **los
-veredictos de las tres hipótesis**, gráficos, dashboard, notebooks y enlaces de
-la documentación.
+veredictos de las tres hipótesis**, gráficos, dashboard, notebooks, enlaces de
+la documentación y **robustez de la ventana BBC**.
 
 Los más valiosos son los que blindan las conclusiones: si algún día los datos
 dejaran de respaldar lo que dicen la memoria y la presentación, los tests
 avisan **antes** de la defensa, no durante.
+
+---
+
+## Robustez: ¿es especial la ventana BBC?
+
+La ventana se fijó en abril–junio por conocimiento cultural, no a partir de
+datos de mercado. Es un supuesto, así que se contrasta
+([`src/utils/robustness.py`](src/utils/robustness.py), tablas
+`reports/tables/robustness_*.md`):
+
+* **Ventanas placebo.** Se repiten los mismos estadísticos en las 12 ventanas
+  móviles de tres meses del calendario. Frente al IBEX, abr–jun es la **mejor
+  de las 12** (+13,5 pb/día): compatible con un efecto estacional, pero el
+  p-valor de permutación honesto es 1/12 ≈ 0,08. Con estructura mensual, la
+  elección de la ventana por sí sola no puede ser significativa al 5%. Frente
+  a PDD, abr–jun queda **11.ª de 12**.
+* **El volumen se adelanta a las bodas.** El mayor aumento de volumen de
+  Inditex está en **mar–may** (+52%), no en abr–jun (+39%). En marzo Inditex
+  presenta resultados anuales, así que parte del "aumento en Q2" de H3 puede
+  ser calendario corporativo y no temporada de bodas.
+* **Temporada a temporada.** Zara bate al IBEX en **4 de 4** temporadas, pero a
+  PDD solo en **2 de 4**, y el resultado agregado lo domina una sola temporada: PDD
+  superó a Zara en ~43 puntos en la primavera de 2022.
+* **Era Temu.** Temu se lanzó en septiembre de 2022, así que solo las
+  temporadas 2023 y 2024 son un contraste real Zara-vs-Temu, y quedan 1–1.
+* **Bootstrap por bloques.** Los retornos dentro de una temporada están
+  autocorrelacionados; un bootstrap circular por bloques (bloques de 10 días,
+  5.000 réplicas) da un intervalo al 95% más honesto que el t-test.
+
+Próximos pasos: validar la ventana con datos externos (estadística mensual de
+matrimonios del INE, Google Trends de *vestido invitada*) y controlar por las
+fechas de resultados y ex-dividendo de Inditex.
 
 ---
 
@@ -220,6 +253,6 @@ Correlación no es causalidad: medimos que el patrón existe, no que las bodas l
 causen. PDD es un proxy imperfecto de Shein (incluye Pinduoduo, que no compite
 con Zara). Las series están en divisa local — convertir a una única divisa
 habría mezclado la volatilidad del EUR/USD en el perfil de riesgo de PDD. Solo
-hay 4 temporadas BBC en la ventana, y el periodo incluye la reapertura
+hay 4 temporadas BBC en la ventana (solo 2 tras el lanzamiento de Temu), y el periodo incluye la reapertura
 post-COVID y el shock inflacionista de 2022. La sección 8.3 de la memoria lo
 desarrolla.

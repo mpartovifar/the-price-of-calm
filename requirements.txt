@@ -19,3 +19,6 @@ pytest>=8.0            # verified on 9.2.0
 
 # Only needed to open / re-run src/memoria.ipynb
 jupyter>=1.0
+
+# Linting: make lint
+ruff>=0.6             # verified on 0.17.6

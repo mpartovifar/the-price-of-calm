@@ -1,0 +1,51 @@
+# Common tasks. Run `make help` for the list.
+# Every target uses the project virtualenv in .venv/.
+
+PY      := .venv/bin/python
+PIP     := .venv/bin/pip
+RAW_DIR := src/data/raw
+
+.DEFAULT_GOAL := help
+.PHONY: help venv install install-locked analysis download app test lint checksums verify-data lock clean
+
+help:  ## Show this list
+	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-15s %s\n", $$1, $$2}'
+
+venv:  ## Create the virtualenv in .venv/
+	python3 -m venv .venv
+
+install: venv  ## Install the flexible ranges from requirements.txt
+	$(PIP) install -r requirements.txt
+
+install-locked: venv  ## Install the exact pinned versions (byte-for-byte reproduction)
+	$(PIP) install -r requirements-lock.txt
+
+analysis:  ## Re-run the full pipeline from the frozen raw CSVs (no network)
+	MPLBACKEND=Agg $(PY) src/main.py --offline
+
+download:  ## Re-download from Yahoo Finance (changes the raw snapshot!)
+	MPLBACKEND=Agg $(PY) src/main.py
+	@echo "Raw data refreshed. If intended, run 'make checksums' and commit."
+
+app:  ## Launch the Streamlit dashboard
+	.venv/bin/streamlit run src/app.py
+
+test:  ## Run the test suite
+	MPLBACKEND=Agg $(PY) -m pytest tests/ -q
+
+lint:  ## Lint with ruff
+	.venv/bin/ruff check src tests
+
+checksums:  ## Re-record SHA-256 sums of the raw CSVs
+	cd $(RAW_DIR) && sha256sum *.csv > SHA256SUMS
+
+verify-data:  ## Check the raw CSVs still match their recorded sums
+	cd $(RAW_DIR) && sha256sum -c SHA256SUMS
+
+lock:  ## Regenerate requirements-lock.txt from the current .venv
+	@{ sed -n '1,4p' requirements-lock.txt; $(PIP) freeze --exclude-editable; } > requirements-lock.tmp
+	mv requirements-lock.tmp requirements-lock.txt
+
+clean:  ## Remove caches
+	rm -rf .pytest_cache .ruff_cache
+	find . -name __pycache__ -type d -prune -exec rm -rf {} +

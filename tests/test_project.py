@@ -81,6 +81,12 @@ def resultados():
 
 
 @pytest.fixture(scope="session")
+def resultados_holdout(resultados):
+    """La prueba fuera de muestra pre-registrada, desde los CSV congelados."""
+    return holdout.run_holdout(explore_per_season=resultados["per_season"])
+
+
+@pytest.fixture(scope="session")
 def datos_procesados():
     """Los CSV que consume el dashboard, leídos tal cual desde disco."""
     panel = pd.read_csv(
@@ -189,20 +195,22 @@ class TestIngesta:
 # =============================================================================
 class TestHigiene:
 
-    def test_los_csv_crudos_coinciden_con_sus_checksums(self):
+    @pytest.mark.parametrize("carpeta", [cfg.RAW_DIR, cfg.DATA_DIR / "holdout"],
+                             ids=["raw", "holdout"])
+    def test_los_csv_crudos_coinciden_con_sus_checksums(self, carpeta):
         """
-        Los CSV de src/data/raw son la instantánea congelada del estudio.
-        Yahoo puede revisar datos históricos; si alguien refresca la descarga,
-        este test lo detecta antes de que cambien las cifras del informe.
-        Tras un refresco intencionado: `make checksums`.
+        Los CSV de src/data/raw (exploración) y src/data/holdout son
+        instantáneas congeladas. Yahoo puede revisar datos históricos; si
+        alguien refresca la descarga, este test lo detecta antes de que cambien
+        las cifras del informe. Tras un refresco intencionado: `make checksums`.
         """
-        sumas = cfg.RAW_DIR / "SHA256SUMS"
+        sumas = carpeta / "SHA256SUMS"
         esperadas = dict(
             reversed(linea.split()) for linea in sumas.read_text().splitlines()
         )
-        assert set(esperadas) == {p.name for p in cfg.RAW_DIR.glob("*.csv")}
+        assert set(esperadas) == {p.name for p in carpeta.glob("*.csv")}
         for nombre, hash_esperado in esperadas.items():
-            real = hashlib.sha256((cfg.RAW_DIR / nombre).read_bytes()).hexdigest()
+            real = hashlib.sha256((carpeta / nombre).read_bytes()).hexdigest()
             assert real == hash_esperado, f"{nombre} no coincide con SHA256SUMS"
 
     def test_el_panel_alineado_no_tiene_nans(self, resultados):
@@ -1073,6 +1081,36 @@ class TestPreregistro:
         assert v["H1a"].startswith("CONFIRMED")
         assert "not significant" in v["H1b"]
         assert "wrong direction" in v["H3"]
+
+
+    def test_el_holdout_no_solapa_con_la_exploracion(self, resultados_holdout):
+        muestra = resultados_holdout["n_sessions"].iloc[0]
+        assert muestra["First"] >= pd.Timestamp(cfg.HOLDOUT_START)
+        assert muestra["Last"] < pd.Timestamp(cfg.HOLDOUT_END)
+        assert list(resultados_holdout["per_season"].index) == [2025, 2026]
+        assert (resultados_holdout["per_season"]["Era"] == "Temu era").all()
+
+    def test_resultado_fuera_de_muestra(self, resultados_holdout):
+        """
+        Hallazgo pre-registrado: solo H2 se confirma. La pata IBEX de H1, la
+        única que parecía buena en exploración, sale con el signo contrario.
+        """
+        v = resultados_holdout["verdicts"]["Holdout verdict"]
+        assert v["H2"] == "CONFIRMED out of sample"
+        assert v["H1a"] == "NOT CONFIRMED (wrong direction)"
+        assert v["H1b"].startswith("NOT CONFIRMED")
+        assert v["H3"].startswith("NOT CONFIRMED")
+
+    def test_ningun_efecto_especifico_de_espana_fuera_de_muestra(self, resultados_holdout):
+        sec = resultados_holdout["secondary"]
+        assert (sec["p_HAC_one_sided"] > 0.10).all()
+
+    def test_seis_temporadas_tampoco_bastan(self, resultados_holdout):
+        pooled = resultados_holdout["pooled"]
+        fila = pooled.loc[(pooled.index.get_level_values(0).str.startswith("All seasons"))
+                          & (pooled.index.get_level_values(1) == f"{cfg.TARGET} vs {cfg.BENCHMARK}")]
+        assert int(fila["Seasons"].iloc[0]) == 6
+        assert float(fila["p_seasons_one_sided"].iloc[0]) > 0.05
 
 
 # =============================================================================

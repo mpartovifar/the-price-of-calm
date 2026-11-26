@@ -53,6 +53,7 @@ import main as pipeline  # noqa: E402
 from utils import (  # noqa: E402
     analysis,
     config as cfg,
+    external,
     inference,
     ingestion,
     peers,
@@ -985,6 +986,50 @@ class TestControlPar:
         assert m.loc["M2: + ex-dividend window", "Dividend_window_uplift_%"] < 25
         itx = resultados["h3_models"].loc["M2: + ex-dividend window", "Dividend_window_uplift_%"]
         assert itx > 3 * m.loc["M2: + ex-dividend window", "Dividend_window_uplift_%"]
+
+
+# =============================================================================
+# 14. EVIDENCIA EXTERNA: ¿HAY TEMPORADA BBC EN LA ECONOMÍA REAL? (INE)
+# =============================================================================
+class TestEvidenciaExterna:
+    """
+    La ventana abril-junio se fijó por conocimiento cultural. Las series del
+    INE de bodas y de ventas de ropa dicen cuándo ocurre de verdad la temporada.
+    """
+
+    def test_las_series_del_ine_estan_completas(self):
+        bodas, ropa = external.load_external()
+        anual = bodas.groupby("Year")["Value"].agg(["count", "sum"])
+        assert (anual.loc[2014:2025, "count"] == 12).all()
+        assert (anual.loc[[2018, 2019, 2023], "sum"] > 150_000).all()
+        assert ropa["Month"].between(1, 12).all() and ropa["Value"].gt(0).all()
+
+    def test_el_perfil_suma_cien_y_excluye_la_pandemia(self, resultados):
+        perfil = resultados["season_monthly"]
+        for columna in ("Marriages_share_%", "Clothing_sales_share_%"):
+            assert abs(perfil[columna].sum() - 100) < 1e-6
+        for anios in perfil.attrs["years"].values():
+            assert not set(anios) & set(cfg.EXTERNAL_EXCLUDE_YEARS)
+
+    def test_las_bodas_no_alcanzan_su_pico_en_abril_junio(self, resultados):
+        """Hallazgo: las bodas españolas se concentran en mayo-julio y septiembre."""
+        resumen = resultados["season_summary"]
+        fila = resumen.loc["Marriages_share_%"]
+        assert fila["Best_window"] == "May-Jul"
+        assert fila["Apr_Jun_rank"] != "1/12"
+        perfil = resultados["season_monthly"]
+        assert perfil["Marriages_share_%"].idxmax() in (6, 9)
+
+    def test_las_ventas_de_ropa_alcanzan_su_pico_en_invierno(self, resultados):
+        fila = resultados["season_summary"].loc["Clothing_sales_share_%"]
+        assert fila["Best_window"] in ("Nov-Jan", "Oct-Dec", "Dec-Feb")
+        assert fila["Apr_Jun_rank"] != "1/12"
+
+    def test_las_columnas_de_mercado_son_las_del_control_par(self, resultados):
+        ventanas = resultados["season_windows"]
+        pd.testing.assert_series_equal(
+            ventanas["HM_vs_OMX_bps"], resultados["peer_windows"]["HM_vs_OMX_bps"]
+        )
 
 
 # =============================================================================

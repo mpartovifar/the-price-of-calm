@@ -89,7 +89,12 @@ Any change to the tests above after the holdout data is downloaded must be
 listed here, in a separate commit, with the reason. Results under the original
 specification are reported regardless.
 
-*None so far.*
+* **Section 1, reproduction command only (no test changed).** `git log
+  --follow` accepts a single file, so the command to check the order is
+  `git log --oneline -- src/data/holdout/ PREREGISTRATION.md`. Noted here
+  instead of edited above.
+
+No test, sample, control or decision rule was changed.
 
 ## 9. How to run
 
@@ -97,3 +102,39 @@ specification are reported regardless.
 make holdout                                   # from the frozen CSVs
 python src/main.py --offline --download-holdout  # first time only: downloads src/data/holdout/
 ```
+
+## 10. Results (added after the holdout ran)
+
+Tables: [`holdout_verdicts.md`](reports/tables/holdout_verdicts.md),
+[`holdout_secondary.md`](reports/tables/holdout_secondary.md),
+[`holdout_per_season.md`](reports/tables/holdout_per_season.md),
+[`holdout_pooled.md`](reports/tables/holdout_pooled.md).
+514 sessions, 2024-11-04 to 2026-10-30.
+
+| ID | Expected | Holdout estimate | Holm p | Verdict |
+|---|---|---|---|---|
+| H1a | positive, n.s. | **−6.3 bps/day** | 0.73 | NOT CONFIRMED (wrong direction) |
+| H1b | not confirmed | +38.3 bps/day | 0.17 | NOT CONFIRMED (right direction, n.s.) |
+| H2 | confirmed | vol ratio 1.51× | < 0.001 | **CONFIRMED** |
+| H3 | not confirmed | +12.6% | 0.067 | NOT CONFIRMED (right direction, n.s.) |
+
+| ID | Holdout estimate | p (one-sided) |
+|---|---|---|
+| S1 Spain-specific DiD, Apr–Jun | −2.4 bps/day | 0.58 |
+| S2 Inditex vs IBEX, May–Jul | −14.3 bps/day | 0.94 |
+| S3 Spain-specific DiD, May–Jul | −12.5 bps/day | 0.89 |
+
+**What it means.**
+
+* **H2 is the only hypothesis confirmed out of sample.** The volatility gap
+  narrowed (3.0× → 1.5×) as PDD calmed down, but it is still large and
+  significant.
+* **The IBEX half of H1 does not replicate.** Inditex trailed the IBEX in both
+  holdout seasons (−8.3% in 2025, −0.2% in 2026). Over all six seasons the
+  mean excess is +4.4% per season, p = 0.14. The exploration result was a
+  run of four good springs, not a seasonal law.
+* **H3's point estimate replicated (+10% → +13%) but is not significant in
+  either sample alone.** It stays "not established".
+* **No Spain-specific component**, in Apr–Jun or in the INE wedding peak
+  (May–Jul). The expectations in section 6 were right on four of five counts;
+  the miss (H1a) went against the hypothesis, not for it.

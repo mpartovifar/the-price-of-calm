@@ -62,6 +62,9 @@ falsables. Una de ellas no se cumple — y es la más interesante.
 > aumento de volumen de Q2 (H3) es sobre todo la fecha ex-dividendo de
 > Inditex, y la pata IBEX de H1 deja de ser significativa. Ver
 > [Inferencia v2](#inferencia-v2-la-prueba-más-estricta).
+> Una **prueba fuera de muestra pre-registrada** sobre las temporadas 2025 y
+> 2026 confirma H2 y nada más — la pata IBEX de H1 cambia de signo. Ver
+> [Prueba fuera de muestra](#prueba-fuera-de-muestra-pre-registrada-y-después-ejecutada).
 
 ### La conclusión
 
@@ -86,7 +89,7 @@ my-eda-project/
 ├── Makefile                   # tareas habituales: `make help`
 ├── ruff.toml                  # reglas de lint
 ├── tests/
-│   └── test_project.py          # 123 tests de verificación
+│   └── test_project.py          # 133 tests de verificación
 ├── presentation/                # el entregable de presentación
 └── src/
     ├── main.py                  # pipeline end-to-end (CLI)
@@ -107,6 +110,7 @@ my-eda-project/
         ├── inference.py         # v2: errores HAC, controles de calendario, potencia, Holm
         ├── peers.py             # H&M como grupo de control del mismo modelo
         ├── external.py          # bodas y ventas de ropa del INE por mes
+        ├── holdout.py           # prueba fuera de muestra pre-registrada
         └── viz.py               # los 4 gráficos a 300 DPI
 └── reports/
     ├── figures/                 # 4 PNG a 300 DPI para la presentación
@@ -139,7 +143,7 @@ streamlit run src/app.py
 # 4. Memoria
 jupyter lab src/memoria.ipynb
 
-# 5. Verificar que todo funciona (123 tests, ~50 s)
+# 5. Verificar que todo funciona (133 tests, ~50 s)
 python -m pytest tests/ -v
 ```
 
@@ -172,12 +176,13 @@ Dos momentos preparados para la defensa:
 python -m pytest tests/ -v
 ```
 
-**123 tests** en [`tests/test_project.py`](tests/test_project.py), sin necesidad
-de conexión. Cubren catorce bloques: estructura del repositorio, ingesta,
+**133 tests** en [`tests/test_project.py`](tests/test_project.py), sin necesidad
+de conexión. Cubren quince bloques: estructura del repositorio, ingesta,
 **higiene de datos**, feature engineering, análisis estadístico, **los
 veredictos de las tres hipótesis**, gráficos, dashboard, notebooks, enlaces de
 la documentación, **robustez de la ventana BBC**, la **inferencia v2**, el
-**control par con H&M** y la **evidencia externa del INE**.
+**control par con H&M**, la **evidencia externa del INE** y el
+**holdout pre-registrado**.
 
 Los más valiosos son los que blindan las conclusiones: si algún día los datos
 dejaran de respaldar lo que dicen la memoria y la presentación, los tests
@@ -296,6 +301,34 @@ oficial de comuniones ni bautizos, así que esa parte de "BBC" sigue siendo un
 supuesto cultural. Se descartó Google Trends: no tiene API oficial y sus
 muestras cambian en cada petición, así que el resultado no se podría congelar
 ni volver a comprobar.
+
+## Prueba fuera de muestra: pre-registrada y después ejecutada
+
+Todas las decisiones de la v2 (ventana del dividendo, ancho de banda HAC, el
+competidor de control) se tomaron mirando 2021–2024, así que esos p-valores son
+optimistas. La solución es una muestra que no haya intervenido en ninguna
+decisión. [`PREREGISTRATION.md`](PREREGISTRATION.md) fijó las pruebas, la regla
+de decisión y los resultados esperados, y se confirmó y etiquetó como
+`v2-preregistered` **antes** de descargar ningún precio posterior al
+2024-10-31 (`git log --oneline -- src/data/holdout/ PREREGISTRATION.md`
+muestra el orden). El holdout cubre las **temporadas BBC de 2025 y 2026**, las
+dos en la era Temu, y ejecuta las mismas funciones sin ninguna decisión nueva
+([`src/utils/holdout.py`](src/utils/holdout.py), `make holdout`).
+
+| Prueba | Esperado | Holdout 2025–2026 | Veredicto |
+|---|---|---|---|
+| H1a Inditex bate al IBEX en abril–junio | positivo, n.s. | **−6,3 pb/día** (Holm p=0,73) | ❌ No se confirma — signo contrario |
+| H1b Inditex bate a PDD en abril–junio | no se confirma | +38,3 pb/día (Holm p=0,17) | ❌ No se confirma |
+| H2 PDD más volátil que Inditex | se confirma | 1,5× (Holm p<0,001) | ✅ **Se confirma** |
+| H3 Volumen de abril–junio neto de calendario | no se confirma | +12,6% (Holm p=0,067) | ❌ No se confirma |
+| Componente específico de España vs H&M (abr–jun / may–jul) | nulo | −2,4 / −12,5 pb/día | sin efecto |
+
+**H2 es la única hipótesis que se confirma fuera de muestra.** La pata IBEX de
+H1 — la que parecía buena en 2021–2024 — va en sentido contrario en las dos
+temporadas del holdout; sobre las seis temporadas, el exceso medio de Inditex
+en abril–junio es de +4,4% por temporada (p=0,14). Con seis temporadas, la
+objeción de "muestra corta" queda respondida con datos: no hay un alpha fiable
+de abril–junio que explicar.
 
 ---
 

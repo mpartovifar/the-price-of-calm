@@ -1,0 +1,26 @@
+# --- Python environment & caches (never commit) ---
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- OS / editor cruft ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Office lock files ---
+~$*.pptx
+~$*.docx
+~$*.xlsx
+
+# --- Heavy presentation binaries: published as GitHub Release assets ---
+presentation/*.mp4
+presentation/*.pptx
+
+# --- Local reference material (see refrences/notes.md) ---
+refrences/

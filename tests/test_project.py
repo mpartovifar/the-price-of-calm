@@ -15,6 +15,7 @@ Comprueba, en este orden:
     8. APP             que el dashboard de Streamlit arranca sin excepciones
     9. NOTEBOOKS       que memoria y sandbox están ejecutados y sin errores
    10. DOCUMENTACIÓN   que los enlaces entre documentos no están rotos
+   11. ROBUSTEZ        que la ventana BBC se contrasta contra ventanas placebo
 
 Cómo se ejecuta
 ---------------
@@ -47,7 +48,7 @@ PROJECT_DIR = Path(__file__).resolve().parent.parent
 SRC_DIR = PROJECT_DIR / "src"
 sys.path.insert(0, str(SRC_DIR))
 
-from utils import analysis, config as cfg, features, ingestion, viz  # noqa: E402
+from utils import analysis, config as cfg, features, ingestion, robustness, viz  # noqa: E402
 import main as pipeline                                             # noqa: E402
 
 TOLERANCIA = 1e-9
@@ -99,7 +100,7 @@ class TestEstructura:
             "src/utils/__init__.py", "src/utils/config.py",
             "src/utils/audit.py", "src/utils/ingestion.py",
             "src/utils/features.py", "src/utils/analysis.py",
-            "src/utils/viz.py",
+            "src/utils/viz.py", "src/utils/robustness.py",
         ],
     )
     def test_fichero_obligatorio_existe(self, ruta):
@@ -700,6 +701,86 @@ class TestDocumentacion:
         assert "No se cumple" in es or "NO se cumple" in es, (
             "El README en español debe reportar que H1 no se cumple"
         )
+
+
+# =============================================================================
+# 11. ROBUSTEZ DE LA VENTANA BBC
+# =============================================================================
+class TestRobustez:
+    """
+    Responde a la crítica del tribunal: "la temporada BBC no es un mecanismo de
+    mercado demostrado". Aquí se comprueba que la ventana se contrasta contra
+    las otras 11 ventanas de tres meses, temporada a temporada y por era Temu.
+    """
+
+    def test_las_ventanas_placebo_envuelven_el_calendario(self):
+        assert robustness.window_months(4) == (4, 5, 6)
+        assert robustness.window_months(11) == (11, 12, 1)
+        assert robustness.window_label((4, 5, 6)) == "Apr-Jun"
+
+    def test_hay_doce_ventanas_y_solo_una_es_la_bbc(self, resultados):
+        placebo = resultados["placebo"]
+        assert len(placebo) == 12
+        assert placebo["Is_BBC_window"].sum() == 1
+        assert placebo.loc["Apr-Jun", "Is_BBC_window"] == 1
+
+    def test_la_ventana_bbc_reproduce_el_alpha_de_h1(self, resultados):
+        """La ventana placebo Apr-Jun debe dar exactamente el número de H1."""
+        placebo = resultados["placebo"].loc["Apr-Jun"]
+        alpha = resultados["h1_alpha"]
+        for rival, columna in ((cfg.BENCHMARK, "Excess_vs_IBEX_bps"),
+                               (cfg.COMPETITOR, "Excess_vs_PDD_bps")):
+            esperado = alpha.loc[(f"{cfg.TARGET} - {rival}", cfg.BBC_LABEL),
+                                 "Mean_daily_excess_bps"]
+            assert abs(placebo[columna] - esperado) < 1e-6
+
+    def test_los_rangos_son_validos(self, resultados):
+        placebo = resultados["placebo"]
+        for columna in [c for c in placebo.columns if c.startswith("Rank_")]:
+            assert placebo[columna].between(1, 12).all()
+        resumen = resultados["placebo_summary"]
+        assert resumen["Placebo_p"].between(1 / 12, 1.0).all()
+
+    def test_abril_junio_es_la_mejor_ventana_frente_al_ibex(self, resultados):
+        """Hallazgo: vs IBEX, Apr-Jun es la mejor de las 12 ventanas (p=1/12)."""
+        fila = resultados["placebo_summary"].loc["H1: ITX alpha over IBEX"]
+        assert fila["BBC_rank"] == "1/12"
+
+    def test_el_pico_de_volumen_no_es_abril_junio(self, resultados):
+        """
+        Matiz honesto: el mayor aumento de volumen cae en Mar-May, no en la
+        ventana BBC. Compatible con resultados anuales (marzo), no solo bodas.
+        """
+        fila = resultados["placebo_summary"].loc["H3: ITX volume uplift"]
+        assert fila["Best_window"] == "Mar-May"
+        assert fila["BBC_rank"] != "1/12"
+
+    def test_una_fila_por_temporada_y_era_correcta(self, resultados):
+        por_temporada = resultados["per_season"]
+        anios = sorted(set(pd.DatetimeIndex(resultados["returns"].index).year))
+        assert list(por_temporada.index) == anios
+        assert (por_temporada.loc[por_temporada.index <= 2022, "Era"] == "Pre-Temu").all()
+        assert (por_temporada.loc[por_temporada.index >= 2023, "Era"] == "Temu era").all()
+
+    def test_zara_bate_al_ibex_todas_las_temporadas(self, resultados):
+        assert (resultados["per_season"]["ITX_minus_IBEX_%"] > 0).all()
+
+    def test_frente_a_pdd_el_resultado_no_es_consistente(self, resultados):
+        """Ni siquiera la mitad 'buena' es robusta: solo 2 de 4 temporadas."""
+        era = resultados["era"].loc["All seasons"]
+        ganadas, total = era["Seasons_ITX_beat_PDD"].split("/")
+        assert int(ganadas) < int(total)
+
+    def test_el_bootstrap_es_reproducible_y_contiene_la_media(self, resultados):
+        ic = resultados["alpha_ci"]
+        assert (ic["CI95_low_bps"] <= ic["Mean_bps"]).all()
+        assert (ic["Mean_bps"] <= ic["CI95_high_bps"]).all()
+        otra = robustness.bootstrap_alpha_ci(resultados["returns"])
+        pd.testing.assert_frame_equal(ic, otra)
+
+    def test_frente_a_pdd_el_intervalo_incluye_el_cero(self, resultados):
+        fila = resultados["alpha_ci"].loc[f"{cfg.TARGET} - {cfg.COMPETITOR}"]
+        assert not fila["CI_excludes_zero"]
 
 
 # =============================================================================

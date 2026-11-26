@@ -86,7 +86,7 @@ my-eda-project/
 ├── Makefile                   # tareas habituales: `make help`
 ├── ruff.toml                  # reglas de lint
 ├── tests/
-│   └── test_project.py          # 118 tests de verificación
+│   └── test_project.py          # 123 tests de verificación
 ├── presentation/                # el entregable de presentación
 └── src/
     ├── main.py                  # pipeline end-to-end (CLI)
@@ -106,6 +106,7 @@ my-eda-project/
         ├── robustness.py        # ventanas placebo, por temporada, IC bootstrap
         ├── inference.py         # v2: errores HAC, controles de calendario, potencia, Holm
         ├── peers.py             # H&M como grupo de control del mismo modelo
+        ├── external.py          # bodas y ventas de ropa del INE por mes
         └── viz.py               # los 4 gráficos a 300 DPI
 └── reports/
     ├── figures/                 # 4 PNG a 300 DPI para la presentación
@@ -138,7 +139,7 @@ streamlit run src/app.py
 # 4. Memoria
 jupyter lab src/memoria.ipynb
 
-# 5. Verificar que todo funciona (118 tests, ~50 s)
+# 5. Verificar que todo funciona (123 tests, ~50 s)
 python -m pytest tests/ -v
 ```
 
@@ -171,12 +172,12 @@ Dos momentos preparados para la defensa:
 python -m pytest tests/ -v
 ```
 
-**118 tests** en [`tests/test_project.py`](tests/test_project.py), sin necesidad
-de conexión. Cubren trece bloques: estructura del repositorio, ingesta,
+**123 tests** en [`tests/test_project.py`](tests/test_project.py), sin necesidad
+de conexión. Cubren catorce bloques: estructura del repositorio, ingesta,
 **higiene de datos**, feature engineering, análisis estadístico, **los
 veredictos de las tres hipótesis**, gráficos, dashboard, notebooks, enlaces de
-la documentación, **robustez de la ventana BBC**, la **inferencia v2** y el
-**control par con H&M**.
+la documentación, **robustez de la ventana BBC**, la **inferencia v2**, el
+**control par con H&M** y la **evidencia externa del INE**.
 
 Los más valiosos son los que blindan las conclusiones: si algún día los datos
 dejaran de respaldar lo que dicen la memoria y la presentación, los tests
@@ -210,8 +211,8 @@ datos de mercado. Es un supuesto, así que se contrasta
   autocorrelacionados; un bootstrap circular por bloques (bloques de 10 días,
   5.000 réplicas) da un intervalo al 95% más honesto que el t-test.
 
-Próximos pasos: validar la ventana con datos externos (estadística mensual de
-matrimonios del INE, Google Trends de *vestido invitada*).
+Después se contrasta la ventana con datos oficiales del INE: ver
+[Evidencia externa](#evidencia-externa-cuándo-se-casa-y-compra-ropa-españa-de-verdad).
 
 ---
 
@@ -271,6 +272,30 @@ BBC, H&M no debería mostrarlo
 **Lectura:** la mejor rentabilidad de primavera es compatible con la
 estacionalidad del sector moda, que Zara comparte con su competidor más
 cercano. No hay evidencia de que la temporada BBC española añada nada encima.
+
+## Evidencia externa: ¿cuándo se casa y compra ropa España de verdad?
+
+Las pruebas de mercado solo dicen si abril–junio es especial **en precios**.
+Dos series oficiales del INE dicen si lo es **en la economía real**
+([`src/utils/external.py`](src/utils/external.py), tablas
+`reports/tables/external_*.md`; se excluyen los años de pandemia 2020–2021):
+
+| Serie (cada ventana de 3 meses, ordenada de 12) | Puesto de abril–junio | Ventana pico |
+|---|---|---|
+| Matrimonios por mes de celebración (INE) | **6/12** (29,9% del año) | **mayo–julio** (35,0%) |
+| Ventas minoristas de ropa, calzado y textil (INE, CNAE 4751+4771+4772) | **5/12** | **nov–ene** (Navidad + rebajas de enero) |
+| Exceso de Inditex sobre el IBEX | 1/12 | abril–junio |
+| Exceso de H&M sobre el OMXS30 | 1/12 | abril–junio |
+
+Las bodas en España alcanzan su pico en **junio y septiembre**; abril solo
+concentra el 7%. La temporada real de bodas es más amplia y más tardía que la
+ventana abril–junio que asumía el estudio, y ninguna serie oficial pone
+abril–junio en primer lugar — mientras que la bolsa sí la pone primera para
+**las dos** empresas de moda, españolas o no. No existe una serie mensual
+oficial de comuniones ni bautizos, así que esa parte de "BBC" sigue siendo un
+supuesto cultural. Se descartó Google Trends: no tiene API oficial y sus
+muestras cambian en cada petición, así que el resultado no se podría congelar
+ni volver a comprobar.
 
 ---
 

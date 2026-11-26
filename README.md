@@ -85,7 +85,7 @@ my-eda-project/
 ├── Makefile                   # common tasks: `make help`
 ├── ruff.toml                  # lint rules
 ├── tests/
-│   └── test_project.py          # 118 verification tests
+│   └── test_project.py          # 123 verification tests
 ├── presentation/                # the presentation deliverable
 └── src/
     ├── main.py                  # end-to-end pipeline (CLI)
@@ -105,6 +105,7 @@ my-eda-project/
         ├── robustness.py        # placebo windows, per-season, bootstrap CI
         ├── inference.py         # v2: HAC errors, calendar controls, power, Holm
         ├── peers.py             # H&M as a same-model control group
+        ├── external.py          # INE weddings and clothing sales by month
         └── viz.py               # the four 300-DPI charts
 └── reports/
     ├── figures/                 # 4 PNGs at 300 DPI for the presentation
@@ -142,7 +143,7 @@ streamlit run src/app.py
 # 4. The report
 jupyter lab src/memoria.ipynb
 
-# 5. Verify everything works (118 tests, ~50 s)
+# 5. Verify everything works (123 tests, ~50 s)
 python -m pytest tests/ -v
 ```
 
@@ -175,11 +176,12 @@ Two moments prepared for the defence:
 python -m pytest tests/ -v
 ```
 
-**118 tests** in [`tests/test_project.py`](tests/test_project.py), no network
-required. Thirteen blocks: repo structure, ingestion, **data hygiene**, feature
+**123 tests** in [`tests/test_project.py`](tests/test_project.py), no network
+required. Fourteen blocks: repo structure, ingestion, **data hygiene**, feature
 engineering, statistics, **the three hypothesis verdicts**, charts, dashboard,
 notebooks, documentation links, **robustness of the BBC window**, the
-**v2 inference re-test** and the **H&M peer control**.
+**v2 inference re-test**, the **H&M peer control** and the
+**INE external evidence**.
 
 The most valuable ones pin the conclusions down: if the data ever stopped
 supporting what the report and the slides claim, the tests say so **before**
@@ -212,8 +214,8 @@ market data. That is an assumption, so it gets tested
   block bootstrap (10-day blocks, 5,000 reps) gives a more honest 95% interval
   for the BBC-season alpha than the t-test.
 
-Next steps: validate the window with external data (INE monthly marriage
-statistics, Google Trends for *vestido invitada*).
+The window is then checked against official INE data: see
+[External evidence](#external-evidence-when-does-spain-actually-marry-and-buy-clothes).
 
 ---
 
@@ -270,6 +272,29 @@ Apr–Jun excess were really the BBC season, H&M should not show it
 **Reading:** the spring outperformance is consistent with fashion-sector
 seasonality, which Zara shares with its closest peer. There is no evidence that
 the Spanish BBC season adds anything on top of it.
+
+## External evidence: when does Spain actually marry and buy clothes?
+
+The market tests can only say whether Apr–Jun is special **in prices**. Two
+official INE series say whether it is special **in the real economy**
+([`src/utils/external.py`](src/utils/external.py), tables
+`reports/tables/external_*.md`; pandemic years 2020–2021 excluded):
+
+| Series (each 3-month window ranked of 12) | Apr–Jun rank | Peak window |
+|---|---|---|
+| Spanish marriages by month of celebration (INE) | **6/12** (29.9% of the year) | **May–Jul** (35.0%) |
+| Retail sales of clothing, footwear and textiles (INE, CNAE 4751+4771+4772) | **5/12** | **Nov–Jan** (Christmas + January sales) |
+| Inditex excess over IBEX | 1/12 | Apr–Jun |
+| H&M excess over OMXS30 | 1/12 | Apr–Jun |
+
+Spanish weddings peak in **June and September**; April holds only 7% of them.
+The real wedding season is wider and later than the Apr–Jun window the study
+assumed, and neither official series puts Apr–Jun first — while the stock
+market puts Apr–Jun first for **both** fashion companies, Spanish or not.
+There is no official monthly series for communions or baptisms, so that part
+of "BBC" remains a cultural assumption. Google Trends was considered and
+rejected: no official API, and its samples are re-drawn on every request, so a
+result could not be frozen and re-checked.
 
 ---
 

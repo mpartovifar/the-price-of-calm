@@ -29,6 +29,7 @@ de `src/data/raw/`.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -177,6 +178,22 @@ class TestIngesta:
 # 3. HIGIENE DE DATOS  (el corazón de la evaluación)
 # =============================================================================
 class TestHigiene:
+
+    def test_los_csv_crudos_coinciden_con_sus_checksums(self):
+        """
+        Los CSV de src/data/raw son la instantánea congelada del estudio.
+        Yahoo puede revisar datos históricos; si alguien refresca la descarga,
+        este test lo detecta antes de que cambien las cifras del informe.
+        Tras un refresco intencionado: `make checksums`.
+        """
+        sumas = cfg.RAW_DIR / "SHA256SUMS"
+        esperadas = dict(
+            reversed(linea.split()) for linea in sumas.read_text().splitlines()
+        )
+        assert set(esperadas) == {p.name for p in cfg.RAW_DIR.glob("*.csv")}
+        for nombre, hash_esperado in esperadas.items():
+            real = hashlib.sha256((cfg.RAW_DIR / nombre).read_bytes()).hexdigest()
+            assert real == hash_esperado, f"{nombre} no coincide con SHA256SUMS"
 
     def test_el_panel_alineado_no_tiene_nans(self, resultados):
         assert resultados["prices"].isna().sum().sum() == 0

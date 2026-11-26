@@ -58,6 +58,11 @@ are falsifiable. One of them fails — and it is the most interesting one.
 | **H2** | Zara shows lower volatility and fewer crash days than Temu | ✅ **Supported** | 24.9% vs 75.6% annualised (3.0×) · Levene p<0.001 · 5 vs 87 days below −5% |
 | **H3** | Zara's trading volume builds up consistently in Q2 | ✅ **Supported, with a caveat** | +38.3% vs the rest of the year · 4/4 years · p<0.001 — but concentrated in **April** |
 
+> **v2 re-test:** with dependence-robust errors, the corporate calendar as a
+> control and a Holm correction, **only H2 survives**. H3's Q2 volume
+> uplift is mostly Inditex's ex-dividend date, and H1's IBEX leg is no longer
+> significant. See [Inference v2](#inference-v2-the-stricter-re-test).
+
 ### The conclusion
 
 **Near-shoring isn't paid for in returns, it's paid for in the absence of
@@ -80,7 +85,7 @@ my-eda-project/
 ├── Makefile                   # common tasks: `make help`
 ├── ruff.toml                  # lint rules
 ├── tests/
-│   └── test_project.py          # 98 verification tests
+│   └── test_project.py          # 113 verification tests
 ├── presentation/                # the presentation deliverable
 └── src/
     ├── main.py                  # end-to-end pipeline (CLI)
@@ -98,6 +103,7 @@ my-eda-project/
         ├── features.py          # returns, base 100, event mask
         ├── analysis.py          # H1 / H2 / H3 tables and tests
         ├── robustness.py        # placebo windows, per-season, bootstrap CI
+        ├── inference.py         # v2: HAC errors, calendar controls, power, Holm
         └── viz.py               # the four 300-DPI charts
 └── reports/
     ├── figures/                 # 4 PNGs at 300 DPI for the presentation
@@ -135,7 +141,7 @@ streamlit run src/app.py
 # 4. The report
 jupyter lab src/memoria.ipynb
 
-# 5. Verify everything works (98 tests, ~50 s)
+# 5. Verify everything works (113 tests, ~50 s)
 python -m pytest tests/ -v
 ```
 
@@ -168,10 +174,11 @@ Two moments prepared for the defence:
 python -m pytest tests/ -v
 ```
 
-**98 tests** in [`tests/test_project.py`](tests/test_project.py), no network
-required. Eleven blocks: repo structure, ingestion, **data hygiene**, feature
+**113 tests** in [`tests/test_project.py`](tests/test_project.py), no network
+required. Twelve blocks: repo structure, ingestion, **data hygiene**, feature
 engineering, statistics, **the three hypothesis verdicts**, charts, dashboard,
-notebooks, documentation links and **robustness of the BBC window**.
+notebooks, documentation links, **robustness of the BBC window** and the
+**v2 inference re-test**.
 
 The most valuable ones pin the conclusions down: if the data ever stopped
 supporting what the report and the slides claim, the tests say so **before**
@@ -205,8 +212,42 @@ market data. That is an assumption, so it gets tested
   for the BBC-season alpha than the t-test.
 
 Next steps: validate the window with external data (INE monthly marriage
-statistics, Google Trends for *vestido invitada*) and control for Inditex
-results and ex-dividend dates.
+statistics, Google Trends for *vestido invitada*).
+
+---
+
+## Inference v2: the stricter re-test
+
+The v1 tests treat every trading day as an independent draw. They are not:
+volatility clusters, a busy volume week stays busy, and the real unit of a
+seasonal claim is the **season** (there are four). The re-test in
+[`src/utils/inference.py`](src/utils/inference.py) keeps the v1 estimands and
+changes only what a sceptical quant would attack (tables
+`reports/tables/inference_*.md`, scorecard
+[`verdicts_v2.md`](reports/tables/verdicts_v2.md)):
+
+| Attack on v1 | Fix in v2 | What changed |
+|---|---|---|
+| Daily returns are not independent | Newey-West (HAC) standard errors | H1 vs IBEX p 0.026 → 0.021, essentially unchanged |
+| "Excess over IBEX" assumes beta = 1 | Market model, beta estimated (1.09) | BBC alpha +13.4 bps/day, unchanged |
+| A positive BBC mean could be a year-round premium | Test BBC **minus** off-season | +10.8 bps/day, p=0.08: **not clearly seasonal** |
+| Madrid and Nasdaq close 6 h apart | Weekly returns for the PDD leg | H1 vs PDD still negative; H2 still holds (z=6.9) |
+| Levene assumes independent days | HAC test on squared-return differential | H2 still overwhelming (z=4.5) |
+| **Q2 volume coincides with the dividend** | Log-volume model with ex-dividend, results and index-expiry dummies | **H3 falls from +29% to +10% [−2%, +24%]** |
+| ~15 p-values reported | Holm correction over one test per hypothesis leg | Only **H2** survives; H1 vs IBEX → p=0.063, H3 → p=0.10 |
+| ~250 "observations" | Season-level power analysis | 4 seasons can only detect > 11% per season; the observed 8.8% needs ~6 |
+
+**The H3 confounder.** Inditex goes ex-dividend in late April and late
+October, and its volume runs at 2–4× normal for about ten sessions either side
+of every ex-date — the same spike appears in October, when there is no wedding
+season. Once those windows (plus results days and quarterly index expiry) are
+controlled, the Apr–Jun uplift is no longer significant, and Apr–Jun drops to
+4th of the 12 placebo windows. The ±10-session window was chosen after looking
+at the volume profile, so
+[the sensitivity table](reports/tables/inference_h3_dividend_window_sensitivity.md)
+shows every width from 0 to ±15: the narrower the window, the more uplift is
+left (+21% at ±5, still significant), which is why the verdict is "not
+established" rather than "rejected".
 
 ---
 

@@ -57,6 +57,12 @@ falsables. Una de ellas no se cumple — y es la más interesante.
 | **H2** | Zara tiene menor volatilidad y menos días de desplome que Temu | ✅ **Se cumple** | 24,9% vs 75,6% anualizada (3,0×) · Levene p<0,001 · 5 vs 87 días por debajo de −5% |
 | **H3** | El volumen de Zara repunta de forma consistente en Q2 | ✅ **Se cumple, con matiz** | +38,3% vs resto del año · 4/4 años · p<0,001 — pero concentrado en **abril** |
 
+> **Prueba v2:** con errores robustos a la dependencia, el calendario
+> corporativo como control y la corrección de Holm, **solo H2 sobrevive**. El
+> aumento de volumen de Q2 (H3) es sobre todo la fecha ex-dividendo de
+> Inditex, y la pata IBEX de H1 deja de ser significativa. Ver
+> [Inferencia v2](#inferencia-v2-la-prueba-más-estricta).
+
 ### La conclusión
 
 **El near-shoring no se cobra en rentabilidad, se cobra en ausencia de sustos.**
@@ -80,7 +86,7 @@ my-eda-project/
 ├── Makefile                   # tareas habituales: `make help`
 ├── ruff.toml                  # reglas de lint
 ├── tests/
-│   └── test_project.py          # 98 tests de verificación
+│   └── test_project.py          # 113 tests de verificación
 ├── presentation/                # el entregable de presentación
 └── src/
     ├── main.py                  # pipeline end-to-end (CLI)
@@ -98,6 +104,7 @@ my-eda-project/
         ├── features.py          # retornos, base 100, máscara de evento
         ├── analysis.py          # tablas y tests de H1 / H2 / H3
         ├── robustness.py        # ventanas placebo, por temporada, IC bootstrap
+        ├── inference.py         # v2: errores HAC, controles de calendario, potencia, Holm
         └── viz.py               # los 4 gráficos a 300 DPI
 └── reports/
     ├── figures/                 # 4 PNG a 300 DPI para la presentación
@@ -130,7 +137,7 @@ streamlit run src/app.py
 # 4. Memoria
 jupyter lab src/memoria.ipynb
 
-# 5. Verificar que todo funciona (98 tests, ~50 s)
+# 5. Verificar que todo funciona (113 tests, ~50 s)
 python -m pytest tests/ -v
 ```
 
@@ -163,11 +170,11 @@ Dos momentos preparados para la defensa:
 python -m pytest tests/ -v
 ```
 
-**98 tests** en [`tests/test_project.py`](tests/test_project.py), sin necesidad
-de conexión. Cubren once bloques: estructura del repositorio, ingesta,
+**113 tests** en [`tests/test_project.py`](tests/test_project.py), sin necesidad
+de conexión. Cubren doce bloques: estructura del repositorio, ingesta,
 **higiene de datos**, feature engineering, análisis estadístico, **los
 veredictos de las tres hipótesis**, gráficos, dashboard, notebooks, enlaces de
-la documentación y **robustez de la ventana BBC**.
+la documentación, **robustez de la ventana BBC** y la **inferencia v2**.
 
 Los más valiosos son los que blindan las conclusiones: si algún día los datos
 dejaran de respaldar lo que dicen la memoria y la presentación, los tests
@@ -202,8 +209,42 @@ datos de mercado. Es un supuesto, así que se contrasta
   5.000 réplicas) da un intervalo al 95% más honesto que el t-test.
 
 Próximos pasos: validar la ventana con datos externos (estadística mensual de
-matrimonios del INE, Google Trends de *vestido invitada*) y controlar por las
-fechas de resultados y ex-dividendo de Inditex.
+matrimonios del INE, Google Trends de *vestido invitada*).
+
+---
+
+## Inferencia v2: la prueba más estricta
+
+Las pruebas v1 tratan cada sesión como una observación independiente. No lo
+son: la volatilidad se agrupa, una semana de mucho volumen sigue siéndolo, y la
+unidad real de una afirmación estacional es la **temporada** (hay cuatro). La
+nueva prueba en [`src/utils/inference.py`](src/utils/inference.py) conserva las
+mismas magnitudes de la v1 y cambia solo lo que atacaría un analista escéptico
+(tablas `reports/tables/inference_*.md`, marcador
+[`verdicts_v2.md`](reports/tables/verdicts_v2.md)):
+
+| Ataque a la v1 | Corrección v2 | Qué cambió |
+|---|---|---|
+| Los rendimientos diarios no son independientes | Errores estándar HAC (Newey-West) | H1 vs IBEX p 0,026 → 0,021, prácticamente igual |
+| "Exceso sobre el IBEX" supone beta = 1 | Modelo de mercado, beta estimada (1,09) | Alpha BBC +13,4 pb/día, igual |
+| Una media BBC positiva podría ser una prima de todo el año | Contraste BBC **menos** fuera de temporada | +10,8 pb/día, p=0,08: **no es claramente estacional** |
+| Madrid y Nasdaq cierran con 6 h de diferencia | Rendimientos semanales para PDD | H1 vs PDD sigue negativa; H2 se mantiene (z=6,9) |
+| Levene supone días independientes | Prueba HAC sobre el diferencial de rendimientos al cuadrado | H2 sigue siendo abrumadora (z=4,5) |
+| **El volumen de Q2 coincide con el dividendo** | Modelo de log-volumen con dummies de ex-dividendo, resultados y vencimientos | **H3 cae de +29% a +10% [−2%, +24%]** |
+| ~15 p-valores reportados | Corrección de Holm, una prueba por hipótesis | Solo **H2** sobrevive; H1 vs IBEX → p=0,063, H3 → p=0,10 |
+| ~250 "observaciones" | Análisis de potencia por temporada | 4 temporadas solo detectan > 11% por temporada; el 8,8% observado necesita ~6 |
+
+**El factor de confusión de H3.** Inditex cotiza ex-dividendo a finales de
+abril y de octubre, y su volumen se multiplica por 2–4 durante unas diez
+sesiones a cada lado de cada fecha — el mismo pico aparece en octubre, cuando
+no hay temporada de bodas. Al controlar esas ventanas (más los días de
+resultados y los vencimientos trimestrales), el aumento de abril–junio deja de
+ser significativo y abril–junio cae al 4.º puesto de las 12 ventanas placebo.
+La ventana de ±10 sesiones se eligió tras ver el perfil de volumen, por eso
+[la tabla de sensibilidad](reports/tables/inference_h3_dividend_window_sensitivity.md)
+muestra todos los anchos de 0 a ±15: cuanto más estrecha la ventana, más
+aumento queda (+21% con ±5, aún significativo), y por eso el veredicto es "no
+demostrada" y no "rechazada".
 
 ---
 

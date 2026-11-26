@@ -70,6 +70,18 @@ BBC_MONTHS: tuple[int, int, int] = (4, 5, 6)
 BBC_LABEL: str = "BBC Season (Weddings/Communions)"
 OFF_LABEL: str = "Off-Season"
 
+# Same-model peer control (src/utils/peers.py). H&M runs the same fast-fashion
+# model as Inditex and has the same spring/summer collection cycle, but no
+# Spanish wedding-and-communion season. If H&M shows the same Apr-Jun pattern
+# against its own home index, the pattern is fashion-sector seasonality, not
+# BBC season. Kept OUT of TICKERS so the v1 study is untouched.
+PEER: str = "HM-B.ST"            # H&M class B, Nasdaq Stockholm
+PEER_BENCHMARK: str = "^OMX"     # OMX Stockholm 30
+PEER_LABELS: dict[str, str] = {
+    PEER: "H&M (peer control)",
+    PEER_BENCHMARK: "OMX Stockholm 30",
+}
+
 # Temu's first market launch (United States). It reached Spain in 2023, so
 # every BBC season that starts before this date is NOT a Zara-vs-Temu test:
 # PDD was still essentially Pinduoduo, a domestic Chinese marketplace.

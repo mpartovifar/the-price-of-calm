@@ -54,6 +54,7 @@ from utils import (  # noqa: E402
     features,
     inference,
     ingestion,
+    peers,
     robustness,
     viz,
 )
@@ -268,6 +269,27 @@ def run(offline: bool = False, charts: bool = True) -> dict[str, object]:
     ):
         analysis.to_markdown(frame, filename, title)
 
+    # ------------------------------------------------------- PEER CONTROL -----
+    print("\n### PEER CONTROL | H&M: SAME MODEL, NO SPANISH WEDDING SEASON")
+    peer_returns, peer_volume, peer_calendar = peers.load_peer(refresh=not offline)
+    peer_tests = peers.peer_hac_tests(returns, genuine, peer_returns)
+    peer_windows = peers.peer_placebo(returns, peer_returns)
+    peer_seasons = peers.peer_per_season(returns, peer_returns)
+    peer_volume_fit = peers.peer_volume_models(peer_volume, peer_calendar)
+
+    show(peer_tests, "P.1 H&M's own Apr-Jun excess, and the Spain-specific DiD")
+    show(peer_windows, "P.2 All 12 windows, Zara next to H&M")
+    show(peer_seasons, "P.3 Season by season, Zara vs H&M")
+    show(peer_volume_fit, "P.4 H&M volume through the H3 model ladder")
+
+    for frame, filename, title in (
+        (peer_tests, "peer_hac_tests.md", "Peer control - H&M and the Spain-specific DiD"),
+        (peer_windows, "peer_placebo_windows.md", "Peer control - 12 windows, Zara vs H&M"),
+        (peer_seasons, "peer_per_season.md", "Peer control - season by season"),
+        (peer_volume_fit, "peer_volume_models.md", "Peer control - H&M volume models"),
+    ):
+        analysis.to_markdown(frame, filename, title)
+
     # =========================================================================
     # STEP D - VISUALISATION
     # =========================================================================
@@ -364,6 +386,11 @@ def run(offline: bool = False, charts: bool = True) -> dict[str, object]:
         "family": family,
         "verdicts": verdicts,
         "verdicts_v2": verdicts2,
+        "peer_returns": peer_returns,
+        "peer_tests": peer_tests,
+        "peer_windows": peer_windows,
+        "peer_seasons": peer_seasons,
+        "peer_volume_fit": peer_volume_fit,
         "ledger": ledger,
         "figures": figures,
     }

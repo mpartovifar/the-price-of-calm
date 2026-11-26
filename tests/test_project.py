@@ -696,7 +696,8 @@ class TestNotebooks:
 # =============================================================================
 class TestDocumentacion:
 
-    DOCS = ["README.md", "README.es.md", "SETUP.md", "SETUP.en.md"]
+    DOCS = ["README.md", "README.es.md", "SETUP.md", "SETUP.en.md",
+            "DEFENSE.md", "PREREGISTRATION.md"]
 
     @pytest.mark.parametrize("doc", DOCS)
     def test_no_hay_enlaces_internos_rotos(self, doc):

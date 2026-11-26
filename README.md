@@ -65,6 +65,10 @@ are falsifiable. One of them fails — and it is the most interesting one.
 > A **pre-registered out-of-sample test** on the 2025 and 2026 seasons
 > confirms H2 and nothing else — the IBEX leg of H1 reverses sign. See
 > [Out-of-sample test](#out-of-sample-test-pre-registered-then-run).
+>
+> **Facing a reviewer?** [`DEFENSE.md`](DEFENSE.md) has the final v1 → v2 →
+> holdout scorecard, the threats to validity and answers to the twelve hardest
+> questions, each linked to its evidence.
 
 ### The conclusion
 
@@ -83,12 +87,14 @@ my-eda-project/
 ├── README.md                    # English (primary) — this file
 ├── README.es.md                 # Spanish mirror
 ├── SETUP.md / SETUP.en.md       # step-by-step install guide (ES / EN)
-├── requirements.txt           # flexible version ranges
-├── requirements-lock.txt      # exact pinned versions of a verified environment
-├── Makefile                   # common tasks: `make help`
-├── ruff.toml                  # lint rules
+├── DEFENSE.md                   # final scorecard, threats to validity, hard questions
+├── PREREGISTRATION.md           # the out-of-sample test, fixed before its data
+├── requirements.txt             # flexible version ranges
+├── requirements-lock.txt        # exact pinned versions of a verified environment
+├── Makefile                     # common tasks: `make help`
+├── ruff.toml                    # lint rules
 ├── tests/
-│   └── test_project.py          # 133 verification tests
+│   └── test_project.py          # 137 verification tests
 ├── presentation/                # the presentation deliverable
 └── src/
     ├── main.py                  # end-to-end pipeline (CLI)
@@ -147,7 +153,7 @@ streamlit run src/app.py
 # 4. The report
 jupyter lab src/memoria.ipynb
 
-# 5. Verify everything works (133 tests, ~50 s)
+# 5. Verify everything works (137 tests, ~50 s)
 python -m pytest tests/ -v
 ```
 
@@ -180,7 +186,7 @@ Two moments prepared for the defence:
 python -m pytest tests/ -v
 ```
 
-**133 tests** in [`tests/test_project.py`](tests/test_project.py), no network
+**137 tests** in [`tests/test_project.py`](tests/test_project.py), no network
 required. Fifteen blocks: repo structure, ingestion, **data hygiene**, feature
 engineering, statistics, **the three hypothesis verdicts**, charts, dashboard,
 notebooks, documentation links, **robustness of the BBC window**, the

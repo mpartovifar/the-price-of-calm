@@ -65,6 +65,10 @@ falsables. Una de ellas no se cumple — y es la más interesante.
 > Una **prueba fuera de muestra pre-registrada** sobre las temporadas 2025 y
 > 2026 confirma H2 y nada más — la pata IBEX de H1 cambia de signo. Ver
 > [Prueba fuera de muestra](#prueba-fuera-de-muestra-pre-registrada-y-después-ejecutada).
+>
+> **¿Ante un tribunal?** [`DEFENSE.md`](DEFENSE.md) (en inglés) reúne el
+> marcador final v1 → v2 → holdout, las amenazas a la validez y las respuestas
+> a las doce preguntas más difíciles, cada una enlazada a su evidencia.
 
 ### La conclusión
 
@@ -84,12 +88,14 @@ my-eda-project/
 ├── README.md                    # inglés (principal)
 ├── README.es.md                 # este documento (español)
 ├── SETUP.md / SETUP.en.md       # guía de instalación paso a paso (ES / EN)
-├── requirements.txt           # rangos de versiones flexibles
-├── requirements-lock.txt      # versiones exactas de un entorno verificado
-├── Makefile                   # tareas habituales: `make help`
-├── ruff.toml                  # reglas de lint
+├── DEFENSE.md                   # marcador final, amenazas a la validez, preguntas difíciles
+├── PREREGISTRATION.md           # la prueba fuera de muestra, fijada antes de sus datos
+├── requirements.txt             # rangos de versiones flexibles
+├── requirements-lock.txt        # versiones exactas de un entorno verificado
+├── Makefile                     # tareas habituales: `make help`
+├── ruff.toml                    # reglas de lint
 ├── tests/
-│   └── test_project.py          # 133 tests de verificación
+│   └── test_project.py          # 137 tests de verificación
 ├── presentation/                # el entregable de presentación
 └── src/
     ├── main.py                  # pipeline end-to-end (CLI)
@@ -143,7 +149,7 @@ streamlit run src/app.py
 # 4. Memoria
 jupyter lab src/memoria.ipynb
 
-# 5. Verificar que todo funciona (133 tests, ~50 s)
+# 5. Verificar que todo funciona (137 tests, ~50 s)
 python -m pytest tests/ -v
 ```
 
@@ -176,7 +182,7 @@ Dos momentos preparados para la defensa:
 python -m pytest tests/ -v
 ```
 
-**133 tests** en [`tests/test_project.py`](tests/test_project.py), sin necesidad
+**137 tests** en [`tests/test_project.py`](tests/test_project.py), sin necesidad
 de conexión. Cubren quince bloques: estructura del repositorio, ingesta,
 **higiene de datos**, feature engineering, análisis estadístico, **los
 veredictos de las tres hipótesis**, gráficos, dashboard, notebooks, enlaces de

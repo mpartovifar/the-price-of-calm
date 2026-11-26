@@ -352,7 +352,11 @@ def h3_volume_models(volume: pd.DataFrame, calendar: pd.DataFrame) -> pd.DataFra
     b is the Apr-Jun uplift that is NOT explained by the year's overall level
     or by the controls. Reported as a % uplift with a 95% HAC interval.
     """
-    lv = itx_log_volume(volume)
+    return volume_window_models(itx_log_volume(volume), calendar)
+
+
+def volume_window_models(lv: pd.Series, calendar: pd.DataFrame) -> pd.DataFrame:
+    """The H3 model ladder for any log-volume series and its own calendar."""
     flags = corporate_event_flags(lv.index, calendar)
     rows = []
     for name, controls in H3_MODELS.items():

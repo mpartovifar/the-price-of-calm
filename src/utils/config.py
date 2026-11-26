@@ -80,6 +80,25 @@ BOOTSTRAP_BLOCK_DAYS: int = 10     # ~two trading weeks: keeps vol clustering
 BOOTSTRAP_REPS: int = 5000
 RANDOM_SEED: int = 42              # fixed so every re-run prints the same CI
 
+# Inference that respects dependence (src/utils/inference.py).
+# Daily returns: Newey-West rule-of-thumb bandwidth, floor(4 * (n/100)^(2/9)).
+# Log volume is far more persistent (a busy week stays busy), so it gets a
+# fixed one-month bandwidth instead of the returns rule.
+HAC_LAGS_VOLUME: int = 21
+SIGNIFICANCE_LEVEL: float = 0.05
+TARGET_POWER: float = 0.80
+
+# Inditex corporate calendar used as H3 controls. Windows are in TRADING
+# days relative to the event (0 = event day). The dividend window was chosen
+# AFTER looking at the event-time volume profile (elevated from ~-10 to ~+10
+# sessions around every ex-date), so the results report a sensitivity check
+# over several widths rather than relying on this one choice.
+DIVIDEND_WINDOW: tuple[int, int] = (-10, 10)
+DIVIDEND_WINDOW_SENSITIVITY: tuple[int, ...] = (0, 5, 10, 15)
+RESULTS_WINDOW: tuple[int, int] = (0, 2)
+# Quarterly index expiry / rebalancing: third Friday of these months.
+EXPIRY_MONTHS: tuple[int, ...] = (3, 6, 9, 12)
+
 TRADING_DAYS_PER_YEAR: int = 252   # annualisation constant for vol and returns
 
 # Threshold used to count "extreme negative-return days" in H2.

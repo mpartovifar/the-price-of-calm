@@ -9,6 +9,7 @@ Reusable building blocks of the Zara vs Temu EDA.
     features    returns, base-100, event mask   (STEP B)
     analysis    H1/H2/H3 tables and tests       (STEP C)
     robustness  placebo windows, per-season, CI (STEP C-bis)
+    inference   HAC, calendar controls, Holm    (STEP C-ter)
     viz         the four 300-DPI charts         (STEP D)
 
 The package deliberately contains NO analysis logic of its own: `main.py`
@@ -16,6 +17,15 @@ orchestrates, these modules do the work, and the notebook imports the exact
 same functions, so the memoria can never drift away from the executed code.
 """
 
-from . import analysis, audit, config, features, ingestion, robustness, viz  # noqa: F401
+from . import (  # noqa: F401
+    analysis,
+    audit,
+    config,
+    features,
+    inference,
+    ingestion,
+    robustness,
+    viz,
+)
 
-__all__ = ["config", "audit", "ingestion", "features", "analysis", "robustness", "viz"]
+__all__ = ["config", "audit", "ingestion", "features", "analysis", "robustness", "inference", "viz"]

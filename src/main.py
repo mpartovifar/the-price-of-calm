@@ -52,6 +52,7 @@ from utils import (  # noqa: E402
     audit,
     config as cfg,
     features,
+    inference,
     ingestion,
     robustness,
     viz,
@@ -223,6 +224,50 @@ def run(offline: bool = False, charts: bool = True) -> dict[str, object]:
     analysis.to_markdown(alpha_ci, "robustness_bootstrap_ci.md",
                          "Robustness - block-bootstrap CI for BBC alpha")
 
+    # ---------------------------------------------------- INFERENCE v2 -----
+    print("\n### INFERENCE v2 | DEPENDENCE-ROBUST TESTS, CORPORATE-CALENDAR "
+          "CONTROLS, POWER AND MULTIPLE TESTING")
+    calendar = ingestion.load_corporate_calendar(refresh=not offline)
+    h1_hac = inference.h1_hac_tests(returns)
+    h2_hac = inference.h2_hac_tests(returns, genuine)
+    h3_models = inference.h3_volume_models(volume, calendar)
+    h3_div_sens = inference.h3_dividend_window_sensitivity(volume, calendar)
+    h3_bandwidth = inference.h3_hac_bandwidth_sensitivity(volume, calendar)
+    h3_placebo_ctl = inference.h3_controlled_placebo(volume, calendar)
+    h3_clean_years = inference.h3_per_year_clean(volume, calendar)
+    season_power = inference.season_level_power(per_season)
+    family = inference.confirmatory_family(h1_hac, h2_hac, h3_models)
+
+    show(h1_hac, "I.1 H1 with HAC errors, market model and weekly returns")
+    show(h2_hac, "I.2 H2 as a HAC test on squared returns")
+    show(h3_models, "I.3 H3 log-volume models with corporate-calendar controls")
+    show(h3_div_sens, "I.4 H3 sensitivity to the ex-dividend window width")
+    show(h3_bandwidth, "I.5 H3 sensitivity to the HAC bandwidth")
+    show(h3_placebo_ctl, "I.6 H3 placebo windows, before and after controls")
+    show(h3_clean_years, "I.7 H3 year by year on clean sessions only")
+    show(season_power, "I.8 What four seasons can detect")
+    show(family, "I.9 Confirmatory family with Holm correction")
+
+    for frame, filename, title in (
+        (h1_hac, "inference_h1_hac.md", "Inference v2 - H1 with HAC errors"),
+        (h2_hac, "inference_h2_hac.md", "Inference v2 - H2 squared-return HAC test"),
+        (h3_models, "inference_h3_volume_models.md",
+         "Inference v2 - H3 volume models with corporate-calendar controls"),
+        (h3_div_sens, "inference_h3_dividend_window_sensitivity.md",
+         "Inference v2 - H3 sensitivity to the ex-dividend window"),
+        (h3_bandwidth, "inference_h3_hac_bandwidth.md",
+         "Inference v2 - H3 sensitivity to the HAC bandwidth"),
+        (h3_placebo_ctl, "inference_h3_controlled_placebo.md",
+         "Inference v2 - H3 placebo windows after controls"),
+        (h3_clean_years, "inference_h3_per_year_clean.md",
+         "Inference v2 - H3 per year on clean sessions"),
+        (season_power, "inference_season_power.md",
+         "Inference v2 - season-level power"),
+        (family, "inference_holm_family.md",
+         "Inference v2 - confirmatory family, Holm-adjusted"),
+    ):
+        analysis.to_markdown(frame, filename, title)
+
     # =========================================================================
     # STEP D - VISUALISATION
     # =========================================================================
@@ -254,6 +299,13 @@ def run(offline: bool = False, charts: bool = True) -> dict[str, object]:
     verdicts = build_verdicts(h1_alpha, h1_performance, h2_tests, h2_risk, h3_tests)
     show(verdicts, "Hypothesis scorecard")
     analysis.to_markdown(verdicts, "verdicts.md", "Hypothesis scorecard")
+
+    verdicts2 = inference.verdicts_v2(
+        verdicts, family, h1_hac, h2_hac, h3_models, season_power
+    )
+    show(verdicts2, "Hypothesis scorecard v2 (HAC, calendar controls, Holm)")
+    analysis.to_markdown(verdicts2, "verdicts_v2.md",
+                         "Hypothesis scorecard v2 - v1 verdict next to the stricter test")
 
     audit.banner("DATA HYGIENE | FULL SHAPE AUDIT LEDGER")
     ledger = audit.ledger_frame()
@@ -300,7 +352,18 @@ def run(offline: bool = False, charts: bool = True) -> dict[str, object]:
         "per_season": per_season,
         "era": era,
         "alpha_ci": alpha_ci,
+        "calendar": calendar,
+        "h1_hac": h1_hac,
+        "h2_hac": h2_hac,
+        "h3_models": h3_models,
+        "h3_div_sens": h3_div_sens,
+        "h3_bandwidth": h3_bandwidth,
+        "h3_placebo_ctl": h3_placebo_ctl,
+        "h3_clean_years": h3_clean_years,
+        "season_power": season_power,
+        "family": family,
         "verdicts": verdicts,
+        "verdicts_v2": verdicts2,
         "ledger": ledger,
         "figures": figures,
     }

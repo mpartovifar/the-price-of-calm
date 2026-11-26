@@ -4,6 +4,7 @@
 PY      := .venv/bin/python
 PIP     := .venv/bin/pip
 RAW_DIR := src/data/raw
+HOLDOUT_DIR := src/data/holdout
 
 .DEFAULT_GOAL := help
 .PHONY: help venv install install-locked analysis holdout download app test lint checksums verify-data lock clean
@@ -39,11 +40,13 @@ test:  ## Run the test suite
 lint:  ## Lint with ruff
 	.venv/bin/ruff check src tests
 
-checksums:  ## Re-record SHA-256 sums of the raw CSVs
+checksums:  ## Re-record SHA-256 sums of the raw and holdout CSVs
 	cd $(RAW_DIR) && sha256sum *.csv > SHA256SUMS
+	cd $(HOLDOUT_DIR) && sha256sum *.csv > SHA256SUMS
 
-verify-data:  ## Check the raw CSVs still match their recorded sums
+verify-data:  ## Check the raw and holdout CSVs still match their recorded sums
 	cd $(RAW_DIR) && sha256sum -c SHA256SUMS
+	cd $(HOLDOUT_DIR) && sha256sum -c SHA256SUMS
 
 lock:  ## Regenerate requirements-lock.txt from the current .venv
 	@{ sed -n '1,4p' requirements-lock.txt; $(PIP) freeze --exclude-editable; } > requirements-lock.tmp

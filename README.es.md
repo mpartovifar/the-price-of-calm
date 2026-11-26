@@ -75,9 +75,12 @@ my-eda-project/
 ├── README.md                    # inglés (principal)
 ├── README.es.md                 # este documento (español)
 ├── SETUP.md / SETUP.en.md       # guía de instalación paso a paso (ES / EN)
-├── requirements.txt
+├── requirements.txt           # rangos de versiones flexibles
+├── requirements-lock.txt      # versiones exactas de un entorno verificado
+├── Makefile                   # tareas habituales: `make help`
+├── ruff.toml                  # reglas de lint
 ├── tests/
-│   └── test_project.py          # 97 tests de verificación
+│   └── test_project.py          # 98 tests de verificación
 ├── presentation/                # el entregable de presentación
 └── src/
     ├── main.py                  # pipeline end-to-end (CLI)
@@ -127,9 +130,11 @@ streamlit run src/app.py
 # 4. Memoria
 jupyter lab src/memoria.ipynb
 
-# 5. Verificar que todo funciona (97 tests, ~50 s)
+# 5. Verificar que todo funciona (98 tests, ~50 s)
 python -m pytest tests/ -v
 ```
+
+**Reproducibilidad.** En Linux/macOS, `make help` lista los atajos (`make install-locked`, `make analysis`, `make test`, `make lint`). `requirements-lock.txt` fija las versiones exactas con las que se verificaron los resultados, y `src/data/raw/SHA256SUMS` guarda la huella de la instantánea congelada de Yahoo Finance: un test falla si los datos crudos cambian (Yahoo sí revisa el histórico), así que cada cifra de este README se puede rastrear hasta los bytes exactos de los que salió.
 
 La memoria **ya viene ejecutada** (se lee en GitHub sin instalar nada) y se
 reejecuta entera sin conexión, porque reutiliza la caché.
@@ -158,7 +163,7 @@ Dos momentos preparados para la defensa:
 python -m pytest tests/ -v
 ```
 
-**97 tests** en [`tests/test_project.py`](tests/test_project.py), sin necesidad
+**98 tests** en [`tests/test_project.py`](tests/test_project.py), sin necesidad
 de conexión. Cubren once bloques: estructura del repositorio, ingesta,
 **higiene de datos**, feature engineering, análisis estadístico, **los
 veredictos de las tres hipótesis**, gráficos, dashboard, notebooks, enlaces de

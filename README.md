@@ -75,9 +75,12 @@ my-eda-project/
 ├── README.md                    # English (primary) — this file
 ├── README.es.md                 # Spanish mirror
 ├── SETUP.md / SETUP.en.md       # step-by-step install guide (ES / EN)
-├── requirements.txt
+├── requirements.txt           # flexible version ranges
+├── requirements-lock.txt      # exact pinned versions of a verified environment
+├── Makefile                   # common tasks: `make help`
+├── ruff.toml                  # lint rules
 ├── tests/
-│   └── test_project.py          # 97 verification tests
+│   └── test_project.py          # 98 verification tests
 ├── presentation/                # the presentation deliverable
 └── src/
     ├── main.py                  # end-to-end pipeline (CLI)
@@ -132,9 +135,11 @@ streamlit run src/app.py
 # 4. The report
 jupyter lab src/memoria.ipynb
 
-# 5. Verify everything works (97 tests, ~50 s)
+# 5. Verify everything works (98 tests, ~50 s)
 python -m pytest tests/ -v
 ```
+
+**Reproducibility.** On Linux/macOS, `make help` lists the shortcuts (`make install-locked`, `make analysis`, `make test`, `make lint`). `requirements-lock.txt` pins the exact versions the results were verified with, and `src/data/raw/SHA256SUMS` fingerprints the frozen Yahoo Finance snapshot: a test fails if the raw data ever changes (Yahoo does revise history), so the numbers in this README can always be traced to the exact bytes they came from.
 
 The report **ships already executed** (readable on GitHub with nothing
 installed) and re-runs end to end offline, because it reuses the cache.
@@ -163,7 +168,7 @@ Two moments prepared for the defence:
 python -m pytest tests/ -v
 ```
 
-**97 tests** in [`tests/test_project.py`](tests/test_project.py), no network
+**98 tests** in [`tests/test_project.py`](tests/test_project.py), no network
 required. Eleven blocks: repo structure, ingestion, **data hygiene**, feature
 engineering, statistics, **the three hypothesis verdicts**, charts, dashboard,
 notebooks, documentation links and **robustness of the BBC window**.

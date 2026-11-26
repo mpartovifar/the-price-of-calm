@@ -50,7 +50,14 @@ SRC_DIR = PROJECT_DIR / "src"
 sys.path.insert(0, str(SRC_DIR))
 
 import main as pipeline  # noqa: E402
-from utils import analysis, config as cfg, ingestion, robustness, viz  # noqa: E402
+from utils import (  # noqa: E402
+    analysis,
+    config as cfg,
+    inference,
+    ingestion,
+    robustness,
+    viz,
+)
 
 TOLERANCIA = 1e-9
 
@@ -798,6 +805,136 @@ class TestRobustez:
     def test_frente_a_pdd_el_intervalo_incluye_el_cero(self, resultados):
         fila = resultados["alpha_ci"].loc[f"{cfg.TARGET} - {cfg.COMPETITOR}"]
         assert not fila["CI_excludes_zero"]
+
+
+# =============================================================================
+# 12. INFERENCIA v2: HAC, CALENDARIO CORPORATIVO, POTENCIA Y HOLM
+# =============================================================================
+class TestInferencia:
+    """
+    Las pruebas v1 tratan cada día como una observación independiente. Aquí se
+    comprueba la maquinaria de la v2 y se fijan sus hallazgos, incluidos los
+    que debilitan las conclusiones originales.
+    """
+
+    def test_regla_de_newey_west(self):
+        assert inference.newey_west_lags(100) == 4
+        assert inference.newey_west_lags(257) == 4
+        assert inference.newey_west_lags(990) == 6
+
+    def test_hac_coincide_con_la_media_y_el_iid_en_ruido_blanco(self):
+        rng = np.random.default_rng(0)
+        x = rng.normal(0.001, 0.01, 5000)
+        res = inference.hac_mean_test(x)
+        assert abs(res["Estimate"] - x.mean()) < TOLERANCIA
+        assert abs(res["p_HAC"] - res["p_iid"]) < 0.02
+
+    def test_las_ventanas_de_eventos_cuentan_sesiones(self):
+        sesiones = pd.bdate_range("2023-01-02", "2023-12-29")
+        calendario = pd.DataFrame(
+            {"Date": pd.to_datetime(["2023-04-27", "2023-06-07"]),
+             "Event": ["ex_dividend", "results"]}
+        )
+        flags = inference.corporate_event_flags(sesiones, calendario)
+        assert flags["Dividend_window"].sum() == 21          # -10..+10
+        assert flags["Results_window"].sum() == 3            # 0..+2
+        expiraciones = sesiones[flags["Index_expiry"].to_numpy()]
+        assert list(expiraciones.strftime("%Y-%m-%d")) == [
+            "2023-03-17", "2023-06-16", "2023-09-15", "2023-12-15"
+        ]
+
+    def test_los_ex_dividendos_coinciden_con_los_saltos_del_adj_close(self):
+        """
+        Verificación cruzada con datos independientes: el ex-dividendo es el
+        día en que el cociente Adj Close / Close de Yahoo salta.
+        """
+        bruto = pd.read_csv(cfg.RAW_DIR / "yfinance_full_payload.csv",
+                            header=[0, 1], index_col=0, parse_dates=True)
+        cociente = bruto[("Adj Close", cfg.TARGET)] / bruto[("Close", cfg.TARGET)]
+        saltos = set(cociente.index[cociente.pct_change().abs() > 0.003])
+        cal = ingestion.load_corporate_calendar()
+        ventana = (cal["Date"] >= cfg.START_DATE) & (cal["Date"] < cfg.END_DATE)
+        exdiv = set(cal.loc[ventana & (cal["Event"] == "ex_dividend"), "Date"])
+        assert len(exdiv) == 8
+        assert exdiv == saltos
+
+    def test_hay_cuatro_resultados_al_anio(self):
+        cal = ingestion.load_corporate_calendar()
+        res = cal[(cal["Event"] == "results")
+                  & (cal["Date"] >= cfg.START_DATE) & (cal["Date"] < cfg.END_DATE)]
+        assert len(res) == 15                    # Mar 2021 .. Sep 2024
+        assert set(res["Date"].dt.month) == {3, 6, 9, 12}
+
+    def test_h1_hac_reproduce_la_media_v1(self, resultados):
+        hac = resultados["h1_hac"]
+        v1 = resultados["h1_alpha"]
+        for rival in (cfg.BENCHMARK, cfg.COMPETITOR):
+            nuevo = hac.loc[(f"{cfg.TARGET} vs {rival}", "BBC mean spread"), "Estimate_bps"]
+            viejo = v1.loc[(f"{cfg.TARGET} - {rival}", cfg.BBC_LABEL), "Mean_daily_excess_bps"]
+            assert abs(nuevo - viejo) < 1e-6
+
+    def test_la_beta_de_inditex_no_es_uno_exacto(self, resultados):
+        nota = resultados["h1_hac"].loc[
+            (f"{cfg.TARGET} vs {cfg.BENCHMARK}", "Market-model BBC alpha"), "Note"
+        ]
+        beta = float(nota.split("=")[1])
+        assert 0.8 < beta < 1.4 and abs(beta - 1.0) > 0.02
+
+    def test_h2_sobrevive_a_hac_y_a_rendimientos_semanales(self, resultados):
+        h2 = resultados["h2_hac"]
+        assert h2.loc[("Full period", "daily"), "p_HAC_one_sided"] < 1e-3
+        assert h2.loc[("Full period", "weekly"), "p_HAC_one_sided"] < 1e-3
+
+    def test_el_dividendo_explica_la_mayor_parte_del_volumen_de_q2(self, resultados):
+        """Hallazgo v2: con controles, el aumento de Q2 cae de ~29% a ~10%."""
+        m = resultados["h3_models"]
+        bruto = m.loc["M0: BBC + year effects", "BBC_uplift_%"]
+        neto = m.loc["M2: + ex-dividend window", "BBC_uplift_%"]
+        assert neto < bruto / 2
+        assert m.loc["M2: + ex-dividend window", "Dividend_window_uplift_%"] > 50
+        assert m.loc["M2: + ex-dividend window", "CI95_low_%"] < 0
+
+    def test_la_sensibilidad_incluye_la_ventana_por_defecto(self, resultados):
+        sens = resultados["h3_div_sens"]
+        lo, hi = cfg.DIVIDEND_WINDOW
+        fila = sens.loc[f"-{-lo}..+{hi}", "BBC_uplift_%"]
+        assert abs(fila - resultados["h3_models"].loc[
+            "M2: + ex-dividend window", "BBC_uplift_%"]) < 1e-9
+        # Cuanto más ancha la ventana del dividendo, menos queda para la BBC.
+        assert sens["BBC_uplift_%"].is_monotonic_decreasing
+
+    def test_el_ancho_de_banda_hac_esta_justificado(self, resultados):
+        banda = resultados["h3_bandwidth"]
+        fila = banda.loc[cfg.HAC_LAGS_VOLUME]
+        assert fila["Is_default"] == 1
+        assert abs(fila["Residual_autocorr_at_lag"]) < 0.1
+
+    def test_con_controles_abril_junio_no_es_la_mejor_ventana(self, resultados):
+        placebo = resultados["h3_placebo_ctl"]
+        assert len(placebo) == 12
+        assert placebo.loc["Apr-Jun", "Rank_controlled"] > 1
+
+    def test_cuatro_temporadas_no_bastan_para_el_efecto_observado(self, resultados):
+        pot = resultados["season_power"].loc[f"{cfg.TARGET} vs {cfg.BENCHMARK}"]
+        assert pot["Seasons"] == 4
+        assert pot["MDE_%"] > pot["Mean_season_excess_%"]
+        assert pot["Seasons_needed_for_observed_mean"] > 4
+
+    def test_holm_nunca_reduce_un_p_valor(self, resultados):
+        fam = resultados["family"]
+        assert list(fam.index) == ["H1a", "H1b", "H2", "H3"]
+        assert (fam["p_Holm"] >= fam["p_HAC_one_sided"] - TOLERANCIA).all()
+        assert fam.loc["H2", "Significant_after_Holm"]
+        assert not fam.loc["H1a", "Significant_after_Holm"]
+        assert not fam.loc["H3", "Significant_after_Holm"]
+
+    def test_marcador_v2(self, resultados):
+        v2 = resultados["verdicts_v2"]
+        assert len(v2) == 3
+        assert v2.iloc[0]["v2 verdict"].startswith("NOT SUPPORTED")
+        assert v2.iloc[1]["v2 verdict"].startswith("SUPPORTED")
+        assert v2.iloc[2]["v2 verdict"].startswith("NOT ESTABLISHED")
+        assert (cfg.TABLES_DIR / "verdicts_v2.md").exists()
 
 
 # =============================================================================

@@ -95,8 +95,9 @@ near-shored firms, and one classification judged by one person.
 
 ## 10. Open before this can be registered
 
-* The sourcing log (`src/data/sourcing/`) is still empty in the repository; classes for
-  ASOS and Primark are unresolved. See the limits in `thesis/07_discussion.md`.
+* The sourcing log (`src/data/sourcing/`) has ten of twelve rows, machine-reviewed only;
+  ASOS is disputed and the Primark and Zalando proximity rows are open. See the limits in
+  `thesis/07_discussion.md`.
 * The sample list and the cross-sectional standard deviation are not set.
 * The author has not reviewed this protocol. When they have, commit it unchanged and tag it
   (for example `prereg-v4`) before downloading any data.

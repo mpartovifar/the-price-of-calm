@@ -90,6 +90,7 @@ my-eda-project/
 ├── SETUP.md / SETUP.en.md       # guía de instalación paso a paso (ES / EN)
 ├── DEFENSE.md                   # marcador final, amenazas a la validez, preguntas difíciles
 ├── PREREGISTRATION.md           # la prueba fuera de muestra, fijada antes de sus datos
+├── CHANGELOG.md                 # generado desde los mensajes de commit: make changelog
 ├── requirements.txt             # rangos de versiones flexibles
 ├── requirements-lock.txt        # versiones exactas de un entorno verificado
 ├── Makefile                     # tareas habituales: `make help`

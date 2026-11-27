@@ -213,6 +213,21 @@ class TestHigiene:
             real = hashlib.sha256((carpeta / nombre).read_bytes()).hexdigest()
             assert real == hash_esperado, f"{nombre} no coincide con SHA256SUMS"
 
+    def test_leer_una_tabla_markdown_devuelve_lo_que_se_escribio(self, tmp_path, monkeypatch):
+        """La app lee las tablas con `from_markdown`: ida y vuelta sin pérdidas."""
+        monkeypatch.setattr(cfg, "TABLES_DIR", tmp_path)
+        original = pd.DataFrame(
+            {"Volumen": [2570435.8824, 6235050.8846], "Veredicto": ["a b", "(n.s.)"]},
+            index=pd.Index(["Ene", "Abr"], name="Mes"),
+        )
+        analysis.to_markdown(original, "t.md", "titulo")
+        leida = analysis.from_markdown("t.md")
+        assert list(leida.index) == ["Ene", "Abr"]
+        assert leida["Volumen"].dtype == float
+        assert abs(leida.loc["Abr", "Volumen"] - 6235050.8846) < 1e-3
+        assert list(leida["Veredicto"]) == ["a b", "(n.s.)"]
+        assert analysis.from_markdown("no_existe.md") is None
+
     def test_el_panel_alineado_no_tiene_nans(self, resultados):
         assert resultados["prices"].isna().sum().sum() == 0
 

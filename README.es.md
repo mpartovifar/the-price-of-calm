@@ -51,20 +51,30 @@ del 15% propuesto al principio no se puede contrastar con ese tamaño.
 
 ## Mapa del repositorio
 
-```
-src/main.py            pipeline (CLI): ingesta, variables, contrastes, gráficos, veredictos
-src/utils/             un módulo por paso: ingestion, features, analysis, inference,
-                       holdout, factors, panel, panel_tests, peers, external, robustness,
-                       sourcing, viz, audit, config
-src/app.py             panel interactivo (Streamlit)
-src/memoria.ipynb      cuaderno de la memoria, ya ejecutado
-src/notebooks/         cuaderno sandbox
-src/data/              CSV congelados con sumas de control (raw, holdout, panel, processed, sourcing)
-tests/                 batería de pruebas, sin red
-reports/               tablas y figuras generadas
-thesis/                manuscrito, carpeta de propuesta, referencias
-presentation/          generadores de presentación e infografía, tres idiomas
-```
+Cada archivo y carpeta es accesible desde aquí (datos, informes y capítulos de la tesis a través de sus carpetas).
+
+| Ruta | Contenido |
+|---|---|
+| [`src/main.py`](src/main.py) | Pipeline (CLI): ingesta, variables, contrastes, gráficos, veredictos |
+| [`src/app.py`](src/app.py) | Panel interactivo (Streamlit) |
+| [`src/memoria.ipynb`](src/memoria.ipynb) | Cuaderno de la memoria, ya ejecutado |
+| [`src/notebooks/01_sandbox.ipynb`](src/notebooks/01_sandbox.ipynb) | Cuaderno sandbox |
+| [`src/data/`](src/data/) | CSV congelados con sumas de control: raw, holdout, panel, processed, sourcing |
+| [`tests/`](tests/) | Batería de pruebas, sin red |
+| [`reports/`](reports/) | Tablas y figuras generadas |
+| [`thesis/`](thesis/) | Capítulos del manuscrito, carpeta de propuesta, referencias, generador del PDF |
+| [`thesis/tools/check_references.py`](thesis/tools/check_references.py) | Comprueba las referencias con Crossref |
+| [`presentation/`](presentation/) | Generadores de presentación e infografía y las tres infografías |
+| [`Makefile`](Makefile) | Atajos: `make help` |
+| [`requirements.txt`](requirements.txt) | Rangos de dependencias |
+| [`requirements-lock.txt`](requirements-lock.txt) | Versiones exactas verificadas |
+| [`ruff.toml`](ruff.toml) | Reglas de lint |
+| [`.github/workflows/tests.yml`](.github/workflows/tests.yml) | CI: lint y pruebas en cada push |
+| [`.changelog.cjs`](.changelog.cjs) | Ajustes del generador del changelog |
+| [`.changelog-package.json`](.changelog-package.json) | Archivo de paquete del generador del changelog |
+| [`.gitignore`](.gitignore) | Archivos fuera de git |
+| [`LICENSE`](LICENSE) | Licencia MIT |
+| **Módulos de `src/utils/`** | [`__init__.py`](src/utils/__init__.py); [`config`](src/utils/config.py) parámetros, rutas, paleta; [`audit`](src/utils/audit.py) registro de formas y control de NaN; [`ingestion`](src/utils/ingestion.py) descarga, caché, alineación de calendarios; [`features`](src/utils/features.py) rendimientos, base 100, máscara de eventos; [`analysis`](src/utils/analysis.py) tablas y contrastes de H1, H2 y H3; [`robustness`](src/utils/robustness.py) ventanas placebo, por temporada, intervalos; [`inference`](src/utils/inference.py) errores HAC, controles de calendario, Holm; [`peers`](src/utils/peers.py) H&M como control del mismo modelo; [`external`](src/utils/external.py) bodas y ventas de ropa del INE; [`holdout`](src/utils/holdout.py) contraste preregistrado fuera de muestra; [`factors`](src/utils/factors.py) factores Fama-French e índice de cadenas de suministro; [`panel`](src/utils/panel.py) precios y rendimientos del panel; [`panel_tests`](src/utils/panel_tests.py) estudios de panel A, B y C; [`sourcing`](src/utils/sourcing.py) validador del registro de aprovisionamiento; [`viz`](src/utils/viz.py) los cuatro gráficos a 300 DPI |
 
 ## Reproducir
 

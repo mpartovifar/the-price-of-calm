@@ -49,20 +49,30 @@ cannot be tested at that size.
 
 ## Repository map
 
-```
-src/main.py            pipeline (CLI): ingest, features, tests, charts, verdicts
-src/utils/             one module per step: ingestion, features, analysis, inference,
-                       holdout, factors, panel, panel_tests, peers, external, robustness,
-                       sourcing, viz, audit, config
-src/app.py             Streamlit dashboard
-src/memoria.ipynb      executed report notebook (Spanish)
-src/notebooks/         sandbox notebook
-src/data/              frozen, checksummed CSVs (raw, holdout, panel, processed, sourcing)
-tests/                 test suite, no network needed
-reports/               generated tables and figures
-thesis/                manuscript, proposal folder, references
-presentation/          deck and infographic builders, three languages
-```
+Every file and folder is reachable from here (data, reports and thesis chapters through their folders).
+
+| Path | Content |
+|---|---|
+| [`src/main.py`](src/main.py) | Pipeline (CLI): ingest, features, tests, charts, verdicts |
+| [`src/app.py`](src/app.py) | Streamlit dashboard |
+| [`src/memoria.ipynb`](src/memoria.ipynb) | Executed report notebook (Spanish) |
+| [`src/notebooks/01_sandbox.ipynb`](src/notebooks/01_sandbox.ipynb) | Sandbox notebook |
+| [`src/data/`](src/data/) | Frozen, checksummed CSVs: raw, holdout, panel, processed, sourcing |
+| [`tests/`](tests/) | Test suite, no network needed |
+| [`reports/`](reports/) | Generated tables and figures |
+| [`thesis/`](thesis/) | Manuscript chapters, proposal folder, references, PDF builder |
+| [`thesis/tools/check_references.py`](thesis/tools/check_references.py) | Checks the references against Crossref |
+| [`presentation/`](presentation/) | Deck and infographic builders and the three infographics |
+| [`Makefile`](Makefile) | Shortcuts: `make help` |
+| [`requirements.txt`](requirements.txt) | Dependency ranges |
+| [`requirements-lock.txt`](requirements-lock.txt) | Exact verified versions |
+| [`ruff.toml`](ruff.toml) | Lint rules |
+| [`.github/workflows/tests.yml`](.github/workflows/tests.yml) | CI: lint and tests on every push |
+| [`.changelog.cjs`](.changelog.cjs) | Changelog generator settings |
+| [`.changelog-package.json`](.changelog-package.json) | Changelog generator package file |
+| [`.gitignore`](.gitignore) | Files kept out of git |
+| [`LICENSE`](LICENSE) | MIT licence |
+| **Modules in `src/utils/`** | [`__init__.py`](src/utils/__init__.py); [`config`](src/utils/config.py) parameters, paths, palette; [`audit`](src/utils/audit.py) shape ledger and NaN guards; [`ingestion`](src/utils/ingestion.py) download, cache, calendar alignment; [`features`](src/utils/features.py) returns, base-100, event mask; [`analysis`](src/utils/analysis.py) H1, H2 and H3 tables and tests; [`robustness`](src/utils/robustness.py) placebo windows, per-season, intervals; [`inference`](src/utils/inference.py) HAC errors, calendar controls, Holm; [`peers`](src/utils/peers.py) H&M as a same-model control; [`external`](src/utils/external.py) INE weddings and clothing sales; [`holdout`](src/utils/holdout.py) pre-registered out-of-sample test; [`factors`](src/utils/factors.py) Fama-French factors and supply-chain index; [`panel`](src/utils/panel.py) panel prices and returns; [`panel_tests`](src/utils/panel_tests.py) panel studies A, B and C; [`sourcing`](src/utils/sourcing.py) sourcing-evidence log validator; [`viz`](src/utils/viz.py) the four 300-DPI charts |
 
 ## Reproduce
 

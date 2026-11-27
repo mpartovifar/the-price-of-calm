@@ -51,20 +51,30 @@ vorgeschlagene 15%-Äquivalenzgrenze bei dieser Größe nicht testbar ist.
 
 ## Repository-Übersicht
 
-```
-src/main.py            Pipeline (CLI): Einlesen, Merkmale, Tests, Diagramme, Urteile
-src/utils/             ein Modul pro Schritt: ingestion, features, analysis, inference,
-                       holdout, factors, panel, panel_tests, peers, external, robustness,
-                       sourcing, viz, audit, config
-src/app.py             Streamlit-Dashboard
-src/memoria.ipynb      ausgeführtes Berichts-Notebook (Spanisch)
-src/notebooks/         Sandbox-Notebook
-src/data/              eingefrorene CSV mit Prüfsummen (raw, holdout, panel, processed, sourcing)
-tests/                 Testsuite, ohne Netzwerk
-reports/               erzeugte Tabellen und Abbildungen
-thesis/                Manuskript, Vorschlagsordner, Literaturverzeichnis
-presentation/          Generatoren für Präsentation und Infografik, drei Sprachen
-```
+Jede Datei und jeder Ordner ist von hier erreichbar (Daten, Berichte und Thesis-Kapitel über ihre Ordner).
+
+| Pfad | Inhalt |
+|---|---|
+| [`src/main.py`](src/main.py) | Pipeline (CLI): Einlesen, Merkmale, Tests, Diagramme, Urteile |
+| [`src/app.py`](src/app.py) | Streamlit-Dashboard |
+| [`src/memoria.ipynb`](src/memoria.ipynb) | Ausgeführtes Berichts-Notebook (Spanisch) |
+| [`src/notebooks/01_sandbox.ipynb`](src/notebooks/01_sandbox.ipynb) | Sandbox-Notebook |
+| [`src/data/`](src/data/) | Eingefrorene CSV mit Prüfsummen: raw, holdout, panel, processed, sourcing |
+| [`tests/`](tests/) | Testsuite, ohne Netzwerk |
+| [`reports/`](reports/) | Erzeugte Tabellen und Abbildungen |
+| [`thesis/`](thesis/) | Manuskript-Kapitel, Vorschlagsordner, Literatur, PDF-Generator |
+| [`thesis/tools/check_references.py`](thesis/tools/check_references.py) | Prüft die Literatur gegen Crossref |
+| [`presentation/`](presentation/) | Generatoren für Präsentation und Infografik und die drei Infografiken |
+| [`Makefile`](Makefile) | Kurzbefehle: `make help` |
+| [`requirements.txt`](requirements.txt) | Abhängigkeitsbereiche |
+| [`requirements-lock.txt`](requirements-lock.txt) | Exakte geprüfte Versionen |
+| [`ruff.toml`](ruff.toml) | Lint-Regeln |
+| [`.github/workflows/tests.yml`](.github/workflows/tests.yml) | CI: Lint und Tests bei jedem Push |
+| [`.changelog.cjs`](.changelog.cjs) | Einstellungen des Changelog-Generators |
+| [`.changelog-package.json`](.changelog-package.json) | Paketdatei des Changelog-Generators |
+| [`.gitignore`](.gitignore) | Von git ausgenommene Dateien |
+| [`LICENSE`](LICENSE) | MIT-Lizenz |
+| **Module in `src/utils/`** | [`__init__.py`](src/utils/__init__.py); [`config`](src/utils/config.py) Parameter, Pfade, Palette; [`audit`](src/utils/audit.py) Formprotokoll und NaN-Prüfungen; [`ingestion`](src/utils/ingestion.py) Download, Cache, Kalenderabgleich; [`features`](src/utils/features.py) Renditen, Basis 100, Ereignismaske; [`analysis`](src/utils/analysis.py) Tabellen und Tests zu H1, H2 und H3; [`robustness`](src/utils/robustness.py) Placebo-Fenster, je Saison, Intervalle; [`inference`](src/utils/inference.py) HAC-Fehler, Kalenderkontrollen, Holm; [`peers`](src/utils/peers.py) H&M als Kontrolle desselben Modells; [`external`](src/utils/external.py) INE-Hochzeiten und Bekleidungsumsätze; [`holdout`](src/utils/holdout.py) vorregistrierter Out-of-Sample-Test; [`factors`](src/utils/factors.py) Fama-French-Faktoren und Lieferkettenindex; [`panel`](src/utils/panel.py) Panelkurse und -renditen; [`panel_tests`](src/utils/panel_tests.py) Panelstudien A, B und C; [`sourcing`](src/utils/sourcing.py) Prüfung des Beschaffungsprotokolls; [`viz`](src/utils/viz.py) die vier 300-DPI-Diagramme |
 
 ## Reproduzieren
 

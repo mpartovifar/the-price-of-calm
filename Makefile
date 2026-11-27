@@ -8,7 +8,7 @@ HOLDOUT_DIR := src/data/holdout
 PANEL_DIR := src/data/panel
 
 .DEFAULT_GOAL := help
-.PHONY: help venv install install-locked analysis holdout panel download app test lint checksums verify-data lock changelog sourcing sourcing-strict clean
+.PHONY: help venv install install-locked analysis holdout panel download app test lint deck checksums verify-data lock changelog sourcing sourcing-strict clean
 
 help:  ## Show this list
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-15s %s\n", $$1, $$2}'
@@ -42,7 +42,10 @@ test:  ## Run the test suite
 	MPLBACKEND=Agg $(PY) -m pytest tests/ -q
 
 lint:  ## Lint with ruff
-	.venv/bin/ruff check src tests
+	.venv/bin/ruff check src tests presentation thesis
+
+deck:  ## Build the decks and infographics in English, Spanish and German
+	MPLBACKEND=Agg $(PY) presentation/build.py
 
 checksums:  ## Re-record SHA-256 sums of the raw, holdout and panel CSVs
 	cd $(RAW_DIR) && sha256sum *.csv > SHA256SUMS

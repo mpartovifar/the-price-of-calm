@@ -1,4 +1,4 @@
-# EDA "Zara vs Temu - La Temporada de BBC"
+# The Price of Calm (Zara vs Temu, BBC season)
 # Versions below are the ones the pipeline was developed and verified against
 # (Python 3.14, Windows 11). Lower bounds are given rather than pins so the
 # project still installs on a bootcamp Anaconda environment.
@@ -21,6 +21,9 @@ pytest>=8.0            # verified on 9.2.0
 
 # Only needed to open / re-run src/memoria.ipynb
 jupyter>=1.0
+
+# Slide decks and infographics in en/es/de: make deck
+python-pptx>=1.0     # verified on 1.0.2
 
 # Linting: make lint
 ruff>=0.6             # verified on 0.17.6

@@ -100,6 +100,7 @@ python-calamine==0.10.0
 python-dateutil==4.0.0
 python-json-logger==4.2.0
 python-multipart==0.0.34
+python-pptx==1.0.2
 pytz==2026.6
 PyYAML==6.0.4
 pyzmq==27.3.0
@@ -137,4 +138,5 @@ websocket-client==1.9.2
 websockets==17.4
 widgetsnbextension==4.0.16
 wrapt==2.5.2
+xlsxwriter==3.3.4
 yfinance==1.8.0

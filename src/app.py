@@ -61,6 +61,31 @@ def table(name: str) -> pd.DataFrame | None:
     return None if frame is None else frame.reset_index()
 
 
+QUESTIONS = {
+    "H1a": "Did Inditex beat the Spanish market in April to June?",
+    "H1b": "Did Inditex beat Temu's owner in April to June?",
+    "H2": "Is Temu's owner more volatile than Inditex?",
+    "H3": "Does Inditex trade more heavily in April to June, net of dividend and results dates?",
+}
+
+
+def plain_holdout(holdout: pd.DataFrame) -> pd.DataFrame:
+    """The pre-registered holdout in plain language: the question, what was found, the verdict."""
+    rows = []
+    for _, r in holdout.iterrows():
+        est = float(r["Estimate"])
+        found = f"{est:.1f}x volatility ratio" if r["Unit"] == "vol ratio" else f"{est:+.1f} {r['Unit']}"
+        verdict = str(r["Holdout verdict"])
+        if verdict.startswith("CONFIRMED"):
+            plain = "Yes, confirmed"
+        elif "wrong direction" in verdict:
+            plain = "No (the wrong way round)"
+        else:
+            plain = "Not proven (right direction, not significant)"
+        rows.append({"Question": QUESTIONS.get(r["ID"], r["Test"]), "What the data show": found, "Answer": plain})
+    return pd.DataFrame(rows)
+
+
 def card(kind: str, title: str, body: str) -> None:
     st.markdown(f'<div class="card {kind}"><h4>{title}</h4><p>{body}</p></div>', unsafe_allow_html=True)
 
@@ -163,7 +188,12 @@ with tabs[2]:
     holdout = table("holdout_verdicts.md")
     st.markdown("**Pre-registered test on unseen 2025-2026 data** (written down before the data were downloaded)")
     if holdout is not None:
-        st.dataframe(holdout[["ID", "Test", "Estimate", "Unit", "p_Holm", "Holdout verdict"]], hide_index=True, width="stretch")
+        st.dataframe(plain_holdout(holdout), hide_index=True, width="stretch")
+        with st.expander("Technical detail: the statistical tests"):
+            detail = holdout[["ID", "Test", "Estimate", "Unit", "p_Holm", "Holdout verdict"]].copy()
+            detail["p_Holm"] = detail["p_Holm"].map(lambda p: "< 0.001" if p < 0.001 else f"{p:.3f}")
+            st.dataframe(detail, hide_index=True, width="stretch")
+            st.caption("HAC = standard errors robust to day-to-day dependence. Holm = correction for running several tests.")
     pooled = table("holdout_pooled.md")
     if pooled is not None:
         first = pooled.iloc[0]
@@ -186,14 +216,23 @@ with tabs[3]:
          ("4. Pre-registered panel (10 firms, 2010-2026)", "No seasonal premium; Inditex about 40% calmer than European peers")],
         columns=["Round", "Result"])
     st.dataframe(rounds, hide_index=True, width="stretch")
-    verdicts = table("verdicts_v2.md")
-    if verdicts is not None:
-        st.markdown("#### First pass next to the stricter re-test")
-        st.dataframe(verdicts, hide_index=True, width="stretch")
-    panel_verdicts = table("panel_verdicts.md")
-    if panel_verdicts is not None:
-        st.markdown("#### Panel study: confirmatory tests")
-        st.dataframe(panel_verdicts[["ID", "Test", "Estimate", "p_Holm", "Verdict"]], hide_index=True, width="stretch")
+    st.markdown("#### Each claim, round by round")
+    matrix = pd.DataFrame(
+        [("Seasonal alpha (April-June)", "Failed vs Temu", "p = 0.063 after correction", "-6.3 bps/day", "Not supported"),
+         ("Calm vs Temu's owner", "3.0x", "Confirmed", "1.5x, confirmed", "Supported"),
+         ("April volume spike", "+38%", "+10%, not significant", "+12.6%, not significant", "Not established")],
+        columns=["Claim", "First pass", "Stricter tests", "Unseen data", "Final"])
+    st.dataframe(matrix, hide_index=True, width="stretch")
+    st.caption("Zara's calm is the only claim that survived every round.")
+    with st.expander("Technical detail: the committed result tables"):
+        verdicts = table("verdicts_v2.md")
+        if verdicts is not None:
+            st.markdown("First pass next to the stricter re-test")
+            st.dataframe(verdicts, hide_index=True, width="stretch")
+        panel_verdicts = table("panel_verdicts.md")
+        if panel_verdicts is not None:
+            st.markdown("Panel study: confirmatory tests")
+            st.dataframe(panel_verdicts[["ID", "Test", "Estimate", "p_Holm", "Verdict"]], hide_index=True, width="stretch")
 
 # --- 5. limits and next steps --------------------------------------------------------------
 with tabs[4]:

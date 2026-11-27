@@ -648,6 +648,27 @@ class TestApp:
         for palabra in ("Resumen", "Temporada", "Riesgo", "Síntesis", "sesiones reales", "Higiene"):
             assert palabra not in texto, palabra
 
+    def test_la_estacionalidad_se_explica_en_lenguaje_llano(self, app_module):
+        at = self._correr(app_module)
+        tablas = [d.value for d in at.dataframe]
+        llanas = [d for d in tablas if "Question" in d.columns]
+        assert llanas, "falta la tabla en lenguaje llano"
+        preguntas = " ".join(llanas[0]["Question"])
+        assert "Did Inditex beat the Spanish market in April to June?" in preguntas
+        assert set(llanas[0]["Answer"]) == {"No (the wrong way round)", "Yes, confirmed",
+                                            "Not proven (right direction, not significant)"}
+
+    def test_la_trayectoria_de_evidencia_resume_cada_afirmacion_por_ronda(self, app_module):
+        at = self._correr(app_module)
+        matrices = [d.value for d in at.dataframe if "Claim" in d.value.columns]
+        assert matrices and len(matrices[0]) == 3
+        assert "Not established" in set(matrices[0]["Final"])
+
+    def test_el_grafico_de_riesgo_no_atribuye_causa_al_near_shoring(self):
+        texto = (SRC_DIR / "utils" / "viz.py").read_text(encoding="utf-8")
+        assert "Near-shoring compresses" not in texto
+        assert "Inditex has a thinner downside tail" in texto
+
     def test_el_filtro_de_anios_recalcula_las_metricas(self, app_module):
         completo = self._correr(app_module)
         filtrado = self._correr(app_module)

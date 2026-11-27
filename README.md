@@ -98,7 +98,7 @@ my-eda-project/
 ├── Makefile                     # common tasks: `make help`
 ├── ruff.toml                    # lint rules
 ├── tests/
-│   └── test_project.py          # 168 verification tests
+│   └── test_project.py          # 169 verification tests
 ├── presentation/                # the presentation deliverable
 └── src/
     ├── main.py                  # end-to-end pipeline (CLI)
@@ -160,7 +160,7 @@ streamlit run src/app.py
 # 4. The report
 jupyter lab src/memoria.ipynb
 
-# 5. Verify everything works (168 tests, ~1 min)
+# 5. Verify everything works (169 tests, ~1 min)
 python -m pytest tests/ -v
 ```
 
@@ -195,7 +195,7 @@ Two moments prepared for the defence:
 python -m pytest tests/ -v
 ```
 
-**168 tests** in [`tests/test_project.py`](tests/test_project.py), no network
+**169 tests** in [`tests/test_project.py`](tests/test_project.py), no network
 required. Sixteen blocks: repo structure, ingestion, **data hygiene**, feature
 engineering, statistics, **the three hypothesis verdicts**, charts, dashboard,
 notebooks, documentation links, **robustness of the BBC window**, the

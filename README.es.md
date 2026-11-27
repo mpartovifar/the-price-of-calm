@@ -95,7 +95,7 @@ my-eda-project/
 ├── Makefile                     # tareas habituales: `make help`
 ├── ruff.toml                    # reglas de lint
 ├── tests/
-│   └── test_project.py          # 137 tests de verificación
+│   └── test_project.py          # 140 tests de verificación
 ├── presentation/                # el entregable de presentación
 └── src/
     ├── main.py                  # pipeline end-to-end (CLI)
@@ -120,7 +120,7 @@ my-eda-project/
         └── viz.py               # los 4 gráficos a 300 DPI
 └── reports/
     ├── figures/                 # 4 PNG a 300 DPI para la presentación
-    └── tables/                  # 16 tablas en markdown + ledger de auditoría
+    └── tables/                  # 45 tablas en markdown + ledger de auditoría
 ```
 
 ---
@@ -149,7 +149,7 @@ streamlit run src/app.py
 # 4. Memoria
 jupyter lab src/memoria.ipynb
 
-# 5. Verificar que todo funciona (137 tests, ~50 s)
+# 5. Verificar que todo funciona (140 tests, ~50 s)
 python -m pytest tests/ -v
 ```
 
@@ -162,9 +162,11 @@ reejecuta entera sin conexión, porque reutiliza la caché.
 
 ## Demo interactivo
 
-`streamlit run src/app.py` levanta un dashboard de 6 pestañas pensado como
+`streamlit run src/app.py` (o `make app`) levanta un dashboard de 7 pestañas pensado como
 apoyo a la presentación: cada hipótesis combina su gráfico definitivo a 300 DPI
-con controles que recalculan los números **en directo** delante del público.
+con controles que recalculan los números **en directo** delante del público. La
+séptima pestaña, **v2 y fuera de muestra**, muestra la prueba más estricta y el
+holdout pre-registrado a partir de las tablas del informe.
 
 Dos momentos preparados para la defensa:
 
@@ -182,7 +184,7 @@ Dos momentos preparados para la defensa:
 python -m pytest tests/ -v
 ```
 
-**137 tests** en [`tests/test_project.py`](tests/test_project.py), sin necesidad
+**140 tests** en [`tests/test_project.py`](tests/test_project.py), sin necesidad
 de conexión. Cubren quince bloques: estructura del repositorio, ingesta,
 **higiene de datos**, feature engineering, análisis estadístico, **los
 veredictos de las tres hipótesis**, gráficos, dashboard, notebooks, enlaces de

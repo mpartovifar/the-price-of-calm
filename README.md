@@ -94,7 +94,7 @@ my-eda-project/
 ├── Makefile                     # common tasks: `make help`
 ├── ruff.toml                    # lint rules
 ├── tests/
-│   └── test_project.py          # 137 verification tests
+│   └── test_project.py          # 140 verification tests
 ├── presentation/                # the presentation deliverable
 └── src/
     ├── main.py                  # end-to-end pipeline (CLI)
@@ -119,7 +119,7 @@ my-eda-project/
         └── viz.py               # the four 300-DPI charts
 └── reports/
     ├── figures/                 # 4 PNGs at 300 DPI for the presentation
-    └── tables/                  # 16 markdown tables + the audit ledger
+    └── tables/                  # 45 markdown tables + the audit ledger
 ```
 
 > **Note on language:** the report (`memoria.ipynb`) and the app UI are in Spanish,
@@ -153,7 +153,7 @@ streamlit run src/app.py
 # 4. The report
 jupyter lab src/memoria.ipynb
 
-# 5. Verify everything works (137 tests, ~50 s)
+# 5. Verify everything works (140 tests, ~50 s)
 python -m pytest tests/ -v
 ```
 
@@ -166,9 +166,11 @@ installed) and re-runs end to end offline, because it reuses the cache.
 
 ## Interactive demo
 
-`streamlit run src/app.py` launches a six-tab dashboard built as presentation
-support: each hypothesis pairs its final 300-DPI chart with controls that
-recompute the numbers **live** in front of the audience.
+`streamlit run src/app.py` launches a seven-tab dashboard (`make app`) built as
+presentation support: each hypothesis pairs its final 300-DPI chart with
+controls that recompute the numbers **live** in front of the audience. The
+seventh tab, **v2 and out-of-sample**, shows the stricter re-test and the
+pre-registered holdout from the committed report tables.
 
 Two moments prepared for the defence:
 
@@ -186,7 +188,7 @@ Two moments prepared for the defence:
 python -m pytest tests/ -v
 ```
 
-**137 tests** in [`tests/test_project.py`](tests/test_project.py), no network
+**140 tests** in [`tests/test_project.py`](tests/test_project.py), no network
 required. Fifteen blocks: repo structure, ingestion, **data hygiene**, feature
 engineering, statistics, **the three hypothesis verdicts**, charts, dashboard,
 notebooks, documentation links, **robustness of the BBC window**, the

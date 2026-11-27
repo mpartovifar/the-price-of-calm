@@ -243,7 +243,7 @@ VERDICTS | WHAT THE DATA SAYS ABOUT EACH PRE-STATED HYPOTHESIS
 
 ```
 reports/figures/     4 gráficos PNG a 300 DPI (los del PowerPoint)
-reports/tables/      16 tablas en markdown + el ledger de auditoría
+reports/tables/      45 tablas en markdown + el ledger de auditoría
 src/data/processed/  4 CSV listos para análisis
 src/data/raw/        la descarga original cacheada
 ```

@@ -1426,6 +1426,28 @@ class TestPanel:
             assert f"{d['Share_of_total_%'].iloc[i]:.1f}%" in cap6
         assert "+173" in cap6 and "287" in cap6
 
+    def test_la_lista_de_referencias_tiene_estado_y_los_doi_coinciden(self):
+        """Cada referencia declara cómo se verificó; las verificadas en Crossref llevan DOI y salen en el listado."""
+        carpeta = PROJECT_DIR / "thesis"
+        bib = (carpeta / "references.bib").read_text(encoding="utf-8")
+        md = (carpeta / "references.md").read_text(encoding="utf-8")
+        entradas = re.findall(r"@\w+\{(\w+),(.*?)\n\}", bib, re.S)
+        assert len(entradas) == 23
+        estados = {}
+        for clave, cuerpo in entradas:
+            estado = re.search(r"verification\s*=\s*\{([\w-]+)\}", cuerpo).group(1)
+            assert estado in {"crossref", "publisher-page", "manual"}, clave
+            estados[clave] = estado
+            doi = re.search(r"doi\s*=\s*\{([^}]+)\}", cuerpo)
+            if estado == "crossref":
+                assert doi, f"{clave} verificada en Crossref pero sin DOI"
+            if doi:
+                assert doi.group(1).lower() in md.lower(), f"El DOI de {clave} no aparece en references.md"
+            if estado == "manual" and clave != "frenchdatalibrary":
+                assert "UNVERIFIED" in cuerpo, f"{clave} es manual y debe avisar de lo no verificado"
+        assert sum(e == "crossref" for e in estados.values()) == 16
+        assert sum(e == "manual" for e in estados.values()) == 4
+
     def test_el_universo_cumple_lo_fijado_en_el_preregistro(self):
         texto = (PROJECT_DIR / "PREREGISTRATION_PANEL.md").read_text(encoding="utf-8")
         for tk in panel.panel_tickers():

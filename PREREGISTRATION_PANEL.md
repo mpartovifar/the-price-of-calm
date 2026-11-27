@@ -174,8 +174,18 @@ Any change to the tests above after the panel data is downloaded must be listed
 here, in a separate commit, with the reason. Results under the registered
 specification are reported regardless.
 
-None. No registered test, sample, control or decision rule was changed. One
+No registered test, sample, control or decision rule was changed. One
 exploratory analysis was **added** after the data were seen (section 14).
+
+**2026-11-27, sourcing log.** The evidence log (`src/data/sourcing/`) was reviewed by
+Claude on the author's authorisation (machine review, not human review). For **ASOS**
+(ASC.L) the 2025 annual report names suppliers in the UK, Turkey, China, India and
+Bangladesh and describes in-house own brands, so the class assumed in section 3,
+`platform-not-applicable`, is **disputed** (assessed `mixed`). The registered tests do not
+depend on this class: the primary peer set is unchanged, and `current_assumption` was not
+edited. The Primark and Zalando proximity rows have no usable evidence and stay `todo`.
+The sourcing-subset and leave-one-out checks (`panel_b_robustness.md`) were not re-run
+because no class used in them changed.
 
 ## 14. Added after the data were seen (exploratory, outside the registered family)
 

@@ -54,7 +54,7 @@ Every file and folder is reachable from here (data, reports and thesis chapters 
 | Path | Content |
 |---|---|
 | [`src/main.py`](src/main.py) | Pipeline (CLI): ingest, features, tests, charts, verdicts |
-| [`src/app.py`](src/app.py) | Streamlit dashboard |
+| [`src/app.py`](src/app.py) | Streamlit dashboard for business teams (English): the answer, calm, seasonality, evidence, limits |
 | [`src/memoria.ipynb`](src/memoria.ipynb) | Executed report notebook (Spanish) |
 | [`src/notebooks/01_sandbox.ipynb`](src/notebooks/01_sandbox.ipynb) | Sandbox notebook |
 | [`src/data/`](src/data/) | Frozen, checksummed CSVs: raw, holdout, panel, processed, sourcing |

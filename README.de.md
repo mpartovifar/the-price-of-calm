@@ -56,7 +56,7 @@ Jede Datei und jeder Ordner ist von hier erreichbar (Daten, Berichte und Thesis-
 | Pfad | Inhalt |
 |---|---|
 | [`src/main.py`](src/main.py) | Pipeline (CLI): Einlesen, Merkmale, Tests, Diagramme, Urteile |
-| [`src/app.py`](src/app.py) | Streamlit-Dashboard |
+| [`src/app.py`](src/app.py) | Streamlit-Dashboard für Fachbereiche (englisch): Antwort, Ruhe, Saisonalität, Belege, Grenzen |
 | [`src/memoria.ipynb`](src/memoria.ipynb) | Ausgeführtes Berichts-Notebook (Spanisch) |
 | [`src/notebooks/01_sandbox.ipynb`](src/notebooks/01_sandbox.ipynb) | Sandbox-Notebook |
 | [`src/data/`](src/data/) | Eingefrorene CSV mit Prüfsummen: raw, holdout, panel, processed, sourcing |

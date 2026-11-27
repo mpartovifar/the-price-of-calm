@@ -56,7 +56,7 @@ Cada archivo y carpeta es accesible desde aquí (datos, informes y capítulos de
 | Ruta | Contenido |
 |---|---|
 | [`src/main.py`](src/main.py) | Pipeline (CLI): ingesta, variables, contrastes, gráficos, veredictos |
-| [`src/app.py`](src/app.py) | Panel interactivo (Streamlit) |
+| [`src/app.py`](src/app.py) | Panel de Streamlit para equipos de negocio (en inglés): respuesta, calma, estacionalidad, evidencia, límites |
 | [`src/memoria.ipynb`](src/memoria.ipynb) | Cuaderno de la memoria, ya ejecutado |
 | [`src/notebooks/01_sandbox.ipynb`](src/notebooks/01_sandbox.ipynb) | Cuaderno sandbox |
 | [`src/data/`](src/data/) | CSV congelados con sumas de control: raw, holdout, panel, processed, sourcing |

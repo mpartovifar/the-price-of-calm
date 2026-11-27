@@ -608,6 +608,7 @@ class TestGraficos:
 # 8. DASHBOARD DE STREAMLIT
 # =============================================================================
 class TestApp:
+    """El dashboard es de negocio, en ingles, y cuenta la conclusion final."""
 
     @pytest.fixture(scope="class")
     @classmethod
@@ -616,60 +617,58 @@ class TestApp:
         from streamlit.testing.v1 import AppTest
         return AppTest
 
-    def test_la_app_arranca_sin_excepciones(self, app_module):
-        at = app_module.from_file(str(SRC_DIR / "app.py"), default_timeout=300).run()
-        assert not at.exception, [e.value for e in at.exception]
-        assert len(at.tabs) == 7
+    @staticmethod
+    def _correr(app_module):
+        return app_module.from_file(str(SRC_DIR / "app.py"), default_timeout=300).run()
 
-    def test_la_pestana_v2_muestra_las_tablas_del_informe(self, app_module):
-        at = app_module.from_file(str(SRC_DIR / "app.py"), default_timeout=300).run()
+    def test_la_app_arranca_con_las_cinco_pestanas(self, app_module):
+        at = self._correr(app_module)
         assert not at.exception, [e.value for e in at.exception]
-        assert "v2" in at.tabs[6].label
-        assert len(at.tabs[6].dataframe) >= 9
-        # ... y no aparece ningún aviso de tabla ausente
-        assert not [c for c in at.caption if "Falta `reports/tables" in c.value]
+        assert [t.label for t in at.tabs] == [
+            "The answer", "Calm", "Seasonality", "Evidence trail", "Limits and next steps"]
 
-    def test_la_tarjeta_de_h3_ya_no_dice_que_se_cumple(self, app_module):
-        at = app_module.from_file(str(SRC_DIR / "app.py"), default_timeout=300).run()
-        html = " ".join(m.value for m in at.markdown)
-        assert "H3 · Liquidez estacional: no demostrada" in html
-        assert "✅ H3" not in html
-        assert any("solo H2 se mantiene" in w.value for w in at.warning)
+    def test_las_cifras_clave_coinciden_con_el_readme_y_las_tablas(self, app_module):
+        at = self._correr(app_module)
+        valores = {m.label: m.value for m in at.metric}
+        assert valores["Temu's owner vs Inditex, volatility"] == "3.0x"
+        assert valores["Same ratio on unseen data"] == "1.5x"
+        assert valores["Inditex vs European peers, idiosyncratic risk"] == "39% lower"
+        assert valores["Smallest seasonal edge detectable against the IBEX"] == "10.5% per season"
+
+    def test_dice_que_es_un_proyecto_en_curso_y_no_promete_causalidad(self, app_module):
+        at = self._correr(app_module)
+        texto = " ".join(m.value for m in at.markdown) + " " + " ".join(c.value for c in at.caption)
+        assert "ongoing project" in texto
+        assert "Cannot be tested: that near-shoring is the reason" in texto
+        assert "Does not hold: a wedding-season edge" in texto
+
+    def test_no_queda_texto_en_espanol_en_la_interfaz(self, app_module):
+        at = self._correr(app_module)
+        texto = " ".join(m.value for m in at.markdown) + " " + " ".join(c.value for c in at.caption)
+        for palabra in ("Resumen", "Temporada", "Riesgo", "Síntesis", "sesiones reales", "Higiene"):
+            assert palabra not in texto, palabra
 
     def test_el_filtro_de_anios_recalcula_las_metricas(self, app_module):
-        """Lo que el usuario vio roto: los controles tienen que mover números."""
-        completo = app_module.from_file(
-            str(SRC_DIR / "app.py"), default_timeout=300
-        ).run()
-        valor_completo = completo.metric[0].value
-
-        filtrado = app_module.from_file(
-            str(SRC_DIR / "app.py"), default_timeout=300
-        ).run()
+        completo = self._correr(app_module)
+        filtrado = self._correr(app_module)
         filtrado.select_slider[0].set_value((2022, 2023))
         filtrado.run()
-
         assert not filtrado.exception, [e.value for e in filtrado.exception]
-        assert filtrado.metric[0].value != valor_completo, (
-            "El filtro de años no está recalculando las métricas"
-        )
+        antes = {m.label: m.value for m in completo.metric}
+        despues = {m.label: m.value for m in filtrado.metric}
+        assert antes["Inditex (Zara): annual volatility"] != despues["Inditex (Zara): annual volatility"]
 
     def test_el_umbral_de_desplome_recalcula_los_recuentos(self, app_module):
-        at = app_module.from_file(str(SRC_DIR / "app.py"), default_timeout=300).run()
-        antes = [m.value for m in at.metric]
+        at = self._correr(app_module)
+        antes = {m.label: m.value for m in at.metric}
         at.slider[0].set_value(-10.0)
         at.run()
         assert not at.exception
-        assert [m.value for m in at.metric] != antes
-
-    def test_el_modo_presentacion_no_rompe(self, app_module):
-        at = app_module.from_file(str(SRC_DIR / "app.py"), default_timeout=300).run()
-        at.toggle[0].set_value(False)
-        at.run()
-        assert not at.exception, [e.value for e in at.exception]
+        despues = {m.label: m.value for m in at.metric}
+        assert despues["PDD Holdings (Temu): crash days"] != antes["PDD Holdings (Temu): crash days"]
 
     def test_el_control_de_sesiones_reales_funciona(self, app_module):
-        at = app_module.from_file(str(SRC_DIR / "app.py"), default_timeout=300).run()
+        at = self._correr(app_module)
         at.checkbox[0].set_value(True)
         at.run()
         assert not at.exception, [e.value for e in at.exception]

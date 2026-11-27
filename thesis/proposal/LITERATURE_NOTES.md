@@ -23,6 +23,8 @@ equity risk in fashion retail): *closer*, *adjacent* or *irrelevant*.
 | Cheng et al., Management Science, 2025 (`cheng-2025-...`; a second copy is the journal-submission version) | adjacent | Event study of 281 reshoring announcements | "the market reacts more positively to a firm's reshoring announcement when the firm reshores under a high-currency-fluctuation environment or from countries with weak IP protection." |
 | Yudaruddin et al., Peace Economics, 2025 (`yudaruddin-2025-...`) | adjacent | Event study of 3,239 financial-sector firms around 11 Jan 2024 | "significant market vulnerability to the US-Houthi conflict" (financial sector, not retailers). |
 | Dunn and Leibovici, VoxEU, 2024 (`dunn-leibovici-2024-...`) | adjacent | Short column with a model of Red Sea rerouting; compares model with shipping-stock changes | "global shipping dynamics can be a key channel through which local shocks affect global economic outcomes." |
+| Zhang et al., International Journal of Production Economics, 2025 (`zhang-2025-...`) | adjacent | Event study of reshoring's effect on US domestic suppliers' shareholder wealth | "reshoring leads to negative financial outcomes for domestic suppliers due to increased transaction costs, heightened asset specificity, and vulnerability to opportunism." |
+| JBEF registered-reports guidelines (`jbef-...`) | irrelevant (method) | Journal format for pre-registered finance studies | "the methods and proposed analyses are preregistered and reviewed prior to research being conducted" |
 | Chai et al., Pacific-Basin Finance Journal, 2024 (`chai-2024-...`) | irrelevant (method) | Survey of finance researchers on replication, itself a pre-registered report | "the first of its kind" is how it describes the journal's pre-registration process. |
 
 ## What this changes
@@ -40,6 +42,6 @@ equity risk in fashion retail): *closer*, *adjacent* or *irrelevant*.
 
 ## Not yet read
 
-Seven items from NOVELTY_CHECK.md have no PDF yet (the nearshoring paper, the reshoring
-supplier paper, Mihov and Naranjo, Huang and Fan, the Accounting & Finance paper, the
-Emerald fast-fashion article, and the JBEF guidelines).
+Five items from NOVELTY_CHECK.md have no PDF yet (the nearshoring paper, Mihov and
+Naranjo, Huang and Fan, the Accounting & Finance paper and the Emerald fast-fashion
+article).

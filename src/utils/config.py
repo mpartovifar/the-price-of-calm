@@ -171,3 +171,33 @@ TICKER_COLORS: dict[str, str] = {
 
 FIG_DPI: int = 300             # presentation / print quality
 FIG_FORMAT: str = "png"
+
+# -----------------------------------------------------------------------------
+# 6. PANEL STUDY  (PREREGISTRATION_PANEL.md: every choice below is fixed there)
+# -----------------------------------------------------------------------------
+PANEL_START: str = "2010-01-01"
+PANEL_END: str = "2026-09-30"          # the Fama-French files end here
+ERA_SPLIT: str = "2021-01-01"          # Era 1 < ERA_SPLIT <= Era 2
+
+PANEL_TARGET: str = "ITX.MC"
+# European listed fashion retailers other than Inditex. H&M, Next and
+# Associated British Foods (Primark) source mainly from Asia; Zalando and ASOS
+# are online platforms (sourcing proximity not applicable).
+PANEL_PEERS: list[str] = ["HM-B.ST", "NXT.L", "ABF.L", "ZAL.DE", "ASC.L"]
+PANEL_PEERS_SOURCING: list[str] = ["HM-B.ST", "NXT.L", "ABF.L"]
+PANEL_PDD: str = "PDD"
+PANEL_CHINA_ADRS: list[str] = ["BABA", "JD", "VIPS"]
+PANEL_REGION: dict[str, str] = {
+    **{t: "Europe" for t in [PANEL_TARGET, *PANEL_PEERS]},
+    **{t: "North_America" for t in [PANEL_PDD, *PANEL_CHINA_ADRS]},
+}
+PANEL_MIN_PEERS: int = 3               # peers needed for a valid portfolio day / month
+PANEL_MIN_MONTH_OBS: int = 15          # price observations needed in a valid month
+MDE_MULTIPLIER: float = 2.49           # one-sided 5% test, 80% power: 1.645 + 0.842
+
+# Study C: 90% circular block-bootstrap interval, decision band for C1.
+C_BLOCK_DAYS: int = 20
+C_BOOT_REPS: int = 2000
+C_CI_LEVEL: float = 0.90
+C1_EQUIVALENCE_BAND: tuple[float, float] = (0.75, 1.33)
+

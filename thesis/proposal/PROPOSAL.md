@@ -3,7 +3,7 @@
 **Working title.** Does sourcing proximity show up in the equity risk of fashion retailers?
 A pre-registered cross-section.
 
-**Author.** [AUTHOR TO FILL]   **Date.** [AUTHOR TO FILL]
+**Author.** Michael Arman Partovifar   **Affiliation.** [AUTHOR TO FILL]   **Date.** [AUTHOR TO FILL]
 
 ## 1. The problem
 

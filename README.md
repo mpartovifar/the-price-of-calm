@@ -91,13 +91,14 @@ my-eda-project/
 ├── DEFENSE.md                   # final scorecard, threats to validity, hard questions
 ├── PREREGISTRATION.md           # the out-of-sample test, fixed before its data
 ├── PREREGISTRATION_PANEL.md     # the 10-ticker panel study, fixed before its data
+├── thesis/                      # manuscript draft, chapter by chapter
 ├── CHANGELOG.md                 # generated from commit messages: make changelog
 ├── requirements.txt             # flexible version ranges
 ├── requirements-lock.txt        # exact pinned versions of a verified environment
 ├── Makefile                     # common tasks: `make help`
 ├── ruff.toml                    # lint rules
 ├── tests/
-│   └── test_project.py          # 167 verification tests
+│   └── test_project.py          # 168 verification tests
 ├── presentation/                # the presentation deliverable
 └── src/
     ├── main.py                  # end-to-end pipeline (CLI)
@@ -159,7 +160,7 @@ streamlit run src/app.py
 # 4. The report
 jupyter lab src/memoria.ipynb
 
-# 5. Verify everything works (167 tests, ~1 min)
+# 5. Verify everything works (168 tests, ~1 min)
 python -m pytest tests/ -v
 ```
 
@@ -194,7 +195,7 @@ Two moments prepared for the defence:
 python -m pytest tests/ -v
 ```
 
-**167 tests** in [`tests/test_project.py`](tests/test_project.py), no network
+**168 tests** in [`tests/test_project.py`](tests/test_project.py), no network
 required. Sixteen blocks: repo structure, ingestion, **data hygiene**, feature
 engineering, statistics, **the three hypothesis verdicts**, charts, dashboard,
 notebooks, documentation links, **robustness of the BBC window**, the
@@ -366,6 +367,8 @@ holds in both eras. Code: [`src/utils/panel_tests.py`](src/utils/panel_tests.py)
 I expected four of five outcomes correctly; the miss is C1. Exploratory split of
 the 2.8x Zara-Temu volatility gap: **48% Inditex-specific**, 27% Temu's owner,
 25% region or sector.
+
+A written-up manuscript draft with literature, design, results and limits is in [`thesis/`](thesis/README.md).
 
 **What it adds.** The Apr-Jun story gets no support from 16 seasons, in the sector
 or in Inditex. The calm is real and goes beyond "Western vs Chinese": Inditex is

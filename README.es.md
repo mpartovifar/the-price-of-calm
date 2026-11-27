@@ -92,13 +92,14 @@ my-eda-project/
 ├── DEFENSE.md                   # marcador final, amenazas a la validez, preguntas difíciles
 ├── PREREGISTRATION.md           # la prueba fuera de muestra, fijada antes de sus datos
 ├── PREREGISTRATION_PANEL.md     # el estudio de panel de 10 valores, fijado antes de sus datos
+├── thesis/                      # borrador del manuscrito, capítulo a capítulo
 ├── CHANGELOG.md                 # generado desde los mensajes de commit: make changelog
 ├── requirements.txt             # rangos de versiones flexibles
 ├── requirements-lock.txt        # versiones exactas de un entorno verificado
 ├── Makefile                     # tareas habituales: `make help`
 ├── ruff.toml                    # reglas de lint
 ├── tests/
-│   └── test_project.py          # 167 tests de verificación
+│   └── test_project.py          # 168 tests de verificación
 ├── presentation/                # el entregable de presentación
 └── src/
     ├── main.py                  # pipeline end-to-end (CLI)
@@ -155,7 +156,7 @@ streamlit run src/app.py
 # 4. Memoria
 jupyter lab src/memoria.ipynb
 
-# 5. Verificar que todo funciona (167 tests, ~1 min)
+# 5. Verificar que todo funciona (168 tests, ~1 min)
 python -m pytest tests/ -v
 ```
 
@@ -190,7 +191,7 @@ Dos momentos preparados para la defensa:
 python -m pytest tests/ -v
 ```
 
-**167 tests** en [`tests/test_project.py`](tests/test_project.py), sin necesidad
+**168 tests** en [`tests/test_project.py`](tests/test_project.py), sin necesidad
 de conexión. Cubren dieciséis bloques: estructura del repositorio, ingesta,
 **higiene de datos**, feature engineering, análisis estadístico, **los
 veredictos de las tres hipótesis**, gráficos, dashboard, notebooks, enlaces de
@@ -371,6 +372,8 @@ signo se mantiene en las dos eras. Código:
 Acerté cuatro de los cinco resultados esperados; el fallo es C1. Reparto
 exploratorio de la brecha de volatilidad Zara-Temu (2,8x): **48% específico de
 Inditex**, 27% de la matriz de Temu, 25% región o sector.
+
+Un borrador del manuscrito con literatura, diseño, resultados y límites está en [`thesis/`](thesis/README.md).
 
 **Qué aporta.** La historia de abril-junio no recibe apoyo en 16 temporadas, ni en
 el sector ni en Inditex. La calma es real y va más allá de "Occidente frente a

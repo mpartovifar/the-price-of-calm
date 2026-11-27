@@ -7,7 +7,7 @@ RAW_DIR := src/data/raw
 HOLDOUT_DIR := src/data/holdout
 
 .DEFAULT_GOAL := help
-.PHONY: help venv install install-locked analysis holdout download app test lint checksums verify-data lock changelog clean
+.PHONY: help venv install install-locked analysis holdout panel download app test lint checksums verify-data lock changelog clean
 
 help:  ## Show this list
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-15s %s\n", $$1, $$2}'
@@ -26,6 +26,9 @@ analysis:  ## Re-run the full pipeline from the frozen raw CSVs (no network)
 
 holdout:  ## Run the pre-registered out-of-sample test (PREREGISTRATION.md)
 	MPLBACKEND=Agg $(PY) src/main.py --offline --no-charts --holdout
+
+panel:  ## Run the pre-registered panel study (PREREGISTRATION_PANEL.md)
+	MPLBACKEND=Agg $(PY) src/main.py --offline --no-charts --panel
 
 download:  ## Re-download from Yahoo Finance (changes the raw snapshot!)
 	MPLBACKEND=Agg $(PY) src/main.py

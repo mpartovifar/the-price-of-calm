@@ -56,6 +56,7 @@ from utils import (  # noqa: E402
     holdout,
     inference,
     ingestion,
+    panel_tests,
     peers,
     robustness,
     viz,
@@ -533,6 +534,17 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
              "from the frozen CSVs in src/data/holdout.",
     )
     parser.add_argument(
+        "--panel",
+        action="store_true",
+        help="Also run the pre-registered panel study (PREREGISTRATION_PANEL.md) "
+             "from the frozen CSVs in src/data/panel.",
+    )
+    parser.add_argument(
+        "--download-panel",
+        action="store_true",
+        help="Download the panel data into src/data/panel first (implies --panel).",
+    )
+    parser.add_argument(
         "--download-holdout",
         action="store_true",
         help="Download the holdout data into src/data/holdout first (implies --holdout).",
@@ -553,8 +565,23 @@ def run_holdout_section(results: dict[str, object], download: bool = False) -> d
     return out
 
 
+def run_panel_section(download: bool = False) -> dict:
+    """STEP G: the pre-registered panel study, printed and saved."""
+    audit.banner("STEP G | PRE-REGISTERED PANEL STUDY (PREREGISTRATION_PANEL.md)")
+    out = panel_tests.run_panel(download=download)
+    show(out["coverage"], "G.0 Data coverage")
+    show(out["verdicts"], "G.1 Confirmatory family {A1, A2, B1}, Holm + era check")
+    show(out["by_era"], "G.2 The three tests by era")
+    show(out["c"], "G.3 Volatility ratios C1 and C2")
+    show(out["c_vols"], "G.4 Idiosyncratic volatility by firm")
+    show(out["b_firms"], "G.5 Exposure to the change in the GSCPI, by firm")
+    return out
+
+
 if __name__ == "__main__":
     args = parse_args()
     results = run(offline=args.offline, charts=not args.no_charts)
     if args.holdout or args.download_holdout:
         run_holdout_section(results, download=args.download_holdout)
+    if args.panel or args.download_panel:
+        run_panel_section(download=args.download_panel)

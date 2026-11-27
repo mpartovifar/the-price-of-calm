@@ -30,6 +30,7 @@
 * cover the dashboard's v2 tab and the corrected H3 card ([f83ccc5](https://github.com/mpartovifar/the-price-of-calm/commit/f83ccc5461434514b5ce1d56442c120897502a8c))
 * guard the manuscript against drifting from the tables ([b419221](https://github.com/mpartovifar/the-price-of-calm/commit/b4192219e2e4c78bbf1d217f3e2e9e8732c30068))
 * guard the pre-registration against drift ([8726a0a](https://github.com/mpartovifar/the-price-of-calm/commit/8726a0a50724cf7389e62134c780ed4656c1a05a))
+* guard the reference list against losing its verification status ([0b9d0fa](https://github.com/mpartovifar/the-price-of-calm/commit/0b9d0fa79510f3593a7e484a33f98313c67d3631))
 * pin robustness findings for the BBC window ([ce855c3](https://github.com/mpartovifar/the-price-of-calm/commit/ce855c3a557fff6d3287c6b47cc34282cce66b38))
 * pin the H&M peer-control findings ([4116d9f](https://github.com/mpartovifar/the-price-of-calm/commit/4116d9f9e2231187c06026cb0f651ee419357b51))
 * pin the INE external-evidence findings ([37da27f](https://github.com/mpartovifar/the-price-of-calm/commit/37da27fd4173cc7886d39d62dbf3d7a444433bfb))
@@ -54,6 +55,8 @@
 * pre-register the panel study design ([0dc01d7](https://github.com/mpartovifar/the-price-of-calm/commit/0dc01d7e9e421e7bab3f009d153b0fe0984966c2))
 * record the holdout results ([ed288bc](https://github.com/mpartovifar/the-price-of-calm/commit/ed288bc67adce4b84f15c1b8cbb901251d3f0ed6))
 * refresh the test count in the memoria notebook ([9feff6d](https://github.com/mpartovifar/the-price-of-calm/commit/9feff6d67352697458fbaa268dd733565b882e5f))
+* refresh the test count to 169 ([29b6e82](https://github.com/mpartovifar/the-price-of-calm/commit/29b6e829ff3f646746c32ef905e2ef55f1ddf486))
+* regenerate CHANGELOG.md with the panel study and thesis commits ([ef82205](https://github.com/mpartovifar/the-price-of-calm/commit/ef822058d665eb58f74c8e100b5a165b9ab10534))
 * replace the v1 video poster with the final-results infographic ([4ff7d08](https://github.com/mpartovifar/the-price-of-calm/commit/4ff7d086509fa1af681f263b35e66216ea376cca))
 * report BBC window robustness results in both READMEs ([6ec6a0f](https://github.com/mpartovifar/the-price-of-calm/commit/6ec6a0fcdd25548e29172c724b9987d897a90a47))
 * report the H&M peer control in both READMEs ([8207eb4](https://github.com/mpartovifar/the-price-of-calm/commit/8207eb4fa2fcef67002f7048ec0c5d3cfe962c07))
@@ -62,6 +65,7 @@
 * report the v2 inference re-test in both READMEs ([e511752](https://github.com/mpartovifar/the-price-of-calm/commit/e5117524eaec1cae58e53b43b0bc5234a7ce99b3))
 * specify how the monthly returns of the panel study are built ([24fbafa](https://github.com/mpartovifar/the-price-of-calm/commit/24fbafad2dccb095cddb9204a9a8ee1617bc18ad))
 * update the memoria notebook with the v2 and holdout results ([49e00aa](https://github.com/mpartovifar/the-price-of-calm/commit/49e00aa0d6484594adb021d32dcf01a193cc820e))
+* verify the thesis references against Crossref and add the BibTeX ([81cdf72](https://github.com/mpartovifar/the-price-of-calm/commit/81cdf727d0ea7b8e76d4ca5c6ea97a3b45a8527a))
 
 ### Build System
 

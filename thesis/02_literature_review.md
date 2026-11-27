@@ -40,7 +40,7 @@ near-shore production (Ferdows, Lewis and Machuca, 2004; Caro and
 Martinez-de-Albeniz, 2015). The prediction that follows for equity markets, that a
 proximity model should be less exposed to global supply-chain pressure, is
 plausible but has, to my knowledge, rarely been tested directly with a market-wide
-pressure index `[citation needed]`. The NY Fed Global Supply Chain Pressure Index
+pressure index `[citation needed]` (see section 2.4). The NY Fed Global Supply Chain Pressure Index
 (Benigno, Di Giovanni, Groen and Noble, 2022) makes such a test possible.
 
 ### Idiosyncratic volatility
@@ -72,3 +72,22 @@ Nosek, Ebersole, DeHaven and Mellor (2018) and is rare in empirical finance
   narrow universe (section 3.4), the absence of a causal design (section 3.3), no
   theoretical model linking proximity to risk, and a literature review that is
   shorter than a thesis would need. Section 7.4 lists how to close each.
+
+## 2.4 Closest existing work (found by web search, **not yet read**)
+
+A search on 2026-11-27 ([proposal/NOVELTY_CHECK.md](proposal/NOVELTY_CHECK.md)) found work
+that this thesis must engage with before any novelty claim:
+
+* **Supply-chain disruptions and returns** at firm level, including a disruption index built
+  from seaborne import data, and asset-pricing effects of supply-chain disasters.
+* **Global sourcing and returns**, with a finding that sourcing measures may predict returns.
+* **Reshoring announcements** and shareholder wealth (event studies), with mixed results.
+* **Supplier geography and risk**, including a report that firms with *nearby* suppliers
+  show *higher* measured supply-chain risk, a counter-hypothesis to the proximity narrative.
+* **Fast-fashion finance**, where the closest item compared accounting ratios, not returns.
+
+These were located through search snippets only. Their findings are described as the
+snippets stated them and must be checked by reading the papers. The search suggests that
+the niche of fashion retail, sourcing proximity and equity risk is thin, but that is a
+search result and not proof.
+

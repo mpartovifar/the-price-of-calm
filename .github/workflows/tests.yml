@@ -23,6 +23,10 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
+      # Rules live in ruff.toml; the same command is `make lint`.
+      - name: Lint
+        run: python -m ruff check src tests
+
       # The suite runs the pipeline with --offline against src/data/raw,
       # so no network access to Yahoo Finance is needed.
       - name: Run test suite

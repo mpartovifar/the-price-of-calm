@@ -346,7 +346,7 @@ def chart2_return_distributions(
         zorder=2,
     )
     ax.annotate(
-        f"{100 * cfg.CRASH_THRESHOLD:.0f}% day  (reputational shock threshold)",
+        f"{100 * cfg.CRASH_THRESHOLD:.0f}% shock day",
         xy=(1.48, 100 * cfg.CRASH_THRESHOLD),
         xytext=(0, 9),
         textcoords="offset points",
@@ -417,7 +417,7 @@ def chart2_return_distributions(
     _headline(
         fig,
         ax,
-        "Near-shoring compresses the downside tail; cross-border logistics does not",
+        "Inditex has a thinner downside tail than Temu's owner",
         "Daily total returns by regime. Dots = each ticker's worst 5% of "
         "sessions (historical VaR tail), drawn individually.\n"
         f"Annualised volatility: Inditex {std_itx * annualiser:.1f}% vs "

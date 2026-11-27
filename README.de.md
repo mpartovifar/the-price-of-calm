@@ -4,6 +4,9 @@
 
 ![Der Preis der Ruhe: Kernergebnisse](presentation/infographic.de.png)
 
+> **Ein laufendes Projekt, kein abgeschlossenes.** Vier Runden sind erledigt; die offene Arbeit steht in
+> [`KANBAN.md`](KANBAN.md). Lesen Sie die [Grenzen](#stand-und-grenzen), bevor Sie eine Zahl zitieren.
+
 Ein vorregistrierter Test einer Geschäftsgeschichte: *Zahlt sich Near-Shoring (Inditex/Zara) in
 Rendite oder in Ruhe aus, verglichen mit grenzüberschreitender Ultra-Fast-Fashion (Temu-Eigentümer
 PDD)?* Portfolioprojekt der Entscheidungswissenschaft: Datenpipeline, Inferenz, Vorregistrierung,
@@ -36,12 +39,15 @@ vorgeschlagene 15%-Äquivalenzgrenze bei dieser Größe nicht testbar ist.
 
 | Datei | Inhalt |
 |---|---|
+| [`KANBAN.md`](KANBAN.md) | Was erledigt ist und was als Nächstes kommt (englisch) |
 | [`DEFENSE.md`](DEFENSE.md) | Bilanz, Gefahren für die Validität, schwierige Fragen (englisch) |
+| [`thesis/The_Price_of_Calm_thesis.pdf`](thesis/The_Price_of_Calm_thesis.pdf) | Das Manuskript bisher, als eine PDF (englisch) |
 | [`thesis/`](thesis/README.de.md) | Thesis-Entwurf, Literaturnotizen, Neuheitsprüfung, angenommene Entscheidungen |
 | [`PREREGISTRATION.md`](PREREGISTRATION.md), [`PREREGISTRATION_PANEL.md`](PREREGISTRATION_PANEL.md), [`PREREGISTRATION_EXTENSION.md`](PREREGISTRATION_EXTENSION.md) | Holdout, Panel und die Erweiterung 2027-2028, vor ihren Daten festgelegt |
-| [`reports/`](reports/) | Jede Tabelle und Abbildung hinter den obigen Zahlen |
+| [`reports/`](reports/) | Jede Tabelle und Abbildung hinter den obigen Zahlen, z. B. [`verdicts.md`](reports/tables/verdicts.md) |
 | [`presentation/`](presentation/) | Präsentationen (Englisch, Spanisch, Deutsch), aus `content.py` erzeugt |
 | [`src/data/sourcing/`](src/data/sourcing/README.de.md) | Belegprotokoll zum Beschaffungsmodell jedes Unternehmens |
+| [`CHANGELOG.md`](CHANGELOG.md), [`Makefile`](Makefile), [`requirements.txt`](requirements.txt), [`tests/`](tests/), [`.github/workflows/`](.github/workflows/tests.yml) | Verlauf, Befehle, Abhängigkeiten, Tests und CI |
 
 ## Repository-Übersicht
 
@@ -70,6 +76,7 @@ python src/main.py --offline         # komplette Pipeline aus den eingefrorenen 
 python -m pytest tests/ -q           # die Testsuite, etwa eine Minute
 streamlit run src/app.py             # Dashboard
 python presentation/build.py         # Präsentationen und Infografiken in en, es, de
+python thesis/build_pdf.py           # das Thesis-Manuskript als eine PDF (benötigt LibreOffice)
 ```
 
 `make help` listet die Kurzbefehle (`make analysis`, `make panel`, `make holdout`, `make test`,

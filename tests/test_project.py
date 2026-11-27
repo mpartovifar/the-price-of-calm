@@ -745,7 +745,7 @@ class TestDocumentacion:
     DOCS = ["README.md", "README.es.md", "README.de.md", "thesis/README.md",
             "thesis/README.es.md", "thesis/README.de.md", "src/data/sourcing/README.md",
             "src/data/sourcing/README.es.md", "src/data/sourcing/README.de.md",
-            "DEFENSE.md", "PREREGISTRATION.md"]
+            "DEFENSE.md", "PREREGISTRATION.md", "KANBAN.md"]
 
     @pytest.mark.parametrize("doc", DOCS)
     def test_no_hay_enlaces_internos_rotos(self, doc):
@@ -788,6 +788,30 @@ class TestDocumentacion:
         for doc, (premio, causa) in frases.items():
             texto = " ".join((PROJECT_DIR / doc).read_text(encoding="utf-8").split())
             assert premio in texto and causa in texto, doc
+
+
+class TestEstadoDelProyecto:
+    """Los README dicen que el proyecto sigue en curso y enlazan lo necesario."""
+
+    @pytest.mark.parametrize("doc,frase", [
+        ("README.md", "An ongoing project"),
+        ("README.es.md", "Un proyecto en curso"),
+        ("README.de.md", "Ein laufendes Projekt"),
+    ])
+    def test_el_readme_avisa_de_que_no_esta_terminado(self, doc, frase):
+        assert frase in (PROJECT_DIR / doc).read_text(encoding="utf-8")
+
+    @pytest.mark.parametrize("doc", ["README.md", "README.es.md", "README.de.md"])
+    def test_el_readme_enlaza_los_ficheros_clave(self, doc):
+        texto = (PROJECT_DIR / doc).read_text(encoding="utf-8")
+        for destino in ("KANBAN.md", "DEFENSE.md", "PREREGISTRATION_V4.md", "PREREGISTRATION_EXTENSION.md",
+                        "thesis/The_Price_of_Calm_thesis.pdf", "Makefile", "requirements.txt", "tests/",
+                        "reports/tables/verdicts.md", "CHANGELOG.md"):
+            assert destino in texto, f"{doc} no enlaza {destino}"
+
+    def test_el_pdf_de_la_tesis_existe_y_no_esta_vacio(self):
+        pdf = PROJECT_DIR / "thesis" / "The_Price_of_Calm_thesis.pdf"
+        assert pdf.is_file() and pdf.stat().st_size > 100_000
 
 
 class TestAmpliacion:

@@ -4,6 +4,9 @@
 
 ![El precio de la calma: resultados clave](presentation/infographic.es.png)
 
+> **Un proyecto en curso, no terminado.** Hay cuatro rondas hechas; el trabajo abierto está en
+> [`KANBAN.md`](KANBAN.md). Lea los [límites](#estado-y-límites) antes de citar una cifra.
+
 Contraste preregistrado de una historia de negocio: *¿el near-shoring (Inditex/Zara) se paga en
 rentabilidad o en calma, frente a la moda ultrarrápida transfronteriza (el dueño de Temu, PDD)?*
 Proyecto de portafolio de ciencia de decisiones: pipeline de datos, inferencia, preregistro,
@@ -36,12 +39,15 @@ del 15% propuesto al principio no se puede contrastar con ese tamaño.
 
 | Archivo | Contenido |
 |---|---|
+| [`KANBAN.md`](KANBAN.md) | Qué está hecho y qué sigue (en inglés) |
 | [`DEFENSE.md`](DEFENSE.md) | Marcador, amenazas a la validez, preguntas difíciles (en inglés) |
+| [`thesis/The_Price_of_Calm_thesis.pdf`](thesis/The_Price_of_Calm_thesis.pdf) | El manuscrito hasta ahora, en un solo PDF (en inglés) |
 | [`thesis/`](thesis/README.es.md) | Borrador de tesis, notas de literatura, revisión de novedad, decisiones adoptadas |
 | [`PREREGISTRATION.md`](PREREGISTRATION.md), [`PREREGISTRATION_PANEL.md`](PREREGISTRATION_PANEL.md), [`PREREGISTRATION_EXTENSION.md`](PREREGISTRATION_EXTENSION.md) | Muestra reservada, panel y la ampliación 2027-2028, fijados antes de sus datos |
-| [`reports/`](reports/) | Cada tabla y figura detrás de las cifras anteriores |
+| [`reports/`](reports/) | Cada tabla y figura detrás de las cifras anteriores, p. ej. [`verdicts.md`](reports/tables/verdicts.md) |
 | [`presentation/`](presentation/) | Presentaciones (inglés, español, alemán), generadas desde `content.py` |
 | [`src/data/sourcing/`](src/data/sourcing/README.es.md) | Registro de evidencia del modelo de aprovisionamiento de cada empresa |
+| [`CHANGELOG.md`](CHANGELOG.md), [`Makefile`](Makefile), [`requirements.txt`](requirements.txt), [`tests/`](tests/), [`.github/workflows/`](.github/workflows/tests.yml) | Historial, comandos, dependencias, pruebas y CI |
 
 ## Mapa del repositorio
 
@@ -70,6 +76,7 @@ python src/main.py --offline         # pipeline completo con los datos congelado
 python -m pytest tests/ -q           # la batería de pruebas, alrededor de un minuto
 streamlit run src/app.py             # panel interactivo
 python presentation/build.py         # presentaciones e infografías en en, es, de
+python thesis/build_pdf.py           # el manuscrito de la tesis en un PDF (requiere LibreOffice)
 ```
 
 `make help` lista los atajos (`make analysis`, `make panel`, `make holdout`, `make test`,

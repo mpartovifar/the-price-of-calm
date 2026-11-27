@@ -4,6 +4,9 @@
 
 ![The Price of Calm: key results](presentation/infographic.en.png)
 
+> **An ongoing project, not a finished one.** Four rounds are done; the open work is in
+> [`KANBAN.md`](KANBAN.md). Read the [limits](#status-and-limits) before citing any number.
+
 A pre-registered test of a business story: *does near-shoring (Inditex/Zara) pay off in
 returns or in calm, against cross-border ultra-fast fashion (Temu's owner, PDD)?*
 Decision-science portfolio project: data pipeline, inference, pre-registration, tests, dashboard,
@@ -34,12 +37,15 @@ cannot be tested at that size.
 
 | File | Content |
 |---|---|
+| [`KANBAN.md`](KANBAN.md) | What is done and what is next |
 | [`DEFENSE.md`](DEFENSE.md) | Scorecard, threats to validity, hard questions |
-| [`thesis/`](thesis/README.md) | Manuscript draft, literature notes, novelty check, adopted decisions |
+| [`thesis/The_Price_of_Calm_thesis.pdf`](thesis/The_Price_of_Calm_thesis.pdf) | The manuscript so far, as one PDF |
+| [`thesis/`](thesis/README.md) | Manuscript chapters, literature notes, novelty check, adopted decisions, [draft sample list](thesis/proposal/SAMPLE_LIST_DRAFT.md) |
 | [`PREREGISTRATION.md`](PREREGISTRATION.md), [`PREREGISTRATION_PANEL.md`](PREREGISTRATION_PANEL.md), [`PREREGISTRATION_EXTENSION.md`](PREREGISTRATION_EXTENSION.md) | Holdout, panel and the 2027-2028 extension, fixed before their data |
-| [`reports/`](reports/) | Every table and figure behind the numbers above |
+| [`reports/`](reports/) | Every table and figure behind the numbers above, e.g. [`verdicts.md`](reports/tables/verdicts.md) |
 | [`presentation/`](presentation/) | Slide decks (English, Spanish, German), built from `content.py` |
 | [`src/data/sourcing/`](src/data/sourcing/README.md) | Evidence log for each firm's sourcing model |
+| [`CHANGELOG.md`](CHANGELOG.md), [`Makefile`](Makefile), [`requirements.txt`](requirements.txt), [`tests/`](tests/), [`.github/workflows/`](.github/workflows/tests.yml) | History, commands, dependencies, tests and CI |
 
 ## Repository map
 
@@ -68,6 +74,7 @@ python src/main.py --offline         # full pipeline from the frozen data (no ne
 python -m pytest tests/ -q           # the test suite, about one minute
 streamlit run src/app.py             # dashboard
 python presentation/build.py         # decks and infographics in en, es, de
+python thesis/build_pdf.py           # the thesis manuscript as one PDF (needs LibreOffice)
 ```
 
 `make help` lists the shortcuts (`make analysis`, `make panel`, `make holdout`, `make test`,

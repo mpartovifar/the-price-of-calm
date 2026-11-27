@@ -1489,14 +1489,20 @@ class TestFuentes:
 
     HOY = pd.Timestamp("2026-11-27").date()
 
-    def test_la_plantilla_publicada_esta_vacia_y_es_valida(self):
+    def test_la_plantilla_esta_vacia_y_el_registro_publicado_es_valido(self):
+        # la plantilla generada por el codigo no trae evidencia ni URL inventada
+        vacia = sourcing.template()
+        assert (vacia[sourcing.EVIDENCE_FIELDS + ["quote", "value"]] == "").all().all()
+        assert set(vacia["status"]) == {"todo"}
+        # el registro publicado es valido y toda fila con estado distinto de `todo`
+        # nombra a quien la reviso (aqui, una revision automatica declarada como tal)
         marco = sourcing.load_evidence()
         assert len(marco) == 12 and list(marco.columns) == sourcing.COLUMNS
         assert set(marco["ticker"]) == set(sourcing.ASSUMPTIONS)
         assert len(sourcing.validate(marco)) == 0
-        # el repositorio no trae ninguna fila verificada sin evidencia, ni ninguna URL inventada
-        sin_evidencia = marco[marco["status"] == "todo"]
-        assert (sin_evidencia[sourcing.EVIDENCE_FIELDS + ["quote", "value"]] == "").all().all()
+        revisadas = marco[marco["status"] != "todo"]
+        assert (revisadas["reviewer"].str.strip() != "").all()
+        assert revisadas["reviewer"].str.contains("machine review").all()
 
     def test_las_clases_asumidas_coinciden_con_el_preregistro(self):
         texto = (PROJECT_DIR / "PREREGISTRATION_PANEL.md").read_text(encoding="utf-8")

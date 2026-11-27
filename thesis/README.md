@@ -15,7 +15,7 @@ Title (working): **The price of calm: supply-chain proximity, seasonality and ri
 | [08_conclusion.md](08_conclusion.md) | 8. Conclusion |
 | [09_appendix.md](09_appendix.md) | Appendix: reproducibility and the pre-registration trail |
 | [references.md](references.md), [references.bib](references.bib) | References, with the verification status of each |
-| [proposal/](proposal/PROPOSAL.md) | Two-page supervisor proposal, [novelty check](proposal/NOVELTY_CHECK.md) and [meeting agenda](proposal/SUPERVISOR_MEETING.md) |
+| [proposal/](proposal/PROPOSAL.md) | Two-page research proposal, [novelty check](proposal/NOVELTY_CHECK.md), [literature notes](proposal/LITERATURE_NOTES.md) and [adopted decisions](proposal/DECISIONS.md) |
 
 ## What this draft is, and is not
 
@@ -27,7 +27,7 @@ only the author can do:
    against the publisher's page; 4 are marked manual in `references.md` and need a JSTOR or
    library check. Then read each cited paper to confirm it supports the claim made about it.
    Anything marked `[citation needed]` still needs a source.
-2. **Agree the novelty claim** with a supervisor. Chapter 1 states the contribution
+2. **Have the novelty claim read** by someone outside this project. Chapter 1 states the contribution
    modestly; a doctoral committee will want it sharper, or a larger scope.
 3. **Decide the scope extension.** The honest routes to a doctoral contribution are in
    section 7.4: a 30-50 firm cross-section, a credible natural experiment, and a

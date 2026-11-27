@@ -68,6 +68,6 @@ any novelty claim is made.
   (onshoring, regionalization, lead time, quick response, sourcing mix).
 * Read the 17 items above and the papers that cite them, and mark each as *closer than
   expected*, *adjacent* or *irrelevant*.
-* Ask a supervisor and a librarian to name what the search missed.
+* Ask a librarian or another reader outside this project to name what the search missed.
 * Only then write the one-sentence contribution claim, and keep it narrower than the
   evidence allows.

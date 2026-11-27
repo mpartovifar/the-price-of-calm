@@ -51,4 +51,4 @@ The supply-chain exposure result points in the direction of the operations liter
 4. **Literature.** A full review of operations and finance on supply-chain risk, and an
    explicit statement of the contribution relative to it.
 5. **Power.** Design the sample to detect effects of the size that matter economically.
-6. **Supervision.** Agree the novelty claim and the scope with a supervisor.
+6. **Review.** Have the novelty claim and the scope read by someone outside this project.

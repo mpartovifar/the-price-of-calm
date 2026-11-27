@@ -1,9 +1,9 @@
-# Research proposal (draft for a supervisor)
+# Research proposal (draft)
 
 **Working title.** Does sourcing proximity show up in the equity risk of fashion retailers?
 A pre-registered cross-section.
 
-**Author.** Michael Arman Partovifar   **Affiliation.** [AUTHOR TO FILL]   **Date.** [AUTHOR TO FILL]
+**Author.** Michael Arman Partovifar   **Date.** 2026-11-27
 
 ## 1. The problem
 
@@ -14,15 +14,21 @@ question with little direct evidence for fashion retail.
 
 ## 2. Where it sits in the literature, and the gap
 
-A web search (see [NOVELTY_CHECK.md](NOVELTY_CHECK.md); results not yet read) found an
-active literature on supply-chain disruptions and returns, on global sourcing and returns,
-and on reshoring announcements. It also found a paper reporting that firms with
-**nearby** suppliers show **higher** measured supply-chain risk, which cuts against the
-naive prediction. I found no study that relates **a documented proximity measure** to
-**return risk across a set of fashion retailers**, but that is a search result, not proof.
+A web search (see [NOVELTY_CHECK.md](NOVELTY_CHECK.md)) found an active literature on
+supply-chain disruptions and returns, on global sourcing and returns, and on reshoring
+announcements. Ten of the papers were then read in part (abstracts, introductions,
+measures and main results; see [LITERATURE_NOTES.md](LITERATURE_NOTES.md)). The closest
+are Jain and Wu (2023), who relate import-record sourcing measures, including lead time,
+to US stock returns, and Ersahin, Giannetti and Huang, who find that firms facing more
+supply-chain risk move to closer and domestic suppliers. The second implies that
+proximity is chosen, so a proximity-risk link may reflect reverse causality. I found no
+study relating **a documented proximity measure** to **return risk across a set of
+fashion retailers**, but that is a search result, not proof.
 
-**Contribution claim.** [AUTHOR TO WRITE, AFTER THE LITERATURE CHECK AND WITH THE
-SUPERVISOR. Keep it narrower than the evidence allows.]
+**Contribution claim (draft, not yet read by anyone outside this project).** In a
+pre-registered design that can report an informative null, estimate whether documented
+sourcing proximity relates to idiosyncratic equity risk among listed fashion retailers,
+and state what the design cannot show about cause.
 
 ## 3. Research questions
 
@@ -79,16 +85,18 @@ attributed to near-shoring. That is the reason for the wider sample.
 
 | Months | Work |
 |---|---|
-| 1-2 | Literature search and reading; refine the question with the supervisor |
+| 1-2 | Literature search and reading; refine the question |
 | 2-4 | Sample and proximity data; evidence log |
 | 4-5 | Pre-registration (v4) with power and equivalence tests; commit and tag |
 | 5-6 | Download and run; robustness |
 | 6-9 | Write up; seek feedback and a venue |
 
-## 8. What I am asking
+## 8. Open questions
 
-1. Is the question worth a thesis, or a chapter? In which field does it belong?
+1. Is the question a thesis, or a chapter? In which field does it belong?
 2. Which literature am I missing?
 3. Which identification route is credible enough?
 4. What data access is realistic (supply-chain databases)?
 5. Is a registered-report route worth considering?
+
+These are open; no one outside this project has answered them.

@@ -1573,7 +1573,7 @@ class TestPropuesta:
         assert 500 <= len(texto.split()) <= 1100
         for encabezado in ("## 1. The problem", "## 2. Where it sits", "## 3. Research questions",
                            "## 4. Design and identification", "## 5. What already exists",
-                           "## 6. Risks", "## 7. Timeline", "## 8. What I am asking"):
+                           "## 6. Risks", "## 7. Timeline", "## 8. Open questions"):
             assert encabezado in texto, encabezado
         assert "NOVELTY_CHECK.md" in texto
         assert "causality" in texto          # no promete identificación causal
@@ -1588,7 +1588,7 @@ class TestPropuesta:
             assert fila.rstrip(" |").endswith(permitidos), fila[:80]
 
     def test_los_enlaces_de_la_carpeta_de_propuesta_existen(self):
-        for nombre in ("PROPOSAL.md", "SUPERVISOR_MEETING.md"):
+        for nombre in ("PROPOSAL.md",):
             texto = (self.CARPETA / nombre).read_text(encoding="utf-8")
             for _, destino in re.findall(r"\[([^\]]+)\]\(([^)]+)\)", texto):
                 if destino.startswith(("http", "#")):

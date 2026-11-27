@@ -8,7 +8,7 @@ HOLDOUT_DIR := src/data/holdout
 PANEL_DIR := src/data/panel
 
 .DEFAULT_GOAL := help
-.PHONY: help venv install install-locked analysis holdout panel download app test lint checksums verify-data lock changelog clean
+.PHONY: help venv install install-locked analysis holdout panel download app test lint checksums verify-data lock changelog sourcing sourcing-strict clean
 
 help:  ## Show this list
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-15s %s\n", $$1, $$2}'
@@ -60,6 +60,12 @@ lock:  ## Regenerate requirements-lock.txt from the current .venv
 
 changelog:  ## Regenerate CHANGELOG.md from the commit messages (needs Node.js)
 	npx --yes conventional-changelog-cli@5 -n .changelog.cjs -k .changelog-package.json -r 0 -i CHANGELOG.md -s
+
+sourcing:  ## Check the sourcing-evidence log (src/data/sourcing)
+	PYTHONPATH=src $(PY) -m utils.sourcing
+
+sourcing-strict:  ## Fail unless every sourcing-evidence row is verified
+	PYTHONPATH=src $(PY) -m utils.sourcing --strict
 
 clean:  ## Remove caches
 	rm -rf .pytest_cache .ruff_cache

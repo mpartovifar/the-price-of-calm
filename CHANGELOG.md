@@ -25,6 +25,7 @@
 
 * **app:** show H3 as not established and add the v2 caveat ([c801352](https://github.com/mpartovifar/the-price-of-calm/commit/c801352bc3a53c3eba39ef56ad4f922590e97d6b))
 * keep the novelty check statuses in the form the guard test accepts ([541f433](https://github.com/mpartovifar/the-price-of-calm/commit/541f433d0deaedd2f9ba50e6d6a785feb9784496))
+* **presentation:** wrap the infographic labels so they cannot overlap ([4889980](https://github.com/mpartovifar/the-price-of-calm/commit/48899801ab99928e18fab25171f8ebb39762ec80))
 
 ### Refactoring
 
@@ -91,6 +92,7 @@
 * regenerate CHANGELOG.md with the author name commit ([dc9b9b7](https://github.com/mpartovifar/the-price-of-calm/commit/dc9b9b71796357f8382fca88652be75fff59ea57))
 * regenerate CHANGELOG.md with the author review commit ([4968d9d](https://github.com/mpartovifar/the-price-of-calm/commit/4968d9d418c5b47cc73d1a0203154716d305cf8e))
 * regenerate CHANGELOG.md with the conclusions commits ([fc6f85d](https://github.com/mpartovifar/the-price-of-calm/commit/fc6f85d7ad0a59a6698d435183e56a75f5cf7a9a))
+* regenerate CHANGELOG.md with the dashboard rebuild ([0ee4945](https://github.com/mpartovifar/the-price-of-calm/commit/0ee49454ddb7b3baacac4bc9f7d07c5a14c190ad))
 * regenerate CHANGELOG.md with the kanban, sample list and thesis PDF ([c177d42](https://github.com/mpartovifar/the-price-of-calm/commit/c177d4208f88aced89c3669bfe64e9906c2fad8e))
 * regenerate CHANGELOG.md with the literature, cleanup and v4 draft commits ([f5dca8b](https://github.com/mpartovifar/the-price-of-calm/commit/f5dca8b47956f694fc5ec110f17cbd5503ef61ae))
 * regenerate CHANGELOG.md with the panel study and thesis commits ([d283ec2](https://github.com/mpartovifar/the-price-of-calm/commit/d283ec28d922d23627f07a025bae850e60b7c62b))

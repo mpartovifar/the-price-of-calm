@@ -62,6 +62,7 @@ from utils import (  # noqa: E402
     panel_tests as pt,
     peers,
     robustness,
+    sourcing,
     viz,
 )
 
@@ -1457,6 +1458,107 @@ class TestPanel:
             assert marca in texto
         assert cfg.PANEL_TARGET not in cfg.PANEL_PEERS
         assert set(cfg.PANEL_REGION) == set(panel.panel_tickers())
+
+
+# =============================================================================
+# 17. REGISTRO DE EVIDENCIA SOBRE EL ABASTECIMIENTO (entrada del autor)
+# =============================================================================
+def _fila_verificada(**cambios):
+    """Una fila completa y válida, con datos de PRUEBA que no pertenecen al repositorio."""
+    base = {c: "" for c in sourcing.COLUMNS} | {
+        "ticker": "ITX.MC", "firm": "Inditex", "claim_type": "proximity_share",
+        "claim_to_verify": "q", "current_assumption": "near-shored", "status": "verified",
+        "assessed_class": "near-shored", "value": "50", "unit": "%", "period": "FY0",
+        "source_type": "annual_report", "source_title": "Documento de prueba",
+        "source_url": "https://example.org/doc", "page_or_section": "p. 1",
+        "publication_date": "2025-03-01", "access_date": "2025-04-01",
+        "quote": "cita de prueba", "reviewer": "revisor de prueba"}
+    return base | cambios
+
+
+def _log(*filas):
+    """El log vacío con las filas dadas sustituyendo a las del mismo (ticker, afirmación)."""
+    marco = sourcing.template()
+    for fila in filas:
+        marco = marco[~((marco["ticker"] == fila["ticker"]) & (marco["claim_type"] == fila["claim_type"]))]
+        marco = pd.concat([marco, pd.DataFrame([fila])], ignore_index=True)
+    return marco
+
+
+class TestFuentes:
+
+    HOY = pd.Timestamp("2026-11-27").date()
+
+    def test_la_plantilla_publicada_esta_vacia_y_es_valida(self):
+        marco = sourcing.load_evidence()
+        assert len(marco) == 12 and list(marco.columns) == sourcing.COLUMNS
+        assert set(marco["ticker"]) == set(sourcing.ASSUMPTIONS)
+        assert len(sourcing.validate(marco)) == 0
+        # el repositorio no trae ninguna fila verificada sin evidencia, ni ninguna URL inventada
+        sin_evidencia = marco[marco["status"] == "todo"]
+        assert (sin_evidencia[sourcing.EVIDENCE_FIELDS + ["quote", "value"]] == "").all().all()
+
+    def test_las_clases_asumidas_coinciden_con_el_preregistro(self):
+        texto = (PROJECT_DIR / "PREREGISTRATION_PANEL.md").read_text(encoding="utf-8")
+        assert set(sourcing.ASSUMPTIONS) == {cfg.PANEL_TARGET, *cfg.PANEL_PEERS}
+        for ticker in sourcing.ASSUMPTIONS:
+            assert ticker in texto
+        for ticker in cfg.PANEL_PEERS_SOURCING:
+            assert sourcing.ASSUMPTIONS[ticker][1] == "asia-dominant"
+        assert sourcing.ASSUMPTIONS[cfg.PANEL_TARGET][1] == "near-shored"
+
+    def test_una_fila_completa_pasa(self):
+        assert len(sourcing.validate(_log(_fila_verificada()), self.HOY)) == 0
+
+    @pytest.mark.parametrize("campo", ["source_url", "page_or_section", "publication_date",
+                                       "access_date", "reviewer", "source_title", "source_type"])
+    def test_una_fila_verificada_sin_un_campo_de_evidencia_falla(self, campo):
+        problemas = sourcing.validate(_log(_fila_verificada(**{campo: ""})), self.HOY)
+        assert any(campo in i for i in problemas["issue"])
+
+    def test_una_fila_verificada_sin_cita_ni_valor_falla(self):
+        problemas = sourcing.validate(_log(_fila_verificada(quote="", value="")), self.HOY)
+        assert any("quote" in i for i in problemas["issue"])
+
+    @pytest.mark.parametrize("cambio,texto", [
+        ({"access_date": "2027-01-01"}, "future"),
+        ({"access_date": "2025-01-01"}, "before publication_date"),
+        ({"publication_date": "01/03/2025"}, "ISO"),
+        ({"source_url": "ftp://x"}, "http"),
+        ({"status": "hecho"}, "status"),
+        ({"source_type": "blog"}, "source_type"),
+        ({"quote": "x" * 301}, "longer"),
+        ({"assessed_class": "cerca"}, "assessed_class"),
+        ({"current_assumption": "asia-dominant"}, "PREREGISTRATION_PANEL"),
+    ])
+    def test_los_errores_tipicos_se_detectan(self, cambio, texto):
+        problemas = sourcing.validate(_log(_fila_verificada(**cambio)), self.HOY)
+        assert any(texto in i for i in problemas["issue"]), problemas
+
+    def test_discrepar_de_la_clase_registrada_exige_marcar_la_fila_como_disputada(self):
+        discrepa = _fila_verificada(assessed_class="mixed")
+        assert any("disputed" in i for i in sourcing.validate(_log(discrepa), self.HOY)["issue"])
+        assert len(sourcing.validate(_log(discrepa | {"status": "disputed"}), self.HOY)) == 0
+
+    def test_falta_de_filas_y_tickers_ajenos_se_detectan(self):
+        marco = sourcing.template().iloc[1:]                      # quita la primera afirmación de ITX
+        assert any("no row" in i for i in sourcing.validate(marco)["issue"])
+        ajeno = pd.concat([sourcing.template(), pd.DataFrame([_fila_verificada(ticker="PDD")])], ignore_index=True)
+        assert any("not one of the six" in i for i in sourcing.validate(ajeno)["issue"])
+
+    def test_el_resumen_cuenta_estados_por_empresa(self):
+        s = sourcing.summary(_log(_fila_verificada()))
+        assert s.loc["ITX.MC", "verified"] == 1 and s.loc["ITX.MC", "todo"] == 1
+        assert (s["Rows"] == 2).all() and list(s.index) == list(sourcing.ASSUMPTIONS)
+
+    def test_el_informe_devuelve_el_codigo_de_salida_esperado(self, tmp_path):
+        vacio = tmp_path / "e.csv"
+        sourcing.template().to_csv(vacio, index=False)
+        assert sourcing.report(vacio) == 0                         # estructura sana, filas pendientes
+        assert sourcing.report(vacio, strict=True) == 1            # el modo estricto exige todo verificado
+        roto = tmp_path / "r.csv"
+        _log(_fila_verificada(source_url="")).to_csv(roto, index=False)
+        assert sourcing.report(roto) == 1
 
 
 # =============================================================================

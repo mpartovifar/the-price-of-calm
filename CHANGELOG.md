@@ -4,6 +4,7 @@
 
 * **analysis:** read report tables back from markdown ([93acf91](https://github.com/mpartovifar/the-price-of-calm/commit/93acf9142185983a1cddf5e9db0d02a29850957e))
 * **app:** add a v2 and out-of-sample tab to the dashboard ([d21182e](https://github.com/mpartovifar/the-price-of-calm/commit/d21182ea32f7f816456ae87ca847ab38aa9d1063))
+* **app:** rebuild the dashboard for business teams, in English, around the final conclusion ([b813355](https://github.com/mpartovifar/the-price-of-calm/commit/b813355ce5d4e2bd0d1834e572704dd914edd53f))
 * **config:** add the panel study parameters ([1bf8cfc](https://github.com/mpartovifar/the-price-of-calm/commit/1bf8cfca9819bd997232379fc6621121bec307ad))
 * **external:** check the BBC window against INE weddings and clothing sales ([dfebcd3](https://github.com/mpartovifar/the-price-of-calm/commit/dfebcd317b136cbae56df447b73b672d5f5894f7))
 * **holdout:** add frozen holdout data and run the pre-registered tests ([96533bf](https://github.com/mpartovifar/the-price-of-calm/commit/96533bfb38f232d546e1f293bd4acb816acbdb8e))
@@ -42,6 +43,7 @@
 * guard the reference list against losing its verification status ([20ee439](https://github.com/mpartovifar/the-price-of-calm/commit/20ee439ea2c127e8336a073e24b5fe330a6c16b4))
 * let the sourcing log hold evidence while the generated template stays empty ([fa2b8b8](https://github.com/mpartovifar/the-price-of-calm/commit/fa2b8b89663956c43e5169f994d36b3f0086fd9c))
 * pin robustness findings for the BBC window ([89a57d3](https://github.com/mpartovifar/the-price-of-calm/commit/89a57d3592a5862c2cdd14749f961c733632acf1))
+* pin the dashboard to the final conclusion and to English ([427d0e3](https://github.com/mpartovifar/the-price-of-calm/commit/427d0e3c7ee2050e8ff9eb52fe04e831f65b3346))
 * pin the H&M peer-control findings ([33c1abf](https://github.com/mpartovifar/the-price-of-calm/commit/33c1abf2aa19875045b1a8bd64f06f109c73058e))
 * pin the INE external-evidence findings ([2811f2b](https://github.com/mpartovifar/the-price-of-calm/commit/2811f2bdeb942a7e0f6b2ddc6627b09c7d9b1e36))
 * pin the out-of-sample results and checksum the holdout data ([d5fafe6](https://github.com/mpartovifar/the-price-of-calm/commit/d5fafe6b9be024cb511d82ece9d147fd7ae0268f))
@@ -100,6 +102,7 @@
 * regenerate CHANGELOG.md with the rewritten commit hashes ([5827f6b](https://github.com/mpartovifar/the-price-of-calm/commit/5827f6bc7d943ea21b4e8bb084df3e88d4123aa8))
 * regenerate CHANGELOG.md with the sourcing log ([79a3dea](https://github.com/mpartovifar/the-price-of-calm/commit/79a3dea6f344bc3dc7b755ec2b37bae51354bad8))
 * regenerate CHANGELOG.md with the sourcing log commits ([c5a515f](https://github.com/mpartovifar/the-price-of-calm/commit/c5a515fc2502fbec0713369298b768c90c7b7d12))
+* regenerate CHANGELOG.md with the value statement ([a6bb331](https://github.com/mpartovifar/the-price-of-calm/commit/a6bb3313d32c986328b63a85d030cb929b23ddcd))
 * remove the last mentions of a supervisor ([9293a79](https://github.com/mpartovifar/the-price-of-calm/commit/9293a79d278d8a6b6add5897d26afc832ac0f66a))
 * remove the supervisor material and rewrite the proposal for no supervisor ([45183fe](https://github.com/mpartovifar/the-price-of-calm/commit/45183fedc91fc6e0fb24d6e4cfc120ef449c1b75))
 * replace the v1 video poster with the final-results infographic ([e93c8f4](https://github.com/mpartovifar/the-price-of-calm/commit/e93c8f410947f39257e7623b73d7c9f3c535ba0c))

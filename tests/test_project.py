@@ -602,7 +602,22 @@ class TestApp:
     def test_la_app_arranca_sin_excepciones(self, app_module):
         at = app_module.from_file(str(SRC_DIR / "app.py"), default_timeout=300).run()
         assert not at.exception, [e.value for e in at.exception]
-        assert len(at.tabs) == 6
+        assert len(at.tabs) == 7
+
+    def test_la_pestana_v2_muestra_las_tablas_del_informe(self, app_module):
+        at = app_module.from_file(str(SRC_DIR / "app.py"), default_timeout=300).run()
+        assert not at.exception, [e.value for e in at.exception]
+        assert "v2" in at.tabs[6].label
+        assert len(at.tabs[6].dataframe) >= 9
+        # ... y no aparece ningún aviso de tabla ausente
+        assert not [c for c in at.caption if "Falta `reports/tables" in c.value]
+
+    def test_la_tarjeta_de_h3_ya_no_dice_que_se_cumple(self, app_module):
+        at = app_module.from_file(str(SRC_DIR / "app.py"), default_timeout=300).run()
+        html = " ".join(m.value for m in at.markdown)
+        assert "H3 · Liquidez estacional: no demostrada" in html
+        assert "✅ H3" not in html
+        assert any("solo H2 se mantiene" in w.value for w in at.warning)
 
     def test_el_filtro_de_anios_recalcula_las_metricas(self, app_module):
         """Lo que el usuario vio roto: los controles tienen que mover números."""

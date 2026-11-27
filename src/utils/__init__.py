@@ -13,6 +13,9 @@ Reusable building blocks of the Zara vs Temu EDA.
     peers       H&M as a same-model control     (STEP C-quater)
     external    INE weddings and clothing sales (STEP C-quinquies)
     holdout     pre-registered out-of-sample    (STEP F)
+    factors     Fama-French factors and GSCPI   (STEP G)
+    panel       panel prices and returns        (STEP G)
+    panel_tests panel studies A, B and C        (STEP G)
     viz         the four 300-DPI charts         (STEP D)
 
 The package deliberately contains NO analysis logic of its own: `main.py`
@@ -25,13 +28,17 @@ from . import (  # noqa: F401
     audit,
     config,
     external,
+    factors,
     features,
     holdout,
     inference,
     ingestion,
+    panel,
+    panel_tests,
     peers,
     robustness,
     viz,
 )
 
-__all__ = ["config", "audit", "ingestion", "features", "analysis", "robustness", "inference", "peers", "external", "holdout", "viz"]
+__all__ = ["config", "audit", "ingestion", "features", "analysis", "robustness", "inference", "peers", "external", "holdout", "factors", "panel",
+    "panel_tests", "viz"]

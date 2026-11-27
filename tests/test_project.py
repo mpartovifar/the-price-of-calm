@@ -790,6 +790,24 @@ class TestDocumentacion:
             assert premio in texto and causa in texto, doc
 
 
+class TestAmpliacion:
+    """La ampliacion 2027-2028 queda fijada antes de que existan sus datos."""
+
+    def test_la_ampliacion_empieza_donde_acaba_la_muestra_reservada(self):
+        texto = (PROJECT_DIR / "PREREGISTRATION_EXTENSION.md").read_text(encoding="utf-8")
+        assert "2026-11-01 to 2028-10-31" in texto
+        assert cfg.HOLDOUT_END == "2026-11-01"
+        for ticker in ("ITX.MC", "PDD", "^IBEX", "HM-B.ST", "^OMX"):
+            assert ticker in texto
+
+    def test_las_cifras_de_potencia_coinciden_con_las_tablas(self):
+        tabla = (PROJECT_DIR / "reports" / "tables" / "holdout_pooled.md").read_text(encoding="utf-8")
+        assert "10.5073" in tabla and "35.8312" in tabla
+        for doc in ("README.md", "README.es.md", "README.de.md", "PREREGISTRATION_EXTENSION.md"):
+            texto = (PROJECT_DIR / doc).read_text(encoding="utf-8")
+            assert "10,5" in texto or "10.5" in texto, doc
+
+
 class TestPresentacion:
     """Los tres idiomas de la presentacion tienen exactamente las mismas diapositivas."""
 

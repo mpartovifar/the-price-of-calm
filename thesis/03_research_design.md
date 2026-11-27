@@ -65,10 +65,11 @@ The universe was fixed from public knowledge before any new data. H&M, Next and
 Associated British Foods (Primark) source mainly from Asia; Zalando and ASOS are
 online platforms, and Associated British Foods is a conglomerate. The **primary peer
 set is all five**, so no primary test depends on the sourcing classification; a
-sourcing-based subset and leave-one-out runs are robustness checks. **The author
-must verify the sourcing description against annual reports**, recording each piece of
-evidence in the log at `src/data/sourcing/sourcing_evidence.csv` (empty until filled in;
-see its README).
+sourcing-based subset and leave-one-out runs are robustness checks. Each piece of
+evidence from the 2025 annual reports is recorded in the log at
+`src/data/sourcing/sourcing_evidence.csv` (ten of twelve rows filled, machine-reviewed
+and then checked by the author; ASOS is disputed and two proximity rows are open; see its
+README).
 
 ## 3.5 Pre-registration trail
 

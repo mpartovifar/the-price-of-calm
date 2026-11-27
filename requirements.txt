@@ -25,5 +25,8 @@ jupyter>=1.0
 # Slide decks and infographics in en/es/de: make deck
 python-pptx>=1.0     # verified on 1.0.2
 
+# Thesis manuscript as one PDF: make thesis-pdf (also needs LibreOffice on the PATH)
+pypandoc-binary>=1.13  # verified on 1.17
+
 # Linting: make lint
 ruff>=0.6             # verified on 0.17.6

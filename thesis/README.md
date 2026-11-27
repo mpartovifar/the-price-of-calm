@@ -14,8 +14,9 @@
 | [07_discussion.md](07_discussion.md) | 7. Discussion and limitations |
 | [08_conclusion.md](08_conclusion.md) | 8. Conclusion |
 | [09_appendix.md](09_appendix.md) | Appendix: reproducibility and pre-registration trail |
+| [The_Price_of_Calm_thesis.pdf](The_Price_of_Calm_thesis.pdf) | All chapters as one PDF (`make thesis-pdf`) |
 | [references.md](references.md), [references.bib](references.bib) | References, with the verification status of each |
-| [proposal/](proposal/PROPOSAL.md) | Proposal folder: [proposal](proposal/PROPOSAL.md), [novelty check](proposal/NOVELTY_CHECK.md), [literature notes](proposal/LITERATURE_NOTES.md), [adopted decisions](proposal/DECISIONS.md) |
+| [proposal/](proposal/PROPOSAL.md) | Proposal folder: [proposal](proposal/PROPOSAL.md), [novelty check](proposal/NOVELTY_CHECK.md), [literature notes](proposal/LITERATURE_NOTES.md), [adopted decisions](proposal/DECISIONS.md), [draft sample list](proposal/SAMPLE_LIST_DRAFT.md) |
 
 ## What this draft is
 

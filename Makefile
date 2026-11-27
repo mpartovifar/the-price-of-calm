@@ -8,7 +8,7 @@ HOLDOUT_DIR := src/data/holdout
 PANEL_DIR := src/data/panel
 
 .DEFAULT_GOAL := help
-.PHONY: help venv install install-locked analysis holdout panel download app test lint deck checksums verify-data lock changelog sourcing sourcing-strict clean
+.PHONY: help venv install install-locked analysis holdout panel download app test lint deck thesis-pdf checksums verify-data lock changelog sourcing sourcing-strict clean
 
 help:  ## Show this list
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-15s %s\n", $$1, $$2}'
@@ -46,6 +46,9 @@ lint:  ## Lint with ruff
 
 deck:  ## Build the decks and infographics in English, Spanish and German
 	MPLBACKEND=Agg $(PY) presentation/build.py
+
+thesis-pdf:  ## Build the thesis manuscript as one PDF (needs LibreOffice)
+	$(PY) thesis/build_pdf.py
 
 checksums:  ## Re-record SHA-256 sums of the raw, holdout and panel CSVs
 	cd $(RAW_DIR) && sha256sum *.csv > SHA256SUMS

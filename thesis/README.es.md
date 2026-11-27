@@ -14,8 +14,9 @@
 | [07_discussion.md](07_discussion.md) | 7. Discusión y límites |
 | [08_conclusion.md](08_conclusion.md) | 8. Conclusión |
 | [09_appendix.md](09_appendix.md) | Apéndice: reproducibilidad y rastro del preregistro |
+| [The_Price_of_Calm_thesis.pdf](The_Price_of_Calm_thesis.pdf) | Todos los capítulos en un PDF (`make thesis-pdf`) |
 | [references.md](references.md), [references.bib](references.bib) | Referencias, con el estado de verificación de cada una |
-| [proposal/](proposal/PROPOSAL.md) | Carpeta de propuesta: [propuesta](proposal/PROPOSAL.md), [revisión de novedad](proposal/NOVELTY_CHECK.md), [notas de literatura](proposal/LITERATURE_NOTES.md), [decisiones adoptadas](proposal/DECISIONS.md) (en inglés) |
+| [proposal/](proposal/PROPOSAL.md) | Carpeta de propuesta: [propuesta](proposal/PROPOSAL.md), [revisión de novedad](proposal/NOVELTY_CHECK.md), [notas de literatura](proposal/LITERATURE_NOTES.md), [decisiones adoptadas](proposal/DECISIONS.md), [borrador de lista de muestra](proposal/SAMPLE_LIST_DRAFT.md) (en inglés) |
 
 ## Qué es este borrador
 

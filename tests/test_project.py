@@ -120,7 +120,13 @@ class TestEstructura:
     @pytest.mark.parametrize(
         "ruta",
         [
-            "README.md", "README.es.md", "SETUP.md", "SETUP.en.md",
+            "README.md", "README.es.md", "README.de.md",
+            "thesis/README.md", "thesis/README.es.md", "thesis/README.de.md",
+            "src/data/sourcing/README.md", "src/data/sourcing/README.es.md",
+            "src/data/sourcing/README.de.md",
+            "presentation/content.py", "presentation/build.py",
+            "presentation/infographic.en.png", "presentation/infographic.es.png",
+            "presentation/infographic.de.png",
             "requirements.txt", ".gitignore",
             "src/main.py", "src/app.py", "src/memoria.ipynb",
             "src/notebooks/01_sandbox.ipynb",
@@ -736,7 +742,9 @@ class TestNotebooks:
 # =============================================================================
 class TestDocumentacion:
 
-    DOCS = ["README.md", "README.es.md", "SETUP.md", "SETUP.en.md",
+    DOCS = ["README.md", "README.es.md", "README.de.md", "thesis/README.md",
+            "thesis/README.es.md", "thesis/README.de.md", "src/data/sourcing/README.md",
+            "src/data/sourcing/README.es.md", "src/data/sourcing/README.de.md",
             "DEFENSE.md", "PREREGISTRATION.md"]
 
     @pytest.mark.parametrize("doc", DOCS)
@@ -746,37 +754,86 @@ class TestDocumentacion:
         for _, destino in re.findall(r"\[([^\]]+)\]\(([^)]+)\)", texto):
             if destino.startswith(("http", "#", "<")):
                 continue
-            if not (PROJECT_DIR / destino).exists():
+            if not ((PROJECT_DIR / doc).parent / destino.split("#")[0]).exists():
                 rotos.append(destino)
         assert not rotos, f"{doc} tiene enlaces rotos: {rotos}"
 
     @pytest.mark.parametrize("doc", DOCS)
     def test_las_imagenes_referenciadas_existen(self, doc):
         texto = (PROJECT_DIR / doc).read_text(encoding="utf-8")
-        for src in re.findall(r'<img src="([^"]+)"', texto):
-            assert (PROJECT_DIR / src).exists(), f"{doc}: falta la imagen {src}"
+        base = (PROJECT_DIR / doc).parent
+        for src in re.findall(r'<img src="([^"]+)"|!\[[^\]]*\]\(([^)]+)\)', texto):
+            ruta = src[0] or src[1]
+            if ruta.startswith("http"):
+                continue
+            assert (base / ruta).exists(), f"{doc}: falta la imagen {ruta}"
 
-    def test_las_guias_explican_la_activacion_en_git_bash(self):
-        """Windows + Git Bash es el caso que más falla y no es obvio."""
-        for doc in ("SETUP.md", "SETUP.en.md"):
-            texto = (PROJECT_DIR / doc).read_text(encoding="utf-8")
-            assert "source .venv/Scripts/activate" in texto, (
-                f"{doc} no documenta la activación en Git Bash"
-            )
+    @pytest.mark.parametrize("doc", ["README.md", "README.es.md", "README.de.md"])
+    def test_el_readme_explica_la_activacion_en_git_bash(self, doc):
+        """Windows + Git Bash es el caso que mas falla y no es obvio."""
+        texto = (PROJECT_DIR / doc).read_text(encoding="utf-8")
+        assert "source .venv/Scripts/activate" in texto, doc
 
-    def test_el_readme_refleja_el_veredicto_real_de_h1(self, resultados):
+    def test_los_tres_readme_reflejan_las_conclusiones_reales(self, resultados):
         """
-        Blindaje contra el error más caro: que el README prometa algo que los
-        datos ya no dicen. Se comprueban las dos versiones (EN principal, ES).
+        Blindaje contra el error mas caro: que el README prometa algo que los
+        datos ya no dicen. Los tres idiomas deben decir que no hay prima
+        estacional y que el near-shoring no se puede aislar.
         """
-        en = (PROJECT_DIR / "README.md").read_text(encoding="utf-8")
-        es = (PROJECT_DIR / "README.es.md").read_text(encoding="utf-8")
-        assert "Not supported" in en or "not supported" in en or "rejected" in en, (
-            "The English README must report that H1 is not supported"
-        )
-        assert "No se cumple" in es or "NO se cumple" in es, (
-            "El README en español debe reportar que H1 no se cumple"
-        )
+        frases = {
+            "README.md": ("no seasonal return premium", "cannot say that near-shoring is the reason"),
+            "README.es.md": ("No hay prima de rentabilidad estacional", "no pueden decir que el near-shoring sea la causa"),
+            "README.de.md": ("keine saisonale Renditeprämie", "nicht sagen, dass Near-Shoring der Grund ist"),
+        }
+        for doc, (premio, causa) in frases.items():
+            texto = " ".join((PROJECT_DIR / doc).read_text(encoding="utf-8").split())
+            assert premio in texto and causa in texto, doc
+
+
+class TestPresentacion:
+    """Los tres idiomas de la presentacion tienen exactamente las mismas diapositivas."""
+
+    @staticmethod
+    def _contenido():
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location("deck_content", PROJECT_DIR / "presentation" / "content.py")
+        modulo = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(modulo)
+        return modulo
+
+    @staticmethod
+    def _cadenas(objeto):
+        if isinstance(objeto, dict):
+            if set(objeto) == {"en", "es", "de"}:
+                yield objeto
+            else:
+                for v in objeto.values():
+                    yield from TestPresentacion._cadenas(v)
+        elif isinstance(objeto, (list, tuple)):
+            for v in objeto:
+                yield from TestPresentacion._cadenas(v)
+
+    def test_todo_texto_tiene_los_tres_idiomas_y_ninguno_vacio(self):
+        modulo = self._contenido()
+        assert modulo.LANGS == ("en", "es", "de")
+        textos = list(self._cadenas(modulo.SLIDES))
+        assert len(textos) > 50
+        for t in textos:
+            assert all(t[lang].strip() for lang in modulo.LANGS), t
+            # una traduccion identica al ingles solo es valida para nombres propios o cifras
+            if len(t["en"]) > 40:
+                assert t["es"] != t["en"] and t["de"] != t["en"], t["en"]
+
+    def test_las_imagenes_de_las_diapositivas_existen(self):
+        for spec in self._contenido().SLIDES:
+            if spec["kind"] == "image":
+                assert (PROJECT_DIR / spec["image"]).is_file(), spec["image"]
+
+    def test_las_cifras_clave_de_la_presentacion_aparecen_en_el_readme(self):
+        texto = " ".join((PROJECT_DIR / "README.md").read_text(encoding="utf-8").split())
+        for grande, _ in self._contenido().SLIDES[0]["stats"]:
+            assert grande.replace("~", "") in texto, grande
 
 
 # =============================================================================

@@ -1409,6 +1409,23 @@ class TestPanel:
         assert resultados_panel["c"].loc["C1", "Value"] == pytest.approx(c.loc["C1", "Value"], abs=1e-3)
         assert resultados_panel["c"].loc["C2", "CI_high"] == pytest.approx(c.loc["C2", "CI_high"], abs=1e-3)
 
+    def test_el_manuscrito_existe_y_sus_cifras_coinciden_con_las_tablas(self, resultados_panel):
+        """El borrador de tesis no puede contradecir lo que producen las tablas congeladas."""
+        carpeta = PROJECT_DIR / "thesis"
+        capitulos = sorted(carpeta.glob("0*.md"))
+        assert [c.name[:2] for c in capitulos] == ["00", "01", "02", "03", "04", "05", "06", "07", "08", "09"]
+        refs = (carpeta / "references.md").read_text(encoding="utf-8")
+        assert "Verify every entry" in refs                       # el aviso de verificar no se puede borrar
+        assert "citation needed" in (carpeta / "02_literature_review.md").read_text(encoding="utf-8")
+        cap6 = (carpeta / "06_results_panel.md").read_text(encoding="utf-8")
+        v, c, d = resultados_panel["verdicts"], resultados_panel["c"], resultados_panel["c_decomposition"]
+        assert f"{v.loc['A1', 'Estimate']:+.1f} bps/day" in cap6
+        assert f"{v.loc['A2', 'Estimate']:+.1f} bps/day" in cap6
+        assert f"{c.loc['C1', 'Value']:.2f}" in cap6 and f"{c.loc['C2', 'Value']:.2f}" in cap6
+        for i in range(3):
+            assert f"{d['Share_of_total_%'].iloc[i]:.1f}%" in cap6
+        assert "+173" in cap6 and "287" in cap6
+
     def test_el_universo_cumple_lo_fijado_en_el_preregistro(self):
         texto = (PROJECT_DIR / "PREREGISTRATION_PANEL.md").read_text(encoding="utf-8")
         for tk in panel.panel_tickers():

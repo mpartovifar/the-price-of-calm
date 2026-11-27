@@ -56,6 +56,7 @@ st.markdown(
       }}
       .verdict-ok   {{ border-left-color: #0ca30c; }}
       .verdict-ko   {{ border-left-color: #d03b3b; }}
+      .verdict-warn {{ border-left-color: {C['season']}; }}
       .verdict-card h4 {{ margin: 0 0 .35rem 0; font-size: 1.02rem; }}
       .verdict-card p  {{ margin: 0; font-size: .9rem; color: {C['ink_soft']}; }}
       .hero {{ font-size: 1.12rem; line-height: 1.6; color: {C['ink_soft']}; }}
@@ -110,6 +111,12 @@ def cargar_datos() -> dict[str, pd.DataFrame]:
 def cargar_ledger() -> pd.DataFrame | None:
     ruta = cfg.TABLES_DIR / "audit_ledger.csv"
     return pd.read_csv(ruta) if ruta.exists() else None
+
+
+@st.cache_data(show_spinner=False)
+def cargar_tabla(nombre: str) -> pd.DataFrame | None:
+    """Una tabla de reports/tables tal y como está en el repositorio."""
+    return analysis.from_markdown(nombre)
 
 
 def faltan_datos() -> bool:
@@ -368,7 +375,7 @@ with pestanas[0]:
     st.markdown("### Veredicto de las tres hipótesis")
     st.caption(
         "Las tres se formularon **antes** de mirar los datos. Las tres son "
-        "falsables. Una no se cumple — y es la más interesante."
+        "falsables. Una no se cumple — y, tras el re-test, solo una sobrevive."
     )
 
     alpha = analysis.h1_alpha_tests(returns)
@@ -377,6 +384,19 @@ with pestanas[0]:
     h1_ok = (
         a_ibex["Mean_daily_excess_bps"] > 0 and a_pdd["Mean_daily_excess_bps"] > 0
     )
+
+    fuera = cargar_tabla("holdout_verdicts.md")
+    modelos_h3 = cargar_tabla("inference_h3_volume_models.md")
+
+    def linea_fuera(clave: str, formato: str) -> str:
+        if fuera is None:
+            return ""
+        valor = formato.format(fuera.loc[clave, "Estimate"])
+        return f"<br><i>Fuera de muestra 2025–26: <b>{valor}</b></i>"
+
+    fuera_h1 = linea_fuera("H1a", "{:+.1f} pb/día vs IBEX")
+    fuera_h2 = linea_fuera("H2", "volatilidad de Temu {:.1f}× la de Zara")
+    fuera_h3 = linea_fuera("H3", "{:+.1f}% neto del calendario")
 
     c1, c2, c3 = st.columns(3)
     with c1:
@@ -387,7 +407,7 @@ with pestanas[0]:
             (p={a_ibex['p_one_sided']:.3f})<br>
             vs Temu: <b>{a_pdd['Mean_daily_excess_bps']:+.1f} pb/día</b>
             (p={a_pdd['p_one_sided']:.3f})<br>
-            <i>Exigía batir a los dos.</i></p></div>""",
+            <i>Exigía batir a los dos.</i>{fuera_h1}</p></div>""",
             unsafe_allow_html=True,
         )
     with c2:
@@ -397,19 +417,36 @@ with pestanas[0]:
             <p>Volatilidad <b>{vol_itx:.1f}%</b> vs <b>{vol_pdd:.1f}%</b>
             ({vol_pdd / vol_itx:.1f}×)<br>
             Zara no tuvo <b>ni un solo día</b> bajo −5% en temporada BBC<br>
-            <i>Levene p &lt; 0,001</i></p></div>""",
+            <i>Levene p &lt; 0,001</i>
+            {fuera_h2}</p></div>""",
             unsafe_allow_html=True,
         )
     with c3:
         anios_ok = tests_vol.loc[cfg.TARGET, "Years_Q2_higher"]
+        neto = ""
+        if modelos_h3 is not None:
+            m2 = modelos_h3.loc["M2: + ex-dividend window"]
+            neto = (f"<br>Neto del ex-dividendo y los resultados: "
+                    f"<b>{m2['BBC_uplift_%']:+.1f}%</b> "
+                    f"[{m2['CI95_low_%']:+.0f}%, {m2['CI95_high_%']:+.0f}%]")
         st.markdown(
-            f"""<div class="verdict-card verdict-ok">
-            <h4>✅ H3 · Liquidez estacional</h4>
-            <p>Volumen Q2 <b>{uplift:+.1f}%</b> vs resto del año<br>
-            Se repite en <b>{anios_ok}</b> años<br>
-            <i>Matiz: concentrado en abril</i></p></div>""",
+            f"""<div class="verdict-card verdict-warn">
+            <h4>⚠️ H3 · Liquidez estacional: no demostrada</h4>
+            <p>Volumen Q2 <b>{uplift:+.1f}%</b> vs resto del año,
+            en <b>{anios_ok}</b> años{neto}<br>
+            <i>Gran parte es el ex-dividendo de finales de abril</i>
+            {fuera_h3}</p></div>""",
             unsafe_allow_html=True,
         )
+
+    st.warning(
+        "**Tras la revisión posterior solo H2 se mantiene.** Con errores "
+        "robustos, el calendario corporativo como control y una prueba fuera "
+        "de muestra pre-registrada (temporadas 2025 y 2026), H1 cambia de signo "
+        "frente al IBEX y el repunte de volumen de H3 deja de ser "
+        "significativo. Detalle en la pestaña **🧪 v2 y fuera de muestra**.",
+        icon="🧪",
+    )
 
     st.markdown("---")
     st.markdown(

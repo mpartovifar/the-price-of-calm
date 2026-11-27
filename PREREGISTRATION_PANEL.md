@@ -106,9 +106,12 @@ windows (rank of Apr-Jun); the minimum detectable effect `MDE = 2.49 * SE`
 
 ## 7. Study B: does near-shoring show up as lower exposure to supply-chain pressure?
 
-Monthly data. `dG_t = GSCPI_t - GSCPI_{t-1}` (standard deviations). Months with
-fewer than 15 trading days of data are dropped. Factors are compounded to
-months. `D_t` is Inditex minus the equal-weighted mean of the European peers.
+Monthly data. `dG_t = GSCPI_t - GSCPI_{t-1}` (standard deviations). A firm's
+monthly return is its month-end `Adj Close` over the previous month-end `Adj
+Close`; a month with fewer than 15 price observations, for that firm or the
+previous month, is dropped. Factors are compounded daily to months. `D_t` is
+Inditex minus the equal-weighted mean of the European peers with a valid month
+(at least three).
 
 | ID | Claim | Regression (HAC, 3 lags) | Confirmed if |
 |---|---|---|---|

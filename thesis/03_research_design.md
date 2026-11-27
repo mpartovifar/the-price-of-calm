@@ -66,7 +66,9 @@ Associated British Foods (Primark) source mainly from Asia; Zalando and ASOS are
 online platforms, and Associated British Foods is a conglomerate. The **primary peer
 set is all five**, so no primary test depends on the sourcing classification; a
 sourcing-based subset and leave-one-out runs are robustness checks. **The author
-must verify the sourcing description against annual reports.**
+must verify the sourcing description against annual reports**, recording each piece of
+evidence in the log at `src/data/sourcing/sourcing_evidence.csv` (empty until filled in;
+see its README).
 
 ## 3.5 Pre-registration trail
 

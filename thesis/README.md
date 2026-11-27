@@ -33,7 +33,10 @@ only the author can do:
    theory of why proximity should matter for equity risk.
 4. **Check the qualitative inputs** that no code can verify: the sourcing
    classification of each firm (section 3.4) and the description of Inditex's
-   production footprint.
+   production footprint. The evidence log is
+   [`src/data/sourcing/sourcing_evidence.csv`](../src/data/sourcing/sourcing_evidence.csv),
+   with a [guide](../src/data/sourcing/README.md); `make sourcing` checks it and
+   `make sourcing-strict` fails until every row is verified. It ships empty.
 
 Everything else regenerates from the repository: `make analysis`, `make holdout`,
 `make panel`, `make test`.

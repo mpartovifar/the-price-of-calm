@@ -7,7 +7,7 @@ RAW_DIR := src/data/raw
 HOLDOUT_DIR := src/data/holdout
 
 .DEFAULT_GOAL := help
-.PHONY: help venv install install-locked analysis holdout download app test lint checksums verify-data lock clean
+.PHONY: help venv install install-locked analysis holdout download app test lint checksums verify-data lock changelog clean
 
 help:  ## Show this list
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-15s %s\n", $$1, $$2}'
@@ -51,6 +51,9 @@ verify-data:  ## Check the raw and holdout CSVs still match their recorded sums
 lock:  ## Regenerate requirements-lock.txt from the current .venv
 	@{ sed -n '1,4p' requirements-lock.txt; $(PIP) freeze --exclude-editable; } > requirements-lock.tmp
 	mv requirements-lock.tmp requirements-lock.txt
+
+changelog:  ## Regenerate CHANGELOG.md from the commit messages (needs Node.js)
+	npx --yes conventional-changelog-cli@5 -n .changelog.cjs -k .changelog-package.json -r 0 -i CHANGELOG.md -s
 
 clean:  ## Remove caches
 	rm -rf .pytest_cache .ruff_cache

@@ -15,6 +15,7 @@
 * **panel:** add studies A, B and C and the pre-registered decision rules ([6bf0ad1](https://github.com/mpartovifar/the-price-of-calm/commit/6bf0ad183728da828254a266d19aed08eb4dced4))
 * **panel:** add the panel data layer and factor loaders ([b537dfb](https://github.com/mpartovifar/the-price-of-calm/commit/b537dfb073e20f965005da3873330cfdd30d4bd0))
 * **peers:** add H&M as a same-model control for the BBC window ([a6e4ecd](https://github.com/mpartovifar/the-price-of-calm/commit/a6e4ecd8178d216ddb78dc7d8fb2691f3dec07e1))
+* **presentation:** build the deck and infographic in English, Spanish and German ([a697d48](https://github.com/mpartovifar/the-price-of-calm/commit/a697d48d3859f9d8fc6f950e963706e1cd519261))
 * **sourcing:** add the sourcing-evidence log validator and an empty template ([1d8fb28](https://github.com/mpartovifar/the-price-of-calm/commit/1d8fb28bdd763c8a92f73b244b91cd60d891ebea))
 * test BBC window against placebo windows and by season ([bfe461a](https://github.com/mpartovifar/the-price-of-calm/commit/bfe461a4828164a90adc7a13e44882d5598e348a))
 
@@ -26,11 +27,13 @@
 ### Refactoring
 
 * let calendar download and volume models take any ticker ([f6c1a12](https://github.com/mpartovifar/the-price-of-calm/commit/f6c1a12ac567268306f03aeb27db4dceae551dd1))
+* remove four unused names ([f8705f1](https://github.com/mpartovifar/the-price-of-calm/commit/f8705f1af357a7a29fca3aeb664061b99bd209df))
 
 ### Tests
 
 * cover the dashboard's v2 tab and the corrected H3 card ([f2b6339](https://github.com/mpartovifar/the-price-of-calm/commit/f2b633920cfa7a30bd04bfd31a04397317cd5a7d))
 * cover the sourcing log validator ([f9155b3](https://github.com/mpartovifar/the-price-of-calm/commit/f9155b304032d9ee980b3bf83943d8ce8fb44398))
+* cover the three-language READMEs and decks ([286b6a4](https://github.com/mpartovifar/the-price-of-calm/commit/286b6a48ec186d40e71dcc2b6eba9bda52408f63))
 * guard the manuscript against drifting from the tables ([c7d1190](https://github.com/mpartovifar/the-price-of-calm/commit/c7d1190bacacbcc76525ad286d1998057780032b))
 * guard the pre-registration against drift ([d00af9c](https://github.com/mpartovifar/the-price-of-calm/commit/d00af9c57d1d1405c0916d16df143bc36bcf5af0))
 * guard the proposal against overclaiming ([07a4182](https://github.com/mpartovifar/the-price-of-calm/commit/07a4182ecb928f9dbb5b27ba9152d18564f7f9d1))
@@ -76,6 +79,7 @@
 * refresh the test count to 193 ([4663a0b](https://github.com/mpartovifar/the-price-of-calm/commit/4663a0b9cb980612939c70a551257b339619d2ef))
 * refresh the test count to 197 ([e9d37d6](https://github.com/mpartovifar/the-price-of-calm/commit/e9d37d61809389104430502269a63f2d5c098b7c))
 * regenerate CHANGELOG.md with the author name commit ([dc9b9b7](https://github.com/mpartovifar/the-price-of-calm/commit/dc9b9b71796357f8382fca88652be75fff59ea57))
+* regenerate CHANGELOG.md with the author review commit ([4968d9d](https://github.com/mpartovifar/the-price-of-calm/commit/4968d9d418c5b47cc73d1a0203154716d305cf8e))
 * regenerate CHANGELOG.md with the literature, cleanup and v4 draft commits ([f5dca8b](https://github.com/mpartovifar/the-price-of-calm/commit/f5dca8b47956f694fc5ec110f17cbd5503ef61ae))
 * regenerate CHANGELOG.md with the panel study and thesis commits ([d283ec2](https://github.com/mpartovifar/the-price-of-calm/commit/d283ec28d922d23627f07a025bae850e60b7c62b))
 * regenerate CHANGELOG.md with the proposal ([1548ef7](https://github.com/mpartovifar/the-price-of-calm/commit/1548ef7931cc3eef424c7f75e4c8a3d98cc8df32))
@@ -90,6 +94,7 @@
 * report the INE external evidence in both READMEs ([67269eb](https://github.com/mpartovifar/the-price-of-calm/commit/67269eb7445caffe51f7af5f0cbbc49a4c391cfa))
 * report the panel study in both READMEs and the defense dossier ([76752cf](https://github.com/mpartovifar/the-price-of-calm/commit/76752cfbb9c2a42bf1158bdf30e711e04bb7afa4))
 * report the v2 inference re-test in both READMEs ([4d33d32](https://github.com/mpartovifar/the-price-of-calm/commit/4d33d322478baba96b086fe609c0b5d88c80ecf8))
+* rewrite the READMEs short and precise in English, Spanish and German ([01dfe63](https://github.com/mpartovifar/the-price-of-calm/commit/01dfe63d17e9e0a36a7a8407b997bd875aac4ccf))
 * specify how the monthly returns of the panel study are built ([131eff1](https://github.com/mpartovifar/the-price-of-calm/commit/131eff1c41b79c3b356f3874949b61b51aaafd75))
 * state the limits of the literature and sourcing work ([a312b1d](https://github.com/mpartovifar/the-price-of-calm/commit/a312b1d9e880dc86bed8994d1fe2dc372b0ed620))
 * update the limits and the v4 draft for the machine-reviewed sourcing log ([2955695](https://github.com/mpartovifar/the-price-of-calm/commit/2955695bad6c188cb988802ae7cf0173a318f5c6))
@@ -117,3 +122,4 @@
 
 * commit generated robustness tables ([ad3161a](https://github.com/mpartovifar/the-price-of-calm/commit/ad3161af501baeb37ed62419321656c61c344106))
 * import project as presented at The Bridge bootcamp ([79cd49b](https://github.com/mpartovifar/the-price-of-calm/commit/79cd49b9f112869febef49a86dd03b1dc0e610b9))
+* remove the setup guides, the pylance note and the old poster and infographic ([d667d8b](https://github.com/mpartovifar/the-price-of-calm/commit/d667d8b95b97f6d215ee3462537d39f6534bc1d4))

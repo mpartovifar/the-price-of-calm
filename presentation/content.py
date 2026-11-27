@@ -195,7 +195,7 @@ SLIDES = [
                    [T("Inditex is the only large near-shored listed retailer: near-shoring cannot be isolated.",
                       "Inditex es el único gran minorista cotizado con near-shoring: no se puede aislar.",
                       "Inditex ist der einzige große börsennotierte Near-Shoring-Händler: Near-Shoring lässt sich nicht isolieren."),
-                    T("Low power; PDD is an imperfect Temu proxy.", "Poca potencia; PDD es un proxy imperfecto de Temu.", "Geringe Teststärke; PDD ist ein unvollkommener Temu-Stellvertreter."),
+                    T("Six seasons detect only a seasonal excess above ~10.5% (IBEX) or ~36% (PDD); the observed +4.4% needs ~26 seasons. PDD is an imperfect Temu proxy.", "Seis temporadas solo detectan un exceso estacional superior a ~10,5% (IBEX) o ~36% (PDD); el +4,4% observado necesita ~26 temporadas. PDD es un proxy imperfecto de Temu.", "Sechs Saisons erkennen nur einen saisonalen Überschuss über ~10,5% (IBEX) bzw. ~36% (PDD); die beobachteten +4,4% bräuchten ~26 Saisons. PDD ist ein unvollkommener Temu-Stellvertreter."),
                     T("Causality is not shown.", "No se demuestra causalidad.", "Kausalität ist nicht gezeigt.")])]),
 
     dict(kind="bullets",

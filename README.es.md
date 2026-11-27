@@ -38,7 +38,7 @@ del 15% propuesto al principio no se puede contrastar con ese tamaño.
 |---|---|
 | [`DEFENSE.md`](DEFENSE.md) | Marcador, amenazas a la validez, preguntas difíciles (en inglés) |
 | [`thesis/`](thesis/README.es.md) | Borrador de tesis, notas de literatura, revisión de novedad, decisiones adoptadas |
-| [`PREREGISTRATION.md`](PREREGISTRATION.md), [`PREREGISTRATION_PANEL.md`](PREREGISTRATION_PANEL.md) | Contrastes de muestra reservada y panel, fijados antes de sus datos |
+| [`PREREGISTRATION.md`](PREREGISTRATION.md), [`PREREGISTRATION_PANEL.md`](PREREGISTRATION_PANEL.md), [`PREREGISTRATION_EXTENSION.md`](PREREGISTRATION_EXTENSION.md) | Muestra reservada, panel y la ampliación 2027-2028, fijados antes de sus datos |
 | [`reports/`](reports/) | Cada tabla y figura detrás de las cifras anteriores |
 | [`presentation/`](presentation/) | Presentaciones (inglés, español, alemán), generadas desde `content.py` |
 | [`src/data/sourcing/`](src/data/sourcing/README.es.md) | Registro de evidencia del modelo de aprovisionamiento de cada empresa |
@@ -79,7 +79,9 @@ exactos del repositorio.
 
 ## Estado y límites
 
-* Seis temporadas son pocas; los resultados nulos son evidencia débil. PDD es un proxy imperfecto de Temu.
+* Seis temporadas son pocas: frente al IBEX solo se detecta un exceso medio superior a ~10,5% por
+  temporada (~36% frente a PDD), y el +4,4% observado necesitaría unas 26 temporadas. Un resultado nulo
+  solo descarta efectos mayores. PDD es un proxy imperfecto de Temu.
 * Con una sola empresa con near-shoring no se puede aislar su efecto. El registro de aprovisionamiento
   se apoya en afirmaciones cualitativas de informes anuales de 2025 y lo revisaron el autor y Claude;
   nadie fuera del proyecto ha revisado la afirmación de novedad.

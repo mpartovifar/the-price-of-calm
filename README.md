@@ -36,7 +36,7 @@ cannot be tested at that size.
 |---|---|
 | [`DEFENSE.md`](DEFENSE.md) | Scorecard, threats to validity, hard questions |
 | [`thesis/`](thesis/README.md) | Manuscript draft, literature notes, novelty check, adopted decisions |
-| [`PREREGISTRATION.md`](PREREGISTRATION.md), [`PREREGISTRATION_PANEL.md`](PREREGISTRATION_PANEL.md) | Holdout and panel tests, fixed before their data |
+| [`PREREGISTRATION.md`](PREREGISTRATION.md), [`PREREGISTRATION_PANEL.md`](PREREGISTRATION_PANEL.md), [`PREREGISTRATION_EXTENSION.md`](PREREGISTRATION_EXTENSION.md) | Holdout, panel and the 2027-2028 extension, fixed before their data |
 | [`reports/`](reports/) | Every table and figure behind the numbers above |
 | [`presentation/`](presentation/) | Slide decks (English, Spanish, German), built from `content.py` |
 | [`src/data/sourcing/`](src/data/sourcing/README.md) | Evidence log for each firm's sourcing model |
@@ -76,7 +76,9 @@ Yahoo Finance revises history; the numbers above trace to the exact bytes in the
 
 ## Status and limits
 
-* Six seasons are few; the nulls are weak evidence. PDD is an imperfect Temu proxy.
+* Six seasons are few: against the IBEX a test can detect only a mean excess above about 10.5% per
+  season (about 36% against PDD), and the observed +4.4% would need about 26 seasons. A null here
+  rules out only larger effects. PDD is an imperfect Temu proxy.
 * Near-shoring cannot be isolated with one near-shored firm. The sourcing log rests on
   qualitative statements in 2025 annual reports and was checked by the author and by Claude;
   nobody outside the project has reviewed the novelty claim.

@@ -38,7 +38,7 @@ vorgeschlagene 15%-Äquivalenzgrenze bei dieser Größe nicht testbar ist.
 |---|---|
 | [`DEFENSE.md`](DEFENSE.md) | Bilanz, Gefahren für die Validität, schwierige Fragen (englisch) |
 | [`thesis/`](thesis/README.de.md) | Thesis-Entwurf, Literaturnotizen, Neuheitsprüfung, angenommene Entscheidungen |
-| [`PREREGISTRATION.md`](PREREGISTRATION.md), [`PREREGISTRATION_PANEL.md`](PREREGISTRATION_PANEL.md) | Holdout- und Panel-Tests, vor ihren Daten festgelegt |
+| [`PREREGISTRATION.md`](PREREGISTRATION.md), [`PREREGISTRATION_PANEL.md`](PREREGISTRATION_PANEL.md), [`PREREGISTRATION_EXTENSION.md`](PREREGISTRATION_EXTENSION.md) | Holdout, Panel und die Erweiterung 2027-2028, vor ihren Daten festgelegt |
 | [`reports/`](reports/) | Jede Tabelle und Abbildung hinter den obigen Zahlen |
 | [`presentation/`](presentation/) | Präsentationen (Englisch, Spanisch, Deutsch), aus `content.py` erzeugt |
 | [`src/data/sourcing/`](src/data/sourcing/README.de.md) | Belegprotokoll zum Beschaffungsmodell jedes Unternehmens |
@@ -79,7 +79,9 @@ die exakten Bytes im Repository zurückverfolgen.
 
 ## Stand und Grenzen
 
-* Sechs Saisons sind wenig; Nullergebnisse sind schwache Evidenz. PDD ist ein unvollkommener Temu-Stellvertreter.
+* Sechs Saisons sind wenig: gegen den IBEX ist nur ein mittlerer Überschuss über ~10,5% pro Saison
+  erkennbar (~36% gegen PDD), und die beobachteten +4,4% bräuchten etwa 26 Saisons. Ein Nullergebnis
+  schließt nur größere Effekte aus. PDD ist ein unvollkommener Temu-Stellvertreter.
 * Mit einem einzigen Near-Shoring-Unternehmen lässt sich Near-Shoring nicht isolieren. Das
   Beschaffungsprotokoll stützt sich auf qualitative Aussagen in Geschäftsberichten 2025 und wurde vom
   Autor und von Claude geprüft; niemand außerhalb des Projekts hat den Neuheitsanspruch geprüft.

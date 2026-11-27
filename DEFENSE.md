@@ -169,7 +169,7 @@ weaken H1's power. An IBEX-ex-Inditex series is not available on Yahoo.
   SHA-256 checksums enforced by a test.
 * `requirements-lock.txt` pins the verified environment.
 * `make analysis` and `make holdout` rebuild every table offline.
-* CI runs the 222 tests on every push.
+* CI runs the 224 tests on every push.
 
 **Q12. Were the hypotheses really written before looking at the data?**
 

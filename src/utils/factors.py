@@ -36,7 +36,6 @@ GSCPI_URL = (
     "https://www.newyorkfed.org/medialibrary/research/interactives/gscpi/"
     "downloads/gscpi_data.xlsx"
 )
-FACTOR_COLUMNS = ["Mkt-RF", "SMB", "HML", "WML"]
 
 
 # =============================================================================

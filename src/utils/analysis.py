@@ -269,7 +269,7 @@ def h1_within_ticker_tests(returns: pd.DataFrame) -> pd.DataFrame:
         off_season = returns.loc[~season_flag, ticker].dropna()
 
         t_stat, p_t = stats.ttest_ind(in_season, off_season, equal_var=False)
-        u_stat, p_u = stats.mannwhitneyu(
+        _, p_u = stats.mannwhitneyu(
             in_season, off_season, alternative="two-sided"
         )
 

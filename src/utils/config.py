@@ -88,10 +88,6 @@ OFF_LABEL: str = "Off-Season"
 # BBC season. Kept OUT of TICKERS so the v1 study is untouched.
 PEER: str = "HM-B.ST"            # H&M class B, Nasdaq Stockholm
 PEER_BENCHMARK: str = "^OMX"     # OMX Stockholm 30
-PEER_LABELS: dict[str, str] = {
-    PEER: "H&M (peer control)",
-    PEER_BENCHMARK: "OMX Stockholm 30",
-}
 
 # Real-economy evidence for the season (src/utils/external.py), from INE's
 # public API (servicios.ine.es/wstempus). Monthly, not seasonally adjusted.

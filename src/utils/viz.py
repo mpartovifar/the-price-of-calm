@@ -640,9 +640,8 @@ def chart4_correlation_heatmaps(
 
     fig.subplots_adjust(top=0.72, bottom=0.22, wspace=0.30)
 
-    def _add_colorbar(axes_subset, limit: float, label: str, x0: float,
-                      width: float) -> None:
-        """Draw an explicitly labelled horizontal scale under given panels."""
+    def _add_colorbar(limit: float, label: str, x0: float, width: float) -> None:
+        """Draw an explicitly labelled horizontal scale under the panels."""
         cax = fig.add_axes([x0, 0.10, width, 0.035])
         mappable = plt.cm.ScalarMappable(
             cmap=diverging, norm=plt.Normalize(-limit, limit)
@@ -653,13 +652,13 @@ def chart4_correlation_heatmaps(
         cbar.ax.tick_params(length=0, labelsize=9.5, colors=C["ink_muted"])
 
     _add_colorbar(
-        axes[:2], 1.0,
+        1.0,
         "Pearson correlation of daily returns   "
         "(red = move opposite | grey = unrelated | blue = move together)",
         0.09, 0.50,
     )
     _add_colorbar(
-        axes[2:], delta_limit,
+        delta_limit,
         f"Change in correlation - NOTE: different scale (+/-{delta_limit:.2f})",
         0.68, 0.25,
     )

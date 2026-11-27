@@ -104,4 +104,14 @@ die exakten Bytes im Repository zurückverfolgen.
   Autor und von Claude geprüft; niemand außerhalb des Projekts hat den Neuheitsanspruch geprüft.
 * Die Thesis ist ein Arbeitsentwurf, keine fertige Promotion. Siehe [`thesis/`](thesis/README.de.md).
 
+## Schlussfolgerungen
+
+1. **Was gilt.** Inditex ist deutlich ruhiger als der Temu-Eigentümer (3,0x in 2021-2024, 1,5x in ungesehenen Daten) und rund 40% weniger idiosynkratisch volatil als europäische Wettbewerber. Es überstand vier Runden immer strengerer Tests.
+2. **Was nicht gilt.** Die Geschichte, dass Near-Shoring in der spanischen Hochzeitssaison belohnt wird, scheitert: keine saisonale Renditeprämie in 16 Saisons, und der April-Volumenanstieg ist vor allem ein Dividendentermin.
+3. **Was die Daten nicht sagen können.** Warum Inditex ruhig ist. Es ist der einzige große börsennotierte Near-Shoring-Händler, Near-Shoring lässt sich also nicht vom Rest des Unternehmens trennen.
+4. **Wie weit man vertrauen darf.** Sechs Saisons erkennen nur Effekte über ~10,5% pro Saison gegen den IBEX, Nullergebnisse sind also schwache Evidenz; Beschaffungsprotokoll und Neuheitsanspruch hatten keine externe Prüfung.
+5. **Was es klären würde.** Ein vorregistrierter Querschnitt von 30-50 börsennotierten Händlern mit dokumentiertem Beschaffungsmaß ([`PREREGISTRATION_V4.md`](PREREGISTRATION_V4.md)), nachdem eine externe Person den Anspruch gelesen hat. Der Fortschritt steht in [`KANBAN.md`](KANBAN.md).
+
+Der Beitrag ist ein transparenter, reproduzierbarer Test einer Geschäftsgeschichte, mit offengelegten Fehlschlägen und Grenzen, kein Beweis über Near-Shoring.
+
 MIT-Lizenz · Autor: Michael Arman Partovifar

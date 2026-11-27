@@ -104,4 +104,14 @@ exactos del repositorio.
   nadie fuera del proyecto ha revisado la afirmación de novedad.
 * La tesis es un borrador de trabajo, no un doctorado terminado. Véase [`thesis/`](thesis/README.es.md).
 
+## Conclusiones
+
+1. **Lo que se sostiene.** Inditex es mucho más estable que el dueño de Temu (3,0x en 2021-2024, 1,5x con datos no vistos) y alrededor de un 40% menos volátil de forma idiosincrática que los pares europeos. Superó cuatro rondas de pruebas cada vez más estrictas.
+2. **Lo que no.** La historia de que el near-shoring se premia en la temporada de bodas española falla: no hay prima de rentabilidad estacional en 16 temporadas, y el pico de volumen de abril es sobre todo una fecha de dividendo.
+3. **Lo que los datos no pueden decir.** Por qué Inditex es estable. Es el único gran minorista cotizado con near-shoring, así que no se puede separar de todo lo demás de la empresa.
+4. **Cuánto fiarse.** Seis temporadas solo detectan efectos superiores a ~10,5% por temporada frente al IBEX, así que los resultados nulos son evidencia débil; el registro de aprovisionamiento y la afirmación de novedad no han tenido revisión externa.
+5. **Qué lo resolvería.** Una muestra preregistrada de 30-50 minoristas cotizados con una medida documentada de aprovisionamiento ([`PREREGISTRATION_V4.md`](PREREGISTRATION_V4.md)), tras la lectura de la afirmación por alguien externo. El avance está en [`KANBAN.md`](KANBAN.md).
+
+La contribución es un contraste transparente y reproducible de una historia de negocio, con sus fallos y límites declarados, no una prueba sobre el near-shoring.
+
 Licencia MIT · Autor: Michael Arman Partovifar

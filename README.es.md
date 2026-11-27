@@ -106,12 +106,13 @@ exactos del repositorio.
 
 ## Conclusiones
 
-1. **Lo que se sostiene.** Inditex es mucho más estable que el dueño de Temu (3,0x en 2021-2024, 1,5x con datos no vistos) y alrededor de un 40% menos volátil de forma idiosincrática que los pares europeos. Superó cuatro rondas de pruebas cada vez más estrictas.
+1. **Lo que se sostiene.** Inditex es mucho más estable que el dueño de Temu (3,0x en 2021-2024, 1,5x con datos no vistos) y alrededor de un 40% menos volátil de forma idiosincrática que los pares europeos. Superó cuatro rondas de pruebas cada vez más estrictas. Es en gran parte una diferencia entre tipos de empresa: solo un 48% de la brecha Zara-Temu es específico de Inditex.
 2. **Lo que no.** La historia de que el near-shoring se premia en la temporada de bodas española falla: no hay prima de rentabilidad estacional en 16 temporadas, y el pico de volumen de abril es sobre todo una fecha de dividendo.
 3. **Lo que los datos no pueden decir.** Por qué Inditex es estable. Es el único gran minorista cotizado con near-shoring, así que no se puede separar de todo lo demás de la empresa.
 4. **Cuánto fiarse.** Seis temporadas solo detectan efectos superiores a ~10,5% por temporada frente al IBEX, así que los resultados nulos son evidencia débil; el registro de aprovisionamiento y la afirmación de novedad no han tenido revisión externa.
 5. **Qué lo resolvería.** Una muestra preregistrada de 30-50 minoristas cotizados con una medida documentada de aprovisionamiento ([`PREREGISTRATION_V4.md`](PREREGISTRATION_V4.md)), tras la lectura de la afirmación por alguien externo. El avance está en [`KANBAN.md`](KANBAN.md).
+6. **Cuánto vale.** Como conocimiento nuevo, poco: el resultado principal es descriptivo y cercano a lo esperable, y el trabajo publicado más próximo (Jain y Wu, 2023) ya vincula medidas de aprovisionamiento basadas en importaciones con la rentabilidad. Como demostración de método es sólido: preregistrado, acotado ronda a ronda, con los fallos declarados y dos subproductos útiles: que un estudio de 30-50 empresas no puede contrastar un margen de equivalencia del 15% y que las empresas eligen la proximidad cuando sube el riesgo.
 
-La contribución es un contraste transparente y reproducible de una historia de negocio, con sus fallos y límites declarados, no una prueba sobre el near-shoring.
+La contribución es un contraste transparente y reproducible de una historia de negocio, no una prueba sobre el near-shoring.
 
 Licencia MIT · Autor: Michael Arman Partovifar

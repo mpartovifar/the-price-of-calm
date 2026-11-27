@@ -19,3 +19,13 @@ about near-shoring but a transparent, reproducible test of a business narrative,
 its failures reported, its pre-registration auditable, and its limits stated. The
 route to a stronger claim is a wider cross-section, a credible identification
 strategy and a theory of why proximity should matter for equity risk (section 7.4).
+
+How much this is worth should be stated plainly. As new knowledge it is small: the main
+result is descriptive, close to what one would expect of a large stable retailer set against
+a volatile Chinese-listed stock (only about 48% of the volatility gap is specific to
+Inditex), and the closest published work already relates import-based sourcing measures to
+returns (Jain and Wu, 2023). As a demonstration of method it is stronger: a pre-registered
+design narrowed round by round, with its failures reported. Two by-products are worth keeping:
+a cross-section of 30-50 firms cannot test an equivalence margin of 15% (`PREREGISTRATION_V4.md`),
+and firms appear to choose proximity when risk rises, which any proximity study must treat as a
+reverse-causality problem.

@@ -106,12 +106,13 @@ die exakten Bytes im Repository zurückverfolgen.
 
 ## Schlussfolgerungen
 
-1. **Was gilt.** Inditex ist deutlich ruhiger als der Temu-Eigentümer (3,0x in 2021-2024, 1,5x in ungesehenen Daten) und rund 40% weniger idiosynkratisch volatil als europäische Wettbewerber. Es überstand vier Runden immer strengerer Tests.
+1. **Was gilt.** Inditex ist deutlich ruhiger als der Temu-Eigentümer (3,0x in 2021-2024, 1,5x in ungesehenen Daten) und rund 40% weniger idiosynkratisch volatil als europäische Wettbewerber. Es überstand vier Runden immer strengerer Tests. Es ist weitgehend ein Unterschied zwischen Unternehmensarten: nur etwa 48% der Zara-Temu-Lücke sind Inditex-spezifisch.
 2. **Was nicht gilt.** Die Geschichte, dass Near-Shoring in der spanischen Hochzeitssaison belohnt wird, scheitert: keine saisonale Renditeprämie in 16 Saisons, und der April-Volumenanstieg ist vor allem ein Dividendentermin.
 3. **Was die Daten nicht sagen können.** Warum Inditex ruhig ist. Es ist der einzige große börsennotierte Near-Shoring-Händler, Near-Shoring lässt sich also nicht vom Rest des Unternehmens trennen.
 4. **Wie weit man vertrauen darf.** Sechs Saisons erkennen nur Effekte über ~10,5% pro Saison gegen den IBEX, Nullergebnisse sind also schwache Evidenz; Beschaffungsprotokoll und Neuheitsanspruch hatten keine externe Prüfung.
 5. **Was es klären würde.** Ein vorregistrierter Querschnitt von 30-50 börsennotierten Händlern mit dokumentiertem Beschaffungsmaß ([`PREREGISTRATION_V4.md`](PREREGISTRATION_V4.md)), nachdem eine externe Person den Anspruch gelesen hat. Der Fortschritt steht in [`KANBAN.md`](KANBAN.md).
+6. **Was es wert ist.** Als neues Wissen wenig: Das Hauptergebnis ist beschreibend und nah an dem, was man erwartet, und die nächstliegende veröffentlichte Arbeit (Jain und Wu, 2023) verknüpft importbasierte Beschaffungsmaße bereits mit Renditen. Als Methodendemonstration ist es stark: vorregistriert, Runde für Runde eingegrenzt, Fehlschläge offengelegt, mit zwei nützlichen Nebenergebnissen: Eine Studie mit 30-50 Unternehmen kann keine 15%-Äquivalenzgrenze testen, und Unternehmen wählen Nähe, wenn das Risiko steigt.
 
-Der Beitrag ist ein transparenter, reproduzierbarer Test einer Geschäftsgeschichte, mit offengelegten Fehlschlägen und Grenzen, kein Beweis über Near-Shoring.
+Der Beitrag ist ein transparenter, reproduzierbarer Test einer Geschäftsgeschichte, kein Beweis über Near-Shoring.
 
 MIT-Lizenz · Autor: Michael Arman Partovifar

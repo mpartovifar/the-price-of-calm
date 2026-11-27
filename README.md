@@ -103,12 +103,13 @@ Yahoo Finance revises history; the numbers above trace to the exact bytes in the
 
 ## Conclusions
 
-1. **What holds.** Inditex is far calmer than Temu's owner (3.0x in 2021-2024, 1.5x on unseen data) and about 40% less idiosyncratically volatile than European peers. It survived four rounds of stricter testing.
+1. **What holds.** Inditex is far calmer than Temu's owner (3.0x in 2021-2024, 1.5x on unseen data) and about 40% less idiosyncratically volatile than European peers. It survived four rounds of stricter testing. It is largely a difference between kinds of company: only about 48% of the Zara-Temu gap is specific to Inditex.
 2. **What does not.** The business story that near-shoring is rewarded in the Spanish wedding season fails: no seasonal return premium in 16 seasons, and April's volume spike is mostly a dividend date.
 3. **What the data cannot say.** Why Inditex is calm. It is the only large near-shored listed retailer, so near-shoring cannot be separated from everything else about the company.
 4. **How far to trust it.** Six seasons detect only effects above about 10.5% per season against the IBEX, so the nulls are weak evidence; the sourcing log and the novelty claim have had no outside review.
 5. **What would settle it.** A pre-registered cross-section of 30-50 listed retailers with a documented sourcing measure ([`PREREGISTRATION_V4.md`](PREREGISTRATION_V4.md)), after an outside reader has seen the claim. Progress is in [`KANBAN.md`](KANBAN.md).
+6. **What it is worth.** As new knowledge, little: the main result is descriptive and close to what one would expect, and the closest published work (Jain and Wu, 2023) already links import-based sourcing measures to returns. As a demonstration of method it is strong: pre-registered, narrowed round by round, failures reported, with two useful by-products, namely that a 30-50 firm study cannot test a 15% equivalence margin and that firms choose proximity when risk rises.
 
-The contribution is a transparent, reproducible test of a business story, with its failures reported and its limits stated, not a proof about near-shoring.
+The contribution is a transparent, reproducible test of a business story, not a proof about near-shoring.
 
 MIT licence · Author: Michael Arman Partovifar

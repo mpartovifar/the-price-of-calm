@@ -828,7 +828,7 @@ class TestConclusionesDelReadme:
         assert texto.count(titulo) == 1
         cola = texto[texto.index(titulo):]
         assert licencia in cola and cola.count("\n## ") == 0
-        assert len(re.findall(r"^\d\. \*\*", cola, flags=re.M)) == 5
+        assert len(re.findall(r"^\d\. \*\*", cola, flags=re.M)) == 6
 
 
 class TestIndiceDelReadme:

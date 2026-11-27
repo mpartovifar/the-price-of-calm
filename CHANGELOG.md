@@ -15,6 +15,7 @@
 * **panel:** add studies A, B and C and the pre-registered decision rules ([df8ace2](https://github.com/mpartovifar/the-price-of-calm/commit/df8ace2554eae2fc965d900fb8e85e16970b9f60))
 * **panel:** add the panel data layer and factor loaders ([58dbb9c](https://github.com/mpartovifar/the-price-of-calm/commit/58dbb9c2238cb90fb1897a6c612e4111aa7fe448))
 * **peers:** add H&M as a same-model control for the BBC window ([e0d9675](https://github.com/mpartovifar/the-price-of-calm/commit/e0d96756b03dc3499ca781af7ba841896e49388b))
+* **sourcing:** add the sourcing-evidence log validator and an empty template ([c2ce617](https://github.com/mpartovifar/the-price-of-calm/commit/c2ce61712d7237d841f08e45ec732d22d3fc4714))
 * test BBC window against placebo windows and by season ([b07d6f5](https://github.com/mpartovifar/the-price-of-calm/commit/b07d6f5aaefcee66f2e9b08f25ee897a535add19))
 
 ### Bug Fixes
@@ -28,6 +29,7 @@
 ### Tests
 
 * cover the dashboard's v2 tab and the corrected H3 card ([f83ccc5](https://github.com/mpartovifar/the-price-of-calm/commit/f83ccc5461434514b5ce1d56442c120897502a8c))
+* cover the sourcing log validator ([f73b55a](https://github.com/mpartovifar/the-price-of-calm/commit/f73b55a348f0e88772b6f1217cfe35486bd8f883))
 * guard the manuscript against drifting from the tables ([b419221](https://github.com/mpartovifar/the-price-of-calm/commit/b4192219e2e4c78bbf1d217f3e2e9e8732c30068))
 * guard the pre-registration against drift ([8726a0a](https://github.com/mpartovifar/the-price-of-calm/commit/8726a0a50724cf7389e62134c780ed4656c1a05a))
 * guard the reference list against losing its verification status ([0b9d0fa](https://github.com/mpartovifar/the-price-of-calm/commit/0b9d0fa79510f3593a7e484a33f98313c67d3631))
@@ -42,6 +44,7 @@
 
 ### Documentation
 
+* add a guide for filling in the sourcing log ([da6d875](https://github.com/mpartovifar/the-price-of-calm/commit/da6d875969ee38530ac0b5b632e48b5d61f89339))
 * add the defense dossier ([03fe914](https://github.com/mpartovifar/the-price-of-calm/commit/03fe914670319c386f76449baaab3cb458fc7643))
 * add the thesis manuscript draft ([05780d7](https://github.com/mpartovifar/the-price-of-calm/commit/05780d796f411cc5104650c1fdd1d33105c90c22))
 * describe the seven-tab dashboard and refresh counts ([62c09bb](https://github.com/mpartovifar/the-price-of-calm/commit/62c09bbe2ba8ed9df2e68ecbf07e380f9d1c1b94))
@@ -56,7 +59,9 @@
 * record the holdout results ([ed288bc](https://github.com/mpartovifar/the-price-of-calm/commit/ed288bc67adce4b84f15c1b8cbb901251d3f0ed6))
 * refresh the test count in the memoria notebook ([9feff6d](https://github.com/mpartovifar/the-price-of-calm/commit/9feff6d67352697458fbaa268dd733565b882e5f))
 * refresh the test count to 169 ([29b6e82](https://github.com/mpartovifar/the-price-of-calm/commit/29b6e829ff3f646746c32ef905e2ef55f1ddf486))
+* refresh the test count to 193 ([d7a3f40](https://github.com/mpartovifar/the-price-of-calm/commit/d7a3f40b912619cd6cb5da89210d9754f4c9aadc))
 * regenerate CHANGELOG.md with the panel study and thesis commits ([ef82205](https://github.com/mpartovifar/the-price-of-calm/commit/ef822058d665eb58f74c8e100b5a165b9ab10534))
+* regenerate CHANGELOG.md with the reference check ([911c39f](https://github.com/mpartovifar/the-price-of-calm/commit/911c39fa7d9f85d23eacb23fd9362456edde9996))
 * replace the v1 video poster with the final-results infographic ([4ff7d08](https://github.com/mpartovifar/the-price-of-calm/commit/4ff7d086509fa1af681f263b35e66216ea376cca))
 * report BBC window robustness results in both READMEs ([6ec6a0f](https://github.com/mpartovifar/the-price-of-calm/commit/6ec6a0fcdd25548e29172c724b9987d897a90a47))
 * report the H&M peer control in both READMEs ([8207eb4](https://github.com/mpartovifar/the-price-of-calm/commit/8207eb4fa2fcef67002f7048ec0c5d3cfe962c07))
@@ -70,6 +75,7 @@
 ### Build System
 
 * add conventional-changelog config and make changelog ([f431ef1](https://github.com/mpartovifar/the-price-of-calm/commit/f431ef15c7ccc2a47f7dd81499ba00472918d656))
+* add make sourcing and make sourcing-strict ([b5ad8e7](https://github.com/mpartovifar/the-price-of-calm/commit/b5ad8e7580362a0cc19269ef02a79a582b3ed936))
 * add pinned lock file and Makefile ([6502624](https://github.com/mpartovifar/the-price-of-calm/commit/65026248b7d8a61d654b5152f60e7165954bd409))
 * add the --panel flag, make panel and python-calamine ([fb0a501](https://github.com/mpartovifar/the-price-of-calm/commit/fb0a50101e053ee72989b9fa5287029101c914b9))
 

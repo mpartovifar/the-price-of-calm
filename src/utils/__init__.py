@@ -39,8 +39,18 @@ from . import (  # noqa: F401
     peers,
     robustness,
     sourcing,
-    viz,
 )
 
-__all__ = ["config", "audit", "ingestion", "features", "analysis", "robustness", "inference", "peers", "external", "holdout", "factors", "panel",
-    "panel_tests", "sourcing", "viz"]
+__all__ = [
+    "config", "audit", "ingestion", "features", "analysis", "robustness", "inference",
+    "peers", "external", "holdout", "factors", "panel", "panel_tests", "sourcing", "viz",
+]
+
+
+def __getattr__(name: str):
+    """Import `viz` (and with it matplotlib) only when it is first used."""
+    if name == "viz":
+        import importlib
+
+        return importlib.import_module(".viz", __name__)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

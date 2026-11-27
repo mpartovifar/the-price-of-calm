@@ -40,7 +40,6 @@ import argparse
 import sys
 from pathlib import Path
 
-import matplotlib.pyplot as plt
 import pandas as pd
 
 # Make `src/utils` importable whether this file is run as a script, as a
@@ -59,7 +58,6 @@ from utils import (  # noqa: E402
     panel_tests,
     peers,
     robustness,
-    viz,
 )
 
 
@@ -319,6 +317,12 @@ def run(offline: bool = False, charts: bool = True) -> dict[str, object]:
     # =========================================================================
     figures: list[Path] = []
     if charts:
+        # matplotlib is imported only when charts are requested (saves ~0.6 s and
+        # ~70 MB for --no-charts runs).
+        import matplotlib.pyplot as plt
+
+        from utils import viz
+
         audit.banner("STEP D | PRESENTATION-READY VISUALISATIONS (300 DPI)")
         viz.apply_style()
 

@@ -82,8 +82,10 @@ that this thesis must engage with before any novelty claim:
   from seaborne import data, and asset-pricing effects of supply-chain disasters.
 * **Global sourcing and returns**, with a finding that sourcing measures may predict returns.
 * **Reshoring announcements** and shareholder wealth (event studies), with mixed results.
-* **Supplier geography and risk**, including a report that firms with *nearby* suppliers
-  show *higher* measured supply-chain risk, a counter-hypothesis to the proximity narrative.
+* **Supplier geography and risk**, including Ersahin, Giannetti and Huang (NBER w31134), whose abstract says firms facing
+  higher supply-chain risk move to closer and domestic suppliers (so proximity may be
+  chosen, not random: a reverse-causality issue for the design). An earlier draft of this
+  line misread a snippet as the opposite.
 * **Fast-fashion finance**, where the closest item compared accounting ratios, not returns.
 
 These were located through search snippets only. Their findings are described as the

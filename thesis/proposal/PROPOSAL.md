@@ -58,7 +58,7 @@ and state what the design cannot show about cause.
 
 ## 5. What already exists
 
-A pilot, fully reproducible (197 tests, frozen checksummed data, tagged pre-registrations):
+A pilot, fully reproducible (222 tests, frozen checksummed data, tagged pre-registrations):
 
 * One firm pair, then a ten-ticker panel over 2010-2026 with two eras.
 * **No April-June return premium**, in the sector or in Inditex, across 16 seasons.

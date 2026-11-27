@@ -48,6 +48,7 @@
 * pin the panel findings and reproduce the published tables ([0ebb92c](https://github.com/mpartovifar/the-price-of-calm/commit/0ebb92c3dc4c18c9d158512852863d0c43d1c22f))
 * pin v2 inference machinery and findings ([a55940c](https://github.com/mpartovifar/the-price-of-calm/commit/a55940c7756452df81680bdca3967878306036bd))
 * recover known effects in a simulated panel ([34fce74](https://github.com/mpartovifar/the-price-of-calm/commit/34fce749275bdb57855a4f837d01df34323013c5))
+* require the conclusions section as the last part of each README ([7e22187](https://github.com/mpartovifar/the-price-of-calm/commit/7e221877a7b1823cdfd6a76bcfcecca1bc80e71b))
 * verify raw data against recorded checksums ([95eeb2d](https://github.com/mpartovifar/the-price-of-calm/commit/95eeb2d0efb17b691ff12648953f9a38281ca0a6))
 
 ### Documentation
@@ -65,6 +66,7 @@
 * document reproducibility tooling in both READMEs ([84d91d3](https://github.com/mpartovifar/the-price-of-calm/commit/84d91d3e1b7c14dfd8616681338a03803ee3641d))
 * draft the supervisor proposal and the meeting agenda ([424e13a](https://github.com/mpartovifar/the-price-of-calm/commit/424e13ac939f100b3fd86dbf27eb464bc7e91041))
 * draft the v4 pre-registration with power and an equivalence margin ([208cb06](https://github.com/mpartovifar/the-price-of-calm/commit/208cb064c18356cea29bfe67a5f40aa173f3083c))
+* end each README with a clear conclusions section ([6e6b634](https://github.com/mpartovifar/the-price-of-calm/commit/6e6b634bbf21c0d66b4bb3994232ad599b866f48))
 * fill the sourcing-evidence log from the 2025 annual reports ([d691d3f](https://github.com/mpartovifar/the-price-of-calm/commit/d691d3ffdd184eac2a774400ae54323f675d0b94))
 * generate CHANGELOG.md from the commit messages ([f4d22a1](https://github.com/mpartovifar/the-price-of-calm/commit/f4d22a1e8c7bb191b25fc9f0b19b49eb93f4173b))
 * link the defense dossier and check its links ([579acde](https://github.com/mpartovifar/the-price-of-calm/commit/579acde14f6fdf37bb4e9d14e87b3d0cecd73b92))
@@ -91,6 +93,7 @@
 * regenerate CHANGELOG.md with the panel study and thesis commits ([d283ec2](https://github.com/mpartovifar/the-price-of-calm/commit/d283ec28d922d23627f07a025bae850e60b7c62b))
 * regenerate CHANGELOG.md with the precision and extension commits ([cf45ef2](https://github.com/mpartovifar/the-price-of-calm/commit/cf45ef2a2add09468a18bd61b05fa1912a057c35))
 * regenerate CHANGELOG.md with the proposal ([1548ef7](https://github.com/mpartovifar/the-price-of-calm/commit/1548ef7931cc3eef424c7f75e4c8a3d98cc8df32))
+* regenerate CHANGELOG.md with the README index commits ([28a63c0](https://github.com/mpartovifar/the-price-of-calm/commit/28a63c08b6ca289398b2887fadb343b8774b5dfb))
 * regenerate CHANGELOG.md with the reference check ([a74bc81](https://github.com/mpartovifar/the-price-of-calm/commit/a74bc81f901ffed4ab6409753828933f257e3987))
 * regenerate CHANGELOG.md with the restructure commits ([d3baede](https://github.com/mpartovifar/the-price-of-calm/commit/d3baedef412169a19fb1535c6b89da33f5590b1f))
 * regenerate CHANGELOG.md with the rewritten commit hashes ([5827f6b](https://github.com/mpartovifar/the-price-of-calm/commit/5827f6bc7d943ea21b4e8bb084df3e88d4123aa8))

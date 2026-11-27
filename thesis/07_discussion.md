@@ -37,6 +37,10 @@ The supply-chain exposure result points in the direction of the operations liter
 | **Data from Yahoo Finance** | Checked against published factors and event dates, but a vendor series |
 | **Researcher degrees of freedom** | Universe and sourcing classification are the author's judgement; exploratory work is labelled |
 | **Git shows order, not time** | The pre-registration proves sequence, not the gap between commits |
+| **Literature read in part** | Ten papers were read through abstracts, introductions, measures and main results, not line by line; five more were never obtained (paywalled). Their findings are as stated there |
+| **Shallow novelty search** | A US-only web search, not Google Scholar, SSRN or EconLit; absence of a paper is not evidence it does not exist, so no novelty claim is made beyond the draft in the proposal |
+| **No outside reader and no supervisor** | Nobody outside this project has read the question, the design or the claims; the author's decisions were adopted after the sources had been read (see `thesis/proposal/DECISIONS.md`) |
+| **Sourcing log unreviewed** | The classification of each firm's sourcing rests on qualitative statements in 2025 annual reports; none gives a regional percentage. The log in the repository is still empty: candidate quotes were matched to the PDF text by a script and no human has verified them. ASOS and Primark are unresolved |
 
 ## 7.4 What it would take to reach doctoral level
 

@@ -318,6 +318,45 @@ def study_c(returns_eu: pd.DataFrame, factors_eu: pd.DataFrame,
     return pd.DataFrame(rows).set_index("ID"), pd.DataFrame(vols).set_index(["Test", "Ticker"])
 
 
+def volatility_decomposition(returns_eu: pd.DataFrame, factors_eu: pd.DataFrame,
+                             returns_na: pd.DataFrame, factors_na: pd.DataFrame) -> pd.DataFrame:
+    """
+    EXPLORATORY, added after the data were seen (see PREREGISTRATION_PANEL.md,
+    section 14). Splits the log gap between Temu's owner and Inditex into three
+    parts, on the dates common to ALL ten firms:
+
+        PDD-specific   ln( iv(PDD)  / mean iv(Chinese e-commerce ADRs) )
+        Region/sector  ln( mean iv(Chinese ADRs) / mean iv(European peers) )
+        Inditex-specific  ln( mean iv(European peers) / iv(Inditex) )
+
+    The three sum to ln( iv(PDD) / iv(Inditex) ). It is descriptive: no standard
+    errors, and a single common sample, unlike C1 and C2 which each use their own.
+    """
+    dates = returns_eu.dropna().index.intersection(returns_na.dropna().index)
+    iv = {}
+    for ret, fac in ((returns_eu.loc[dates], factors_eu), (returns_na.loc[dates], factors_na)):
+        resid = idiosyncratic_residuals(ret, fac)
+        iv.update(dict(zip(resid.columns, _annual_vol(resid.to_numpy()), strict=True)))
+    iv = pd.Series(iv)
+    adrs = iv[list(cfg.PANEL_CHINA_ADRS)].mean()
+    peers = iv[list(cfg.PANEL_PEERS)].mean()
+    parts = {
+        "PDD-specific (vs Chinese e-commerce ADRs)": np.log(iv[cfg.PANEL_PDD] / adrs),
+        "Region / sector (Chinese ADRs vs European peers)": np.log(adrs / peers),
+        "Inditex-specific (vs European peers)": np.log(peers / iv[cfg.PANEL_TARGET]),
+    }
+    total = float(np.log(iv[cfg.PANEL_PDD] / iv[cfg.PANEL_TARGET]))
+    table = pd.DataFrame(
+        {"Log_gap": list(parts.values()), "Ratio": [float(np.exp(v)) for v in parts.values()],
+         "Share_of_total_%": [100 * float(v) / total for v in parts.values()]},
+        index=pd.Index(list(parts), name="Component"),
+    )
+    table.loc["Total: Temu's owner vs Inditex"] = [total, float(np.exp(total)), 100.0]
+    table.attrs["n_days"] = len(dates)
+    table.attrs["iv"] = iv
+    return table
+
+
 # =============================================================================
 # FAMILY, ERAS AND VERDICTS
 # =============================================================================
@@ -417,6 +456,7 @@ def run_panel(panel_dir=None, tables_dir=None, reps: int = cfg.C_BOOT_REPS,
         "c": c, "c_vols": c_vols,
     }
     results["b_rank_p"] = pd.DataFrame({"Target_rank_p": [firms_b.attrs["target_rank_p"]]})
+    results["c_decomposition"] = volatility_decomposition(eu, f_eu, na, f_na)
 
     tables_dir.mkdir(parents=True, exist_ok=True)
     for key, title in (
@@ -429,6 +469,7 @@ def run_panel(panel_dir=None, tables_dir=None, reps: int = cfg.C_BOOT_REPS,
         ("b_robustness", "Panel - B1 leaving each peer out, and on the sourcing subset"),
         ("c", "Panel - volatility ratios and decisions (C1, C2)"),
         ("c_vols", "Panel - idiosyncratic volatility by firm, common samples"),
+        ("c_decomposition", "Panel - EXPLORATORY: where the Zara-Temu volatility gap comes from"),
     ):
         _write(results[key], tables_dir, f"panel_{key}.md", title)
     return results

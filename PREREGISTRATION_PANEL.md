@@ -174,4 +174,62 @@ Any change to the tests above after the panel data is downloaded must be listed
 here, in a separate commit, with the reason. Results under the registered
 specification are reported regardless.
 
-*None so far.*
+None. No registered test, sample, control or decision rule was changed. One
+exploratory analysis was **added** after the data were seen (section 14).
+
+## 14. Added after the data were seen (exploratory, outside the registered family)
+
+C1 did not come out as expected (section 15), so one descriptive question was
+added: *how much of the Zara-Temu volatility gap is specific to Temu's owner, how
+much is shared with other Chinese e-commerce ADRs, and how much is Inditex being
+calmer than comparable European retailers?* `volatility_decomposition` splits the
+log gap in idiosyncratic volatility into those three parts on the dates common to
+all ten firms. It has no standard errors and is not used for any verdict. It sits
+in `panel_c_decomposition.md`, labelled exploratory.
+
+## 15. Results (added after the panel ran)
+
+Tables: [`panel_verdicts.md`](reports/tables/panel_verdicts.md),
+[`panel_by_era.md`](reports/tables/panel_by_era.md),
+[`panel_c.md`](reports/tables/panel_c.md),
+[`panel_b_robustness.md`](reports/tables/panel_b_robustness.md),
+[`panel_a_windows.md`](reports/tables/panel_a_windows.md),
+[`panel_c_decomposition.md`](reports/tables/panel_c_decomposition.md).
+Ten tickers, 2010-01-04 to 2026-09-29; Era 1 is 2010-2020 (unseen), Era 2 is 2021 on.
+
+| ID | Expected | Result | Holm p | Era 1 / Era 2 | Verdict |
+|---|---|---|---|---|---|
+| A1 sector Apr-Jun premium | positive, not significant | +1.6 bps/day (SE 4.9) | 0.55 | +7.1 / -6.1 | Not confirmed |
+| A2 Inditex Apr-Jun premium over peers | not significant | +3.4 bps/day (SE 5.7) | 0.55 | -4.1 / +15.8 | Not confirmed |
+| B1 less exposed to supply-chain pressure | not significant, sign unknown | +173 bps per unit of dGSCPI (p = 0.067) | 0.20 | +27 / +265 | Not confirmed (right direction) |
+
+| ID | Expected | Result | Decision |
+|---|---|---|---|
+| C1 Temu's owner vs Chinese e-commerce ADRs | CI inside [0.75, 1.33]: region explains | 1.36 [1.26, 1.45] | **Inconclusive**: not what I expected |
+| C2 Inditex vs European peers | ratio below 1 | 0.61 [0.57, 0.64] | Calmer than its peer group |
+
+Four of five expectations were right. The miss is C1.
+
+**What it means.**
+
+* **There is no Apr-Jun premium** in European fashion retail or specific to
+  Inditex across 16 seasons. The estimates change sign between eras. With
+  minimum detectable effects of 12-14 bps/day, the test cannot rule out a small
+  effect, but it excludes the +13 bps/day that looked like an effect in 2021-2024.
+* **Inditex is the least hurt of the six firms by rising supply-chain pressure**
+  (rank 1 of 6; the rank p-value floor is 1/6). B1 is positive in every one of
+  seven variants (+114 to +194) and in both eras, but never significant after
+  correction, and the minimum detectable effect (287) is larger than the estimate.
+  It is **suggestive, not confirmed**. Era 1 is nearly flat because the index barely
+  moved before 2020.
+* **The calm is Inditex's, not just Western.** Its idiosyncratic volatility is
+  about 40% below its European peers'. So H2 is not only "Chinese ADRs are volatile".
+* **Region does not explain the whole gap.** Temu's owner is about 36% more volatile
+  than Alibaba, JD and Vipshop, with an interval that includes the registered
+  equivalence band's edge but not its centre.
+* **Exploratory split of the 2.8x gap:** 48% Inditex-specific, 27% PDD-specific, 25%
+  region or sector.
+* **No result identifies near-shoring.** Inditex is the only large near-shored listed
+  retailer, so "Inditex-specific" covers near-shoring, vertical integration,
+  inventory model and everything else about the company.
+

@@ -198,8 +198,8 @@ class TestIngesta:
 # =============================================================================
 class TestHigiene:
 
-    @pytest.mark.parametrize("carpeta", [cfg.RAW_DIR, cfg.DATA_DIR / "holdout"],
-                             ids=["raw", "holdout"])
+    @pytest.mark.parametrize("carpeta", [cfg.RAW_DIR, cfg.DATA_DIR / "holdout", panel.PANEL_DIR],
+                             ids=["raw", "holdout", "panel"])
     def test_los_csv_crudos_coinciden_con_sus_checksums(self, carpeta):
         """
         Los CSV de src/data/raw (exploración) y src/data/holdout son
@@ -1273,6 +1273,17 @@ class TestPanel:
         lo, hi = cfg.C1_EQUIVALENCE_BAND
         assert lo < c.loc["C1", "CI_low"] and c.loc["C1", "CI_high"] < hi
         assert c.loc["C1", "Decision"] == "Region explains the gap"
+
+    def test_la_descomposicion_de_la_brecha_suma_el_total_y_recupera_las_escalas(self):
+        ret, fac, _, _ = _mercado_simulado(escala_itx=0.7, escala_pdd=1.5)
+        d = pt.volatility_decomposition(ret[[cfg.PANEL_TARGET, *cfg.PANEL_PEERS]], fac,
+                                        ret[[cfg.PANEL_PDD, *cfg.PANEL_CHINA_ADRS]], fac)
+        partes, total = d.iloc[:3], d.iloc[3]
+        assert partes["Log_gap"].sum() == pytest.approx(total["Log_gap"], abs=1e-9)
+        assert partes["Share_of_total_%"].sum() == pytest.approx(100.0, abs=1e-9)
+        assert d.loc["PDD-specific (vs Chinese e-commerce ADRs)", "Ratio"] == pytest.approx(1.5, abs=0.08)
+        assert d.loc["Inditex-specific (vs European peers)", "Ratio"] == pytest.approx(1 / 0.7, abs=0.1)
+        assert abs(d.loc["Region / sector (Chinese ADRs vs European peers)", "Log_gap"]) < 0.06
 
     def test_c1_distingue_una_volatilidad_especifica_de_pdd(self):
         ret, fac, _, _ = _mercado_simulado(escala_pdd=2.2)

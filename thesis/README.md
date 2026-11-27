@@ -14,7 +14,7 @@ Title (working): **The price of calm: supply-chain proximity, seasonality and ri
 | [07_discussion.md](07_discussion.md) | 7. Discussion and limitations |
 | [08_conclusion.md](08_conclusion.md) | 8. Conclusion |
 | [09_appendix.md](09_appendix.md) | Appendix: reproducibility and the pre-registration trail |
-| [references.md](references.md) | References (**to be verified, see below**) |
+| [references.md](references.md), [references.bib](references.bib) | References, with the verification status of each |
 
 ## What this draft is, and is not
 
@@ -22,10 +22,10 @@ It is a complete, honest write-up of what the project **found**, with every numb
 traceable to a committed table. It is **not** a finished PhD thesis. Four things
 only the author can do:
 
-1. **Verify every reference** in `references.md` against the original. They were
-   written from memory of the standard literature, without volume, page or DOI
-   details on purpose. Anything marked `[citation needed]` is a claim that still
-   needs a source.
+1. **Finish the reference check.** 16 of 23 entries were matched against Crossref and 3
+   against the publisher's page; 4 are marked manual in `references.md` and need a JSTOR or
+   library check. Then read each cited paper to confirm it supports the claim made about it.
+   Anything marked `[citation needed]` still needs a source.
 2. **Agree the novelty claim** with a supervisor. Chapter 1 states the contribution
    modestly; a doctoral committee will want it sharper, or a larger scope.
 3. **Decide the scope extension.** The honest routes to a doctoral contribution are in

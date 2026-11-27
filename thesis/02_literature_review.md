@@ -1,8 +1,10 @@
 # 2. Literature and positioning
 
-> **Draft note.** Every reference here was written from memory of the standard
-> literature and must be verified by the author before submission. Claims that need
-> a source are marked `[citation needed]`. See [references.md](references.md).
+> **Draft note.** The references were checked against Crossref on 2026-11-27: 16 of 23
+> match fully, 3 are confirmed on the publisher's page and 4 still need a manual check
+> (see [references.md](references.md)). The check confirms that the papers exist and are
+> cited correctly, **not** that each claim below is supported by them; that reading is the
+> author's. Claims that need a source are marked `[citation needed]`.
 
 ## 2.1 Four literatures this work touches
 

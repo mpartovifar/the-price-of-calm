@@ -55,7 +55,7 @@ near-shoring explains the Zara-Temu volatility gap. The design cannot identify e
 *higher* measured supply-chain risk for firms with nearby suppliers. The design must
 allow either sign.
 
-## 3. Other defaults to confirm with the supervisor
+## 3. Other defaults
 
 | Decision | Proposed default | Confirm? |
 |---|---|---|
@@ -75,7 +75,8 @@ above after adopting it.
 |---|---|---|
 | 2026-11-27 | Adopted sections 1-3 without edits | The defaults were drafted by the assistant before the papers and reports were read. **Disclosure:** adoption came after the assistant had read ten papers and the six 2025 reports and shown the author the results, so the order is not as clean as section 5 intends |
 | 2026-11-27 | Section 2, "Counter-hypothesis": the premise is withdrawn | It came from a misread search snippet. Ersahin, Giannetti and Huang (NBER w31134) find that firms facing higher supply-chain risk move to closer and domestic suppliers. The design still allows either sign of the effect, and must now treat reverse causality: risky firms choose proximity |
-| 2026-11-27 | Section 3 "Confirm?" boxes ticked by the author alone | There is no supervisor; the program does not require one |
+| 2026-11-27 | Section 3 "Confirm?" boxes ticked by the author alone | No one else reviewed them |
+| 2026-11-27 | Wording only: the heading of section 3 and the row above were reworded | No decision changed |
 | 2026-11-27 | ASOS and Primark classes left open | The 2025 reports do not settle `platform-not-applicable` for ASOS or give a regional share for Primark; see `refrences/sourcing_candidates.md` |
 
 ## 5. How to make the order auditable

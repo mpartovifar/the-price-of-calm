@@ -99,7 +99,7 @@ my-eda-project/
 ├── Makefile                     # tareas habituales: `make help`
 ├── ruff.toml                    # reglas de lint
 ├── tests/
-│   └── test_project.py          # 193 tests de verificación
+│   └── test_project.py          # 197 tests de verificación
 ├── presentation/                # el entregable de presentación
 └── src/
     ├── main.py                  # pipeline end-to-end (CLI)
@@ -156,7 +156,7 @@ streamlit run src/app.py
 # 4. Memoria
 jupyter lab src/memoria.ipynb
 
-# 5. Verificar que todo funciona (193 tests, ~1 min)
+# 5. Verificar que todo funciona (197 tests, ~1 min)
 python -m pytest tests/ -v
 ```
 
@@ -191,7 +191,7 @@ Dos momentos preparados para la defensa:
 python -m pytest tests/ -v
 ```
 
-**193 tests** en [`tests/test_project.py`](tests/test_project.py), sin necesidad
+**197 tests** en [`tests/test_project.py`](tests/test_project.py), sin necesidad
 de conexión. Cubren dieciséis bloques: estructura del repositorio, ingesta,
 **higiene de datos**, feature engineering, análisis estadístico, **los
 veredictos de las tres hipótesis**, gráficos, dashboard, notebooks, enlaces de

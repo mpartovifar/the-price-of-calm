@@ -47,6 +47,7 @@
 
 * add a guide for filling in the sourcing log ([da6d875](https://github.com/mpartovifar/the-price-of-calm/commit/da6d875969ee38530ac0b5b632e48b5d61f89339))
 * add a novelty check of the closest existing literature ([4efdb62](https://github.com/mpartovifar/the-price-of-calm/commit/4efdb62d701a0826e41a14c8165b3cc6b793e523))
+* add the author name to the supervisor proposal ([79de648](https://github.com/mpartovifar/the-price-of-calm/commit/79de6487ff80866d7c2b37357bf8cec972b51e45))
 * add the defense dossier ([03fe914](https://github.com/mpartovifar/the-price-of-calm/commit/03fe914670319c386f76449baaab3cb458fc7643))
 * add the thesis manuscript draft ([05780d7](https://github.com/mpartovifar/the-price-of-calm/commit/05780d796f411cc5104650c1fdd1d33105c90c22))
 * describe the seven-tab dashboard and refresh counts ([62c09bb](https://github.com/mpartovifar/the-price-of-calm/commit/62c09bbe2ba8ed9df2e68ecbf07e380f9d1c1b94))
@@ -65,6 +66,7 @@
 * refresh the test count to 193 ([d7a3f40](https://github.com/mpartovifar/the-price-of-calm/commit/d7a3f40b912619cd6cb5da89210d9754f4c9aadc))
 * refresh the test count to 197 ([dc9abd2](https://github.com/mpartovifar/the-price-of-calm/commit/dc9abd2e16daf39ff40ff96749ab099de6057eff))
 * regenerate CHANGELOG.md with the panel study and thesis commits ([ef82205](https://github.com/mpartovifar/the-price-of-calm/commit/ef822058d665eb58f74c8e100b5a165b9ab10534))
+* regenerate CHANGELOG.md with the proposal ([452b64b](https://github.com/mpartovifar/the-price-of-calm/commit/452b64b871d7c0750c4e42d9eaa8d1a7d519d525))
 * regenerate CHANGELOG.md with the reference check ([911c39f](https://github.com/mpartovifar/the-price-of-calm/commit/911c39fa7d9f85d23eacb23fd9362456edde9996))
 * regenerate CHANGELOG.md with the sourcing log ([3391506](https://github.com/mpartovifar/the-price-of-calm/commit/33915069263704dc282273ff48ef133d39a4c9a1))
 * replace the v1 video poster with the final-results infographic ([4ff7d08](https://github.com/mpartovifar/the-price-of-calm/commit/4ff7d086509fa1af681f263b35e66216ea376cca))

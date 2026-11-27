@@ -102,7 +102,7 @@ def region_returns(prices: pd.DataFrame,
     for region, frame in factors.items():
         columns = [t for t in prices.columns if cfg.PANEL_REGION.get(t) == region]
         series = [synchronous_returns(prices[t], frame.index) for t in columns]
-        out[region] = pd.concat(series, axis=1) if series else pd.DataFrame()
+        out[region] = pd.concat(series, axis=1, sort=True) if series else pd.DataFrame()
     return out
 
 

@@ -90,6 +90,12 @@ def resultados_holdout(resultados):
 
 
 @pytest.fixture(scope="session")
+def resultados_panel(tmp_path_factory):
+    """El estudio de panel pre-registrado, recalculado desde los CSV congelados."""
+    return pt.run_panel(tables_dir=tmp_path_factory.mktemp("panel_tablas"))
+
+
+@pytest.fixture(scope="session")
 def datos_procesados():
     """Los CSV que consume el dashboard, leídos tal cual desde disco."""
     panel = pd.read_csv(
@@ -1341,6 +1347,67 @@ class TestPanel:
         assert set(out["c"].index) == {"C1", "C2"}
         for nombre in ("verdicts", "by_era", "c", "a_windows", "b_firms", "coverage"):
             assert (tablas / f"panel_{nombre}.md").exists()
+
+    # ---- los hallazgos con datos reales -------------------------------------
+    def test_los_diez_tickers_cubren_la_ventana_registrada(self, resultados_panel):
+        cob = resultados_panel["coverage"]
+        assert set(cob.index) == set(panel.panel_tickers())
+        assert str(cob.loc[cfg.PANEL_TARGET, "First"]) == "2010-01-04"
+        assert str(cob.loc[cfg.PANEL_PDD, "First"]) >= "2018-07-01"          # salida a bolsa de PDD
+        assert max(str(d) for d in cob["Last"]) <= cfg.PANEL_END
+
+    def test_nada_de_la_familia_confirmatoria_se_confirma(self, resultados_panel):
+        """Hallazgo pre-registrado: ni A1, ni A2, ni B1 sobreviven a Holm."""
+        v = resultados_panel["verdicts"]
+        assert list(v.index) == ["A1", "A2", "B1"]
+        assert not v["Significant_after_Holm"].any()
+        assert v["Verdict"].str.startswith("NOT CONFIRMED").all()
+
+    def test_no_hay_prima_de_abril_junio_y_los_signos_cambian_entre_eras(self, resultados_panel):
+        v = resultados_panel["verdicts"]
+        assert abs(v.loc["A1", "Estimate"]) < v.loc["A1", "MDE"]
+        assert abs(v.loc["A2", "Estimate"]) < v.loc["A2", "MDE"]
+        assert np.sign(v.loc["A1", "Era1_estimate"]) != np.sign(v.loc["A1", "Era2_estimate"])
+        assert np.sign(v.loc["A2", "Era1_estimate"]) != np.sign(v.loc["A2", "Era2_estimate"])
+
+    def test_inditex_es_la_menos_afectada_por_la_presion_logistica_pero_sin_significacion(self, resultados_panel):
+        b = resultados_panel["b_firms"]
+        assert b.loc[cfg.PANEL_TARGET, "Rank_of_Estimate"] == 1
+        assert b.attrs["target_rank_p"] == pytest.approx(1 / 6)
+        v = resultados_panel["verdicts"].loc["B1"]
+        assert v["Estimate"] > 0 and 0.03 < v["p_one_sided"] < 0.10 and v["p_Holm"] > 0.05
+        assert v["Era1_estimate"] > 0 and v["Era2_estimate"] > 0           # mismo signo en las dos eras
+        assert v["Estimate"] < v["MDE"]                                    # el contraste no tiene potencia
+        assert (resultados_panel["b_robustness"]["Estimate"] > 0).all()    # robusto a quitar cada par
+
+    def test_inditex_es_mas_calmada_que_sus_pares_europeos_c2(self, resultados_panel):
+        c2 = resultados_panel["c"].loc["C2"]
+        assert c2["CI_high"] < 1.0 and 0.5 < c2["Value"] < 0.7
+        assert c2["Decision"] == "Calmer than its peer group"
+
+    def test_c1_no_sale_como_se_esperaba_y_queda_inconcluso(self, resultados_panel):
+        """El resultado que el autor esperaba mal: la region NO explica toda la brecha."""
+        c1 = resultados_panel["c"].loc["C1"]
+        lo, hi = cfg.C1_EQUIVALENCE_BAND
+        assert c1["Value"] > hi                    # el punto central esta fuera de la banda
+        assert c1["CI_low"] < hi < c1["CI_high"]   # pero el intervalo la cruza
+        assert c1["Decision"] == "Inconclusive"
+
+    def test_la_descomposicion_exploratoria_reparte_el_100_por_cien(self, resultados_panel):
+        d = resultados_panel["c_decomposition"]
+        assert d.iloc[:3]["Share_of_total_%"].sum() == pytest.approx(100.0)
+        mayor = d.iloc[:3]["Share_of_total_%"].idxmax()
+        assert mayor == "Inditex-specific (vs European peers)"
+
+    def test_las_tablas_publicadas_se_reproducen_desde_los_datos_congelados(self, resultados_panel):
+        publicada = analysis.from_markdown("panel_verdicts.md")
+        nueva = resultados_panel["verdicts"]
+        for i in ("A1", "A2", "B1"):
+            assert nueva.loc[i, "Estimate"] == pytest.approx(publicada.loc[i, "Estimate"], abs=1e-3)
+            assert nueva.loc[i, "p_Holm"] == pytest.approx(publicada.loc[i, "p_Holm"], abs=1e-3)
+        c = analysis.from_markdown("panel_c.md")
+        assert resultados_panel["c"].loc["C1", "Value"] == pytest.approx(c.loc["C1", "Value"], abs=1e-3)
+        assert resultados_panel["c"].loc["C2", "CI_high"] == pytest.approx(c.loc["C2", "CI_high"], abs=1e-3)
 
     def test_el_universo_cumple_lo_fijado_en_el_preregistro(self):
         texto = (PROJECT_DIR / "PREREGISTRATION_PANEL.md").read_text(encoding="utf-8")

@@ -91,13 +91,14 @@ my-eda-project/
 ├── SETUP.md / SETUP.en.md       # guía de instalación paso a paso (ES / EN)
 ├── DEFENSE.md                   # marcador final, amenazas a la validez, preguntas difíciles
 ├── PREREGISTRATION.md           # la prueba fuera de muestra, fijada antes de sus datos
+├── PREREGISTRATION_PANEL.md     # el estudio de panel de 10 valores, fijado antes de sus datos
 ├── CHANGELOG.md                 # generado desde los mensajes de commit: make changelog
 ├── requirements.txt             # rangos de versiones flexibles
 ├── requirements-lock.txt        # versiones exactas de un entorno verificado
 ├── Makefile                     # tareas habituales: `make help`
 ├── ruff.toml                    # reglas de lint
 ├── tests/
-│   └── test_project.py          # 140 tests de verificación
+│   └── test_project.py          # 167 tests de verificación
 ├── presentation/                # el entregable de presentación
 └── src/
     ├── main.py                  # pipeline end-to-end (CLI)
@@ -119,10 +120,13 @@ my-eda-project/
         ├── peers.py             # H&M como grupo de control del mismo modelo
         ├── external.py          # bodas y ventas de ropa del INE por mes
         ├── holdout.py           # prueba fuera de muestra pre-registrada
+        ├── factors.py           # factores de Fama-French y el GSCPI de la Fed de NY
+        ├── panel.py             # precios y rentabilidades del panel, regla de días síncronos
+        ├── panel_tests.py       # estudios de panel A, B y C, Holm, eras
         └── viz.py               # los 4 gráficos a 300 DPI
 └── reports/
     ├── figures/                 # 4 PNG a 300 DPI para la presentación
-    └── tables/                  # 45 tablas en markdown + ledger de auditoría
+    └── tables/                  # 55 tablas en markdown + ledger de auditoría
 ```
 
 ---
@@ -151,7 +155,7 @@ streamlit run src/app.py
 # 4. Memoria
 jupyter lab src/memoria.ipynb
 
-# 5. Verificar que todo funciona (140 tests, ~50 s)
+# 5. Verificar que todo funciona (167 tests, ~1 min)
 python -m pytest tests/ -v
 ```
 
@@ -186,13 +190,14 @@ Dos momentos preparados para la defensa:
 python -m pytest tests/ -v
 ```
 
-**140 tests** en [`tests/test_project.py`](tests/test_project.py), sin necesidad
-de conexión. Cubren quince bloques: estructura del repositorio, ingesta,
+**167 tests** en [`tests/test_project.py`](tests/test_project.py), sin necesidad
+de conexión. Cubren dieciséis bloques: estructura del repositorio, ingesta,
 **higiene de datos**, feature engineering, análisis estadístico, **los
 veredictos de las tres hipótesis**, gráficos, dashboard, notebooks, enlaces de
 la documentación, **robustez de la ventana BBC**, la **inferencia v2**, el
-**control par con H&M**, la **evidencia externa del INE** y el
-**holdout pre-registrado**.
+**control par con H&M**, la **evidencia externa del INE**, el
+**holdout pre-registrado** y el **estudio de panel** (comprobado sobre mercados
+simulados con efectos conocidos).
 
 Los más valiosos son los que blindan las conclusiones: si algún día los datos
 dejaran de respaldar lo que dicen la memoria y la presentación, los tests
@@ -339,6 +344,42 @@ temporadas del holdout; sobre las seis temporadas, el exceso medio de Inditex
 en abril–junio es de +4,4% por temporada (p=0,14). Con seis temporadas, la
 objeción de "muestra corta" queda respondida con datos: no hay un alpha fiable
 de abril–junio que explicar.
+
+## Estudio de panel: ¿es cosa de Zara o del sector? (pre-registrado)
+
+Un solo par de empresas durante seis temporadas no sostiene una afirmación
+general, así que [`PREREGISTRATION_PANEL.md`](PREREGISTRATION_PANEL.md) amplía el
+estudio a **diez valores y hasta 16 temporadas**: Inditex, cinco minoristas de moda
+europeos (H&M, Next, Associated British Foods, Zalando, ASOS), la matriz de Temu y
+tres ADR chinos de comercio electrónico (Alibaba, JD, Vipshop), con los factores
+de Fama-French y el índice de presión logística de la Fed de Nueva York. Las
+pruebas, las reglas de decisión y mis resultados esperados se confirmaron y
+etiquetaron como `v3-preregistered` **antes** de descargar ningún dato nuevo
+(`git log --oneline -- src/data/panel/ PREREGISTRATION_PANEL.md`). La Era 1
+(2010-2020) era desconocida para todos los valores; un resultado solo cuenta si su
+signo se mantiene en las dos eras. Código:
+[`src/utils/panel_tests.py`](src/utils/panel_tests.py), `make panel`.
+
+| Pregunta | Resultado | Veredicto |
+|---|---|---|
+| **A1** ¿Hay una prima de abril-junio en todo el sector? | +1,6 pb/día (p = 0,37); el signo cambia entre eras | No |
+| **A2** ¿Es específica de Inditex? | +3,4 pb/día (p = 0,27) | No |
+| **B1** ¿Sufre Inditex menos la presión logística? | +173 por unidad del índice (p = 0,067, Holm 0,20); primera de seis; positivo en las dos eras y al quitar cada par | Sugerente, **no confirmado** |
+| **C2** ¿Es Inditex más calmada que sus pares europeos? | 0,61x su volatilidad idiosincrática [0,57; 0,64] | **Sí** |
+| **C1** ¿Es la volatilidad de Temu solo un efecto de ADR chino? | 1,36x la de sus pares chinos [1,26; 1,45] | Inconcluso. **No era lo que esperaba** |
+
+Acerté cuatro de los cinco resultados esperados; el fallo es C1. Reparto
+exploratorio de la brecha de volatilidad Zara-Temu (2,8x): **48% específico de
+Inditex**, 27% de la matriz de Temu, 25% región o sector.
+
+**Qué aporta.** La historia de abril-junio no recibe apoyo en 16 temporadas, ni en
+el sector ni en Inditex. La calma es real y va más allá de "Occidente frente a
+China": Inditex es más calmada también que minoristas europeos comparables. E
+Inditex parece menos expuesta a la presión logística global, pero sin
+significación. **Sigue sin poder decir que el near-shoring sea la razón:** Inditex
+es el único gran minorista cotizado con producción cercana, así que todo lo propio
+de Inditex (integración vertical, modelo de inventario, tamaño) queda confundido
+con él.
 
 ---
 

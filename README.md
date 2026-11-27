@@ -90,13 +90,14 @@ my-eda-project/
 ├── SETUP.md / SETUP.en.md       # step-by-step install guide (ES / EN)
 ├── DEFENSE.md                   # final scorecard, threats to validity, hard questions
 ├── PREREGISTRATION.md           # the out-of-sample test, fixed before its data
+├── PREREGISTRATION_PANEL.md     # the 10-ticker panel study, fixed before its data
 ├── CHANGELOG.md                 # generated from commit messages: make changelog
 ├── requirements.txt             # flexible version ranges
 ├── requirements-lock.txt        # exact pinned versions of a verified environment
 ├── Makefile                     # common tasks: `make help`
 ├── ruff.toml                    # lint rules
 ├── tests/
-│   └── test_project.py          # 140 verification tests
+│   └── test_project.py          # 167 verification tests
 ├── presentation/                # the presentation deliverable
 └── src/
     ├── main.py                  # end-to-end pipeline (CLI)
@@ -118,10 +119,13 @@ my-eda-project/
         ├── peers.py             # H&M as a same-model control group
         ├── external.py          # INE weddings and clothing sales by month
         ├── holdout.py           # pre-registered out-of-sample test
+        ├── factors.py           # Fama-French factors and the NY Fed GSCPI
+        ├── panel.py             # panel prices, returns, synchronous-day rule
+        ├── panel_tests.py       # panel studies A, B and C, Holm, eras
         └── viz.py               # the four 300-DPI charts
 └── reports/
     ├── figures/                 # 4 PNGs at 300 DPI for the presentation
-    └── tables/                  # 45 markdown tables + the audit ledger
+    └── tables/                  # 55 markdown tables + the audit ledger
 ```
 
 > **Note on language:** the report (`memoria.ipynb`) and the app UI are in Spanish,
@@ -155,7 +159,7 @@ streamlit run src/app.py
 # 4. The report
 jupyter lab src/memoria.ipynb
 
-# 5. Verify everything works (140 tests, ~50 s)
+# 5. Verify everything works (167 tests, ~1 min)
 python -m pytest tests/ -v
 ```
 
@@ -190,12 +194,13 @@ Two moments prepared for the defence:
 python -m pytest tests/ -v
 ```
 
-**140 tests** in [`tests/test_project.py`](tests/test_project.py), no network
-required. Fifteen blocks: repo structure, ingestion, **data hygiene**, feature
+**167 tests** in [`tests/test_project.py`](tests/test_project.py), no network
+required. Sixteen blocks: repo structure, ingestion, **data hygiene**, feature
 engineering, statistics, **the three hypothesis verdicts**, charts, dashboard,
 notebooks, documentation links, **robustness of the BBC window**, the
 **v2 inference re-test**, the **H&M peer control**, the
-**INE external evidence** and the **pre-registered holdout**.
+**INE external evidence**, the **pre-registered holdout** and the
+**panel study** (checked on simulated markets with known effects).
 
 The most valuable ones pin the conclusions down: if the data ever stopped
 supporting what the report and the slides claim, the tests say so **before**
@@ -335,6 +340,40 @@ the one that looked good in 2021–2024 — goes the other way in both holdout
 seasons; over all six seasons Inditex's mean Apr–Jun excess is +4.4% per
 season (p=0.14). With six seasons the reviewer's "short sample" point is now
 answered with data: there is no reliable Apr–Jun alpha to explain.
+
+## Panel study: is this about Zara, or about the sector? (pre-registered)
+
+One company pair over six seasons cannot support a general claim, so
+[`PREREGISTRATION_PANEL.md`](PREREGISTRATION_PANEL.md) extends the study to **ten
+tickers and up to 16 seasons**: Inditex, five European fashion retailers (H&M,
+Next, Associated British Foods, Zalando, ASOS), Temu's owner and three Chinese
+e-commerce ADRs (Alibaba, JD, Vipshop), with Fama-French factors and the NY Fed
+supply-chain pressure index. The tests, decision rules and my expected outcomes
+were committed and tagged `v3-preregistered` **before** any new data was
+downloaded (`git log --oneline -- src/data/panel/ PREREGISTRATION_PANEL.md`).
+Era 1 (2010-2020) was unseen for every ticker; a result counts only if its sign
+holds in both eras. Code: [`src/utils/panel_tests.py`](src/utils/panel_tests.py),
+`make panel`.
+
+| Question | Result | Verdict |
+|---|---|---|
+| **A1** Is Apr-Jun a sector-wide premium? | +1.6 bps/day (p = 0.37); sign flips between eras | No |
+| **A2** Is it specific to Inditex? | +3.4 bps/day (p = 0.27) | No |
+| **B1** Is Inditex less hurt by supply-chain pressure? | +173 per unit of the index (p = 0.067, Holm 0.20); first of six firms; positive in both eras and every leave-one-out | Suggestive, **not confirmed** |
+| **C2** Is Inditex calmer than European peers? | 0.61x their idiosyncratic volatility [0.57, 0.64] | **Yes** |
+| **C1** Is Temu's volatility just a Chinese-ADR effect? | 1.36x its Chinese peers [1.26, 1.45] | Inconclusive. **Not what I expected** |
+
+I expected four of five outcomes correctly; the miss is C1. Exploratory split of
+the 2.8x Zara-Temu volatility gap: **48% Inditex-specific**, 27% Temu's owner,
+25% region or sector.
+
+**What it adds.** The Apr-Jun story gets no support from 16 seasons, in the sector
+or in Inditex. The calm is real and goes beyond "Western vs Chinese": Inditex is
+calmer than comparable European retailers too. And Inditex does look less exposed to
+global supply-chain pressure, but not significantly so. **It still cannot say that
+near-shoring is the reason:** Inditex is the only large near-shored listed
+retailer, so anything specific to Inditex (vertical integration, inventory model,
+scale) is confounded with it.
 
 ---
 

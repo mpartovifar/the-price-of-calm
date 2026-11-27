@@ -815,6 +815,22 @@ class TestEstadoDelProyecto:
         assert pdf.is_file() and pdf.stat().st_size > 100_000
 
 
+class TestConclusionesDelReadme:
+    """Cada README termina con una seccion de conclusiones, antes de la licencia."""
+
+    @pytest.mark.parametrize("doc,titulo,licencia", [
+        ("README.md", "## Conclusions", "MIT licence"),
+        ("README.es.md", "## Conclusiones", "Licencia MIT"),
+        ("README.de.md", "## Schlussfolgerungen", "MIT-Lizenz"),
+    ])
+    def test_la_seccion_de_conclusiones_es_la_ultima(self, doc, titulo, licencia):
+        texto = (PROJECT_DIR / doc).read_text(encoding="utf-8")
+        assert texto.count(titulo) == 1
+        cola = texto[texto.index(titulo):]
+        assert licencia in cola and cola.count("\n## ") == 0
+        assert len(re.findall(r"^\d\. \*\*", cola, flags=re.M)) == 5
+
+
 class TestIndiceDelReadme:
     """Todo fichero versionado se alcanza desde cada README (directamente, por su carpeta
     o a traves de otro documento enlazado)."""

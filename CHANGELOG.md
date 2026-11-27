@@ -21,6 +21,7 @@
 ### Bug Fixes
 
 * **app:** show H3 as not established and add the v2 caveat ([c801352](https://github.com/mpartovifar/the-price-of-calm/commit/c801352bc3a53c3eba39ef56ad4f922590e97d6b))
+* keep the novelty check statuses in the form the guard test accepts ([541f433](https://github.com/mpartovifar/the-price-of-calm/commit/541f433d0deaedd2f9ba50e6d6a785feb9784496))
 
 ### Refactoring
 
@@ -47,12 +48,16 @@
 
 * add a guide for filling in the sourcing log ([32e7371](https://github.com/mpartovifar/the-price-of-calm/commit/32e73716031c582b5cb9d6ab1edb714459ae44d5))
 * add a novelty check of the closest existing literature ([53015b8](https://github.com/mpartovifar/the-price-of-calm/commit/53015b8dfe45703fa0394f27c939f297540c76d9))
+* add literature notes and update the novelty check after reading the papers ([1029659](https://github.com/mpartovifar/the-price-of-calm/commit/1029659b5551245555b2129127ecb04820ea8b31))
 * add the author name to the supervisor proposal ([730d1bd](https://github.com/mpartovifar/the-price-of-calm/commit/730d1bd9c7499fe958029d2c1d90827728690599))
 * add the defense dossier ([a97cbf7](https://github.com/mpartovifar/the-price-of-calm/commit/a97cbf7b1f7cbb42025fad919ea4b5ef856a7511))
+* add the reshoring-suppliers paper and registered-reports guidelines to the notes ([d67b8fb](https://github.com/mpartovifar/the-price-of-calm/commit/d67b8fb53509518a9bf4fec1f5d682d9707d1309))
 * add the thesis manuscript draft ([726e6ed](https://github.com/mpartovifar/the-price-of-calm/commit/726e6ed78cace86c33fcf060e70f02851bbe40bf))
+* adopt the author's decisions on proximity, classes and the claim ([627b6b5](https://github.com/mpartovifar/the-price-of-calm/commit/627b6b52f095db3faf41044106890a659060c9cd))
 * describe the seven-tab dashboard and refresh counts ([c6882f4](https://github.com/mpartovifar/the-price-of-calm/commit/c6882f4e8149244cff497be1c49fb75fd5dc84c9))
 * document reproducibility tooling in both READMEs ([84d91d3](https://github.com/mpartovifar/the-price-of-calm/commit/84d91d3e1b7c14dfd8616681338a03803ee3641d))
 * draft the supervisor proposal and the meeting agenda ([424e13a](https://github.com/mpartovifar/the-price-of-calm/commit/424e13ac939f100b3fd86dbf27eb464bc7e91041))
+* draft the v4 pre-registration with power and an equivalence margin ([208cb06](https://github.com/mpartovifar/the-price-of-calm/commit/208cb064c18356cea29bfe67a5f40aa173f3083c))
 * generate CHANGELOG.md from the commit messages ([f4d22a1](https://github.com/mpartovifar/the-price-of-calm/commit/f4d22a1e8c7bb191b25fc9f0b19b49eb93f4173b))
 * link the defense dossier and check its links ([579acde](https://github.com/mpartovifar/the-price-of-calm/commit/579acde14f6fdf37bb4e9d14e87b3d0cecd73b92))
 * link the manuscript and refresh the test count to 168 ([6c5c1ec](https://github.com/mpartovifar/the-price-of-calm/commit/6c5c1ec517f196e359bf3e4baf401a8bafbd8d50))
@@ -69,7 +74,9 @@
 * regenerate CHANGELOG.md with the panel study and thesis commits ([d283ec2](https://github.com/mpartovifar/the-price-of-calm/commit/d283ec28d922d23627f07a025bae850e60b7c62b))
 * regenerate CHANGELOG.md with the proposal ([1548ef7](https://github.com/mpartovifar/the-price-of-calm/commit/1548ef7931cc3eef424c7f75e4c8a3d98cc8df32))
 * regenerate CHANGELOG.md with the reference check ([a74bc81](https://github.com/mpartovifar/the-price-of-calm/commit/a74bc81f901ffed4ab6409753828933f257e3987))
+* regenerate CHANGELOG.md with the rewritten commit hashes ([5827f6b](https://github.com/mpartovifar/the-price-of-calm/commit/5827f6bc7d943ea21b4e8bb084df3e88d4123aa8))
 * regenerate CHANGELOG.md with the sourcing log ([79a3dea](https://github.com/mpartovifar/the-price-of-calm/commit/79a3dea6f344bc3dc7b755ec2b37bae51354bad8))
+* remove the supervisor material and rewrite the proposal for no supervisor ([45183fe](https://github.com/mpartovifar/the-price-of-calm/commit/45183fedc91fc6e0fb24d6e4cfc120ef449c1b75))
 * replace the v1 video poster with the final-results infographic ([e93c8f4](https://github.com/mpartovifar/the-price-of-calm/commit/e93c8f410947f39257e7623b73d7c9f3c535ba0c))
 * report BBC window robustness results in both READMEs ([a9dc989](https://github.com/mpartovifar/the-price-of-calm/commit/a9dc989eea1e8014e364cdd88c37ef110ec6e35e))
 * report the H&M peer control in both READMEs ([ecdea19](https://github.com/mpartovifar/the-price-of-calm/commit/ecdea190b8cba56bff7dfbc6a4586356d239f4d4))
@@ -77,6 +84,7 @@
 * report the panel study in both READMEs and the defense dossier ([76752cf](https://github.com/mpartovifar/the-price-of-calm/commit/76752cfbb9c2a42bf1158bdf30e711e04bb7afa4))
 * report the v2 inference re-test in both READMEs ([4d33d32](https://github.com/mpartovifar/the-price-of-calm/commit/4d33d322478baba96b086fe609c0b5d88c80ecf8))
 * specify how the monthly returns of the panel study are built ([131eff1](https://github.com/mpartovifar/the-price-of-calm/commit/131eff1c41b79c3b356f3874949b61b51aaafd75))
+* state the limits of the literature and sourcing work ([a312b1d](https://github.com/mpartovifar/the-price-of-calm/commit/a312b1d9e880dc86bed8994d1fe2dc372b0ed620))
 * update the memoria notebook with the v2 and holdout results ([acad4e6](https://github.com/mpartovifar/the-price-of-calm/commit/acad4e6f480ef85e503387748cc8305c605d7b27))
 * verify the thesis references against Crossref and add the BibTeX ([8338917](https://github.com/mpartovifar/the-price-of-calm/commit/8338917cc46b96cd8d393fac4441b5c5e98e3da3))
 
@@ -95,6 +103,7 @@
 ### Style
 
 * add ruff config and fix lint findings ([78a82ef](https://github.com/mpartovifar/the-price-of-calm/commit/78a82ef1851c25ef0800893bf812b85756d1eead))
+* fix the lint findings in the reference-check script ([5c9a327](https://github.com/mpartovifar/the-price-of-calm/commit/5c9a3278c968b7d371d744a741c471f93304bc30))
 
 ### Chores
 

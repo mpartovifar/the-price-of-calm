@@ -7,7 +7,13 @@ It sends a generic client name and no personal details. Entries Crossref does
 not hold (older JSTOR articles, book chapters, working-paper series) must be
 checked by hand. Usage: python thesis/tools/check_references.py out.json
 """
-import json, sys, time, difflib, urllib.parse, urllib.request
+import difflib
+import json
+import sys
+import time
+import urllib.parse
+import urllib.request
+
 REFS = [
  ("ang2006", "Ang Hodrick Xing Zhang", 2006, "The cross-section of volatility and expected returns", "Journal of Finance"),
  ("benigno2022", "Benigno Di Giovanni Groen Noble", 2022, "A new barometer of global supply chain pressures", "Federal Reserve Bank of New York"),
@@ -35,18 +41,25 @@ REFS = [
 def q(title, authors):
     url = "https://api.crossref.org/works?" + urllib.parse.urlencode({"query.bibliographic": f"{title} {authors}", "rows": 5})
     req = urllib.request.Request(url, headers={"User-Agent": "reference-check-script"})
-    with urllib.request.urlopen(req, timeout=60) as r: return json.load(r)["message"]["items"]
-def sim(a, b): return difflib.SequenceMatcher(None, a.lower(), b.lower()).ratio()
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.load(r)["message"]["items"]
+def sim(a, b):
+    return difflib.SequenceMatcher(None, a.lower(), b.lower()).ratio()
 out = {}
 for key, au, yr, title, jr in REFS:
-    try: items = q(title, au)
-    except Exception as e: out[key] = {"error": str(e)}; print(key, "ERR", e); continue
+    try:
+        items = q(title, au)
+    except Exception as e:
+        out[key] = {"error": str(e)}
+        print(key, "ERR", e)
+        continue
     best = None
     for it in items:
         t = (it.get("title") or [""])[0]
         year = (it.get("issued", {}).get("date-parts") or [[None]])[0][0]
         s = sim(title, t) + (0.15 if year == yr else 0)
-        if best is None or s > best[0]: best = (s, it, t, year)
+        if best is None or s > best[0]:
+            best = (s, it, t, year)
     s, it, t, year = best
     out[key] = {"score": round(s, 2), "doi": it.get("DOI"), "title": t, "year": year,
                 "container": (it.get("container-title") or [""])[0], "volume": it.get("volume"), "issue": it.get("issue"),

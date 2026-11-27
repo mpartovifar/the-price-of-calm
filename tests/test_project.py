@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -812,6 +813,46 @@ class TestEstadoDelProyecto:
     def test_el_pdf_de_la_tesis_existe_y_no_esta_vacio(self):
         pdf = PROJECT_DIR / "thesis" / "The_Price_of_Calm_thesis.pdf"
         assert pdf.is_file() and pdf.stat().st_size > 100_000
+
+
+class TestIndiceDelReadme:
+    """Todo fichero versionado se alcanza desde cada README (directamente, por su carpeta
+    o a traves de otro documento enlazado)."""
+
+    @staticmethod
+    def _alcanzables(readme):
+        import subprocess
+
+        versionados = set(subprocess.run(["git", "ls-files"], cwd=PROJECT_DIR, capture_output=True,
+                                         text=True, check=True).stdout.split("\n")) - {""}
+        vistos, pendientes, alcanzados = set(), [readme], {readme}
+        while pendientes:
+            doc = pendientes.pop()
+            if doc in vistos or not (PROJECT_DIR / doc).is_file():
+                continue
+            vistos.add(doc)
+            texto = (PROJECT_DIR / doc).read_text(encoding="utf-8")
+            for _, destino in re.findall(r"\[([^\]]*)\]\(([^)]+)\)", texto):
+                destino = destino.split("#")[0].split(" ")[0]
+                if not destino or destino.startswith(("http", "mailto")):
+                    continue
+                ruta = os.path.normpath(os.path.join(os.path.dirname(doc), destino))
+                if ruta in versionados:
+                    alcanzados.add(ruta)
+                    # las traducciones del README cuentan como alcanzadas pero no se recorren:
+                    # cada README debe bastarse por si solo
+                    if ruta.endswith(".md") and ruta not in ("README.md", "README.es.md", "README.de.md"):
+                        pendientes.append(ruta)
+                else:
+                    prefijo = ruta.rstrip("/") + "/"
+                    alcanzados.update(f for f in versionados if f.startswith(prefijo))
+        return versionados, alcanzados
+
+    @pytest.mark.parametrize("readme", ["README.md", "README.es.md", "README.de.md"])
+    def test_ningun_fichero_versionado_queda_huerfano(self, readme):
+        versionados, alcanzados = self._alcanzables(readme)
+        huerfanos = sorted(versionados - alcanzados)
+        assert not huerfanos, f"{readme} no llega a: {huerfanos[:15]}"
 
 
 class TestAmpliacion:

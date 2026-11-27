@@ -342,6 +342,7 @@ pestanas = st.tabs([
     "🔊 H3 · Liquidez",
     "🔗 Síntesis",
     "🧹 Higiene de datos",
+    "🧪 v2 y fuera de muestra",
 ])
 
 # =============================================================================
@@ -878,6 +879,103 @@ dos veces**.
             mime="text/csv",
             width="stretch",
         )
+
+# =============================================================================
+# PESTAÑA 7 — V2 Y PRUEBA FUERA DE MUESTRA
+# =============================================================================
+def mostrar_md(nombre: str, decimales: int = 3) -> None:
+    """Una tabla de reports/tables, o un aviso si todavía no se ha generado."""
+    df = cargar_tabla(nombre)
+    if df is None:
+        st.caption(f"Falta `reports/tables/{nombre}`: ejecuta `make analysis`.")
+    else:
+        tabla(df, decimales)
+
+
+with pestanas[6]:
+    st.markdown("### 🧪 La prueba más estricta: v2 y fuera de muestra")
+    st.info(
+        "Las pestañas anteriores muestran el análisis tal y como se presentó "
+        "(v1). Esta recoge lo que pasó después: errores robustos a la "
+        "dependencia, el calendario corporativo como control, un competidor de "
+        "control (H&M), datos oficiales del INE y una **prueba fuera de "
+        "muestra pre-registrada** sobre las temporadas 2025 y 2026. Todas las "
+        "tablas son las del informe (`reports/tables/`), no se recalculan.",
+        icon="🎯",
+    )
+
+    st.markdown("#### 1 · Marcador: v1 frente a la prueba más estricta")
+    mostrar_md("verdicts_v2.md")
+    st.markdown("**Fuera de muestra** (criterios fijados en `PREREGISTRATION.md` "
+                "antes de descargar los datos):")
+    mostrar_md("holdout_verdicts.md", 4)
+
+    st.markdown("---")
+    st.markdown("#### 2 · H3 y el calendario corporativo")
+    st.markdown(
+        "Inditex cotiza **ex-dividendo a finales de abril y de octubre** y su "
+        "volumen se multiplica por 2–4 durante unas diez sesiones a cada lado. "
+        "Al controlarlo, el repunte de abril–junio baja de ~29% a ~10% y deja "
+        "de ser significativo."
+    )
+    mostrar_md("inference_h3_volume_models.md")
+    st.caption("La ventana de ±10 sesiones se eligió tras ver los datos; "
+               "así cambia el resultado con otras anchuras:")
+    mostrar_md("inference_h3_dividend_window_sensitivity.md")
+
+    st.markdown("---")
+    st.markdown("#### 3 · Control con H&M: ¿tiene también 'temporada BBC'?")
+    st.markdown(
+        "H&M tiene el mismo modelo y el mismo ciclo de colecciones, pero Suecia "
+        "no tiene bodas y comuniones en primavera. Si el exceso de Zara fuera "
+        "BBC, H&M no lo mostraría. **Lo muestra**: la diferencia en diferencias "
+        "`(ITX − IBEX) − (HM − OMX)` es prácticamente cero."
+    )
+    mostrar_md("peer_hac_tests.md")
+    mostrar_md("peer_placebo_windows.md", 2)
+
+    st.markdown("---")
+    st.markdown("#### 4 · ¿Cuándo se casa y compra ropa España de verdad? (INE)")
+    perfil = cargar_tabla("external_monthly_profile.md")
+    if perfil is not None:
+        fig, ejes = plt.subplots(1, 2, figsize=(12, 3.6), sharex=True)
+        for ax, columna, titulo in (
+            (ejes[0], "Marriages_share_%", "Matrimonios · % del año por mes"),
+            (ejes[1], "Clothing_sales_share_%", "Ventas de ropa · % del año por mes"),
+        ):
+            colores = [C["season"] if bbc else C["neutral_bar"]
+                       for bbc in perfil["Is_BBC_month"]]
+            ax.bar(perfil["Month_name"], perfil[columna], color=colores,
+                   width=0.74, zorder=3)
+            ax.axhline(100 / 12, color=C["ink_muted"], linewidth=1.2, zorder=4)
+            ax.set_ylim(bottom=0)
+            ax.set_title(titulo, fontsize=11, fontweight="bold", color=C["ink"])
+            estilo_grafico(ax)
+        fig.tight_layout()
+        st.pyplot(fig, width="stretch")
+        plt.close(fig)
+        st.caption("Dorado = abril–junio. Línea = reparto uniforme (8,3%). "
+                   "Años 2020–2021 excluidos. Fuente: INE.")
+    mostrar_md("external_window_summary.md")
+
+    st.markdown("---")
+    st.markdown("#### 5 · Fuera de muestra: temporadas 2025 y 2026")
+    mostrar_md("holdout_per_season.md")
+    st.caption("Pruebas secundarias (no entran en la corrección de Holm): "
+               "¿hay un componente específico de España?")
+    mostrar_md("holdout_secondary.md")
+    st.caption("Pruebas a nivel de temporada, con las seis temporadas y solo "
+               "con la era Temu:")
+    mostrar_md("holdout_pooled.md")
+
+    st.success(
+        "**Lectura:** solo H2 (Zara es mucho menos volátil que PDD) se "
+        "confirma fuera de muestra. La pata del IBEX de H1 cambia de signo, "
+        "el repunte de H3 no es significativo y no hay ningún efecto "
+        "específico de España. Preguntas difíciles y amenazas a la validez en "
+        "`DEFENSE.md`.",
+        icon="✅",
+    )
 
 # =============================================================================
 # PIE

@@ -15,6 +15,7 @@ Title (working): **The price of calm: supply-chain proximity, seasonality and ri
 | [08_conclusion.md](08_conclusion.md) | 8. Conclusion |
 | [09_appendix.md](09_appendix.md) | Appendix: reproducibility and the pre-registration trail |
 | [references.md](references.md), [references.bib](references.bib) | References, with the verification status of each |
+| [proposal/](proposal/PROPOSAL.md) | Two-page supervisor proposal, [novelty check](proposal/NOVELTY_CHECK.md) and [meeting agenda](proposal/SUPERVISOR_MEETING.md) |
 
 ## What this draft is, and is not
 

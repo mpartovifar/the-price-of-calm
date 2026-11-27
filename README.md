@@ -91,6 +91,7 @@ my-eda-project/
 ├── DEFENSE.md                   # final scorecard, threats to validity, hard questions
 ├── PREREGISTRATION.md           # the out-of-sample test, fixed before its data
 ├── PREREGISTRATION_PANEL.md     # the 10-ticker panel study, fixed before its data
+├── PREREGISTRATION_V4.md        # DRAFT protocol for a 30-50 firm cross-section; not registered
 ├── thesis/                      # manuscript draft, chapter by chapter
 ├── CHANGELOG.md                 # generated from commit messages: make changelog
 ├── requirements.txt             # flexible version ranges

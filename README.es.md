@@ -92,6 +92,7 @@ my-eda-project/
 ├── DEFENSE.md                   # marcador final, amenazas a la validez, preguntas difíciles
 ├── PREREGISTRATION.md           # la prueba fuera de muestra, fijada antes de sus datos
 ├── PREREGISTRATION_PANEL.md     # el estudio de panel de 10 valores, fijado antes de sus datos
+├── PREREGISTRATION_V4.md        # BORRADOR de protocolo para 30-50 empresas; no registrado
 ├── thesis/                      # borrador del manuscrito, capítulo a capítulo
 ├── CHANGELOG.md                 # generado desde los mensajes de commit: make changelog
 ├── requirements.txt             # rangos de versiones flexibles

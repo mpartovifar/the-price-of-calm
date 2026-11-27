@@ -4,6 +4,7 @@
 
 * **analysis:** read report tables back from markdown ([93acf91](https://github.com/mpartovifar/the-price-of-calm/commit/93acf9142185983a1cddf5e9db0d02a29850957e))
 * **app:** add a v2 and out-of-sample tab to the dashboard ([d21182e](https://github.com/mpartovifar/the-price-of-calm/commit/d21182ea32f7f816456ae87ca847ab38aa9d1063))
+* **app:** answer the seasonality questions in plain language and simplify the evidence trail ([8b8a28c](https://github.com/mpartovifar/the-price-of-calm/commit/8b8a28c34d2bc9152996db4e83c89ad0b02af09b))
 * **app:** rebuild the dashboard for business teams, in English, around the final conclusion ([b813355](https://github.com/mpartovifar/the-price-of-calm/commit/b813355ce5d4e2bd0d1834e572704dd914edd53f))
 * **config:** add the panel study parameters ([1bf8cfc](https://github.com/mpartovifar/the-price-of-calm/commit/1bf8cfca9819bd997232379fc6621121bec307ad))
 * **external:** check the BBC window against INE weddings and clothing sales ([dfebcd3](https://github.com/mpartovifar/the-price-of-calm/commit/dfebcd317b136cbae56df447b73b672d5f5894f7))
@@ -26,6 +27,7 @@
 * **app:** show H3 as not established and add the v2 caveat ([c801352](https://github.com/mpartovifar/the-price-of-calm/commit/c801352bc3a53c3eba39ef56ad4f922590e97d6b))
 * keep the novelty check statuses in the form the guard test accepts ([541f433](https://github.com/mpartovifar/the-price-of-calm/commit/541f433d0deaedd2f9ba50e6d6a785feb9784496))
 * **presentation:** wrap the infographic labels so they cannot overlap ([4889980](https://github.com/mpartovifar/the-price-of-calm/commit/48899801ab99928e18fab25171f8ebb39762ec80))
+* **viz:** stop the risk chart from claiming near-shoring causes the calm ([d14b45c](https://github.com/mpartovifar/the-price-of-calm/commit/d14b45c28e38cc714b0ce49f76227474e9b6c497))
 
 ### Refactoring
 
@@ -93,6 +95,7 @@
 * regenerate CHANGELOG.md with the author review commit ([4968d9d](https://github.com/mpartovifar/the-price-of-calm/commit/4968d9d418c5b47cc73d1a0203154716d305cf8e))
 * regenerate CHANGELOG.md with the conclusions commits ([fc6f85d](https://github.com/mpartovifar/the-price-of-calm/commit/fc6f85d7ad0a59a6698d435183e56a75f5cf7a9a))
 * regenerate CHANGELOG.md with the dashboard rebuild ([0ee4945](https://github.com/mpartovifar/the-price-of-calm/commit/0ee49454ddb7b3baacac4bc9f7d07c5a14c190ad))
+* regenerate CHANGELOG.md with the infographic fix ([3faf8ed](https://github.com/mpartovifar/the-price-of-calm/commit/3faf8edb4505f730d2f166479328f2024882b45a))
 * regenerate CHANGELOG.md with the kanban, sample list and thesis PDF ([c177d42](https://github.com/mpartovifar/the-price-of-calm/commit/c177d4208f88aced89c3669bfe64e9906c2fad8e))
 * regenerate CHANGELOG.md with the literature, cleanup and v4 draft commits ([f5dca8b](https://github.com/mpartovifar/the-price-of-calm/commit/f5dca8b47956f694fc5ec110f17cbd5503ef61ae))
 * regenerate CHANGELOG.md with the panel study and thesis commits ([d283ec2](https://github.com/mpartovifar/the-price-of-calm/commit/d283ec28d922d23627f07a025bae850e60b7c62b))

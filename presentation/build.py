@@ -10,6 +10,7 @@ assets); the three infographics are tracked because the READMEs show them.
 from __future__ import annotations
 
 import sys
+import textwrap
 from pathlib import Path
 
 import matplotlib
@@ -165,9 +166,10 @@ def build_infographic(lang: str) -> Path:
     fig.text(0.04, 0.88, title, color="white", fontsize=30, fontweight="bold")
     fig.text(0.04, 0.80, sub, color="#C99A2E", fontsize=17)
     for i, (big, label) in enumerate(cards):
-        x = 0.04 + i * 0.235
+        x = 0.04 + i * 0.24
         fig.text(x, 0.50, big, color="#C99A2E", fontsize=40, fontweight="bold")
-        fig.text(x, 0.36, label, color="white", fontsize=12, va="top")
+        # wrap to the column width so long German and Spanish labels cannot run into the next column
+        fig.text(x, 0.36, textwrap.fill(label.replace("\n", " "), width=24), color="white", fontsize=12, va="top")
     fig.text(0.04, 0.10, foot, color="white", fontsize=12)
     path = OUT / f"infographic.{lang}.png"
     fig.savefig(path, dpi=150, facecolor=fig.get_facecolor())

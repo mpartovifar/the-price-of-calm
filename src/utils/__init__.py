@@ -16,6 +16,7 @@ Reusable building blocks of the Zara vs Temu EDA.
     factors     Fama-French factors and GSCPI   (STEP G)
     panel       panel prices and returns        (STEP G)
     panel_tests panel studies A, B and C        (STEP G)
+    sourcing    sourcing-evidence log validator (author input)
     viz         the four 300-DPI charts         (STEP D)
 
 The package deliberately contains NO analysis logic of its own: `main.py`
@@ -37,8 +38,9 @@ from . import (  # noqa: F401
     panel_tests,
     peers,
     robustness,
+    sourcing,
     viz,
 )
 
 __all__ = ["config", "audit", "ingestion", "features", "analysis", "robustness", "inference", "peers", "external", "holdout", "factors", "panel",
-    "panel_tests", "viz"]
+    "panel_tests", "sourcing", "viz"]

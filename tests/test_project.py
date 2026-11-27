@@ -1503,6 +1503,7 @@ class TestFuentes:
         revisadas = marco[marco["status"] != "todo"]
         assert (revisadas["reviewer"].str.strip() != "").all()
         assert revisadas["reviewer"].str.contains("machine review").all()
+        assert revisadas["reviewer"].str.contains("Michael Arman Partovifar").all()
 
     def test_las_clases_asumidas_coinciden_con_el_preregistro(self):
         texto = (PROJECT_DIR / "PREREGISTRATION_PANEL.md").read_text(encoding="utf-8")

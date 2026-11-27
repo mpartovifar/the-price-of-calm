@@ -178,7 +178,7 @@ No registered test, sample, control or decision rule was changed. One
 exploratory analysis was **added** after the data were seen (section 14).
 
 **2026-11-27, sourcing log.** The evidence log (`src/data/sourcing/`) was reviewed by
-Claude on the author's authorisation (machine review, not human review). For **ASOS**
+Claude (machine review) and then reviewed and verified by the author, by the author's statement. For **ASOS**
 (ASC.L) the 2025 annual report names suppliers in the UK, Turkey, China, India and
 Bangladesh and describes in-house own brands, so the class assumed in section 3,
 `platform-not-applicable`, is **disputed** (assessed `mixed`). The registered tests do not

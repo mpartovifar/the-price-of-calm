@@ -95,7 +95,7 @@ near-shored firms, and one classification judged by one person.
 
 ## 10. Open before this can be registered
 
-* The sourcing log (`src/data/sourcing/`) has ten of twelve rows, machine-reviewed only;
+* The sourcing log (`src/data/sourcing/`) has ten of twelve rows, machine-reviewed and then reviewed by the author (by the author's statement);
   ASOS is disputed and the Primark and Zalando proximity rows are open. See the limits in
   `thesis/07_discussion.md`.
 * The sample list and the cross-sectional standard deviation are not set.

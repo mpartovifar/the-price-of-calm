@@ -4,10 +4,11 @@
 
 ## ▶ Resumen rápido
 
-[![Ver el resumen de 7 minutos](presentation/overview_poster.jpg)](https://github.com/mpartovifar/the-price-of-calm/releases/download/v1.0-bootcamp/Zara_s_Event_Armor.mp4)
+![The Price of Calm: Zara vs Temu, los resultados finales de un vistazo](presentation/Price_of_Calm_infographic.png)
 
-*Un recorrido visual de 7 minutos por todo el estudio — la pregunta, la prueba y
-lo que dicen los datos. Haz clic en la imagen para descargarlo; las diapositivas están en la [release v1.0-bootcamp](https://github.com/mpartovifar/the-price-of-calm/releases/tag/v1.0-bootcamp).*
+*Los resultados finales en una página. El vídeo y las diapositivas de la
+[release v1.0-bootcamp](https://github.com/mpartovifar/the-price-of-calm/releases/tag/v1.0-bootcamp)
+muestran la **primera** versión del estudio, antes de la revisión más estricta que sigue.*
 
 **Exploratory Data Analysis — Módulo Data Analysis | Bootcamp Data Science, The Bridge**
 

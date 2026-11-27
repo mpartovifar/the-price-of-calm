@@ -1562,6 +1562,45 @@ class TestFuentes:
 
 
 # =============================================================================
+# 18. PROPUESTA PARA EL DIRECTOR DE TESIS
+# =============================================================================
+class TestPropuesta:
+
+    CARPETA = PROJECT_DIR / "thesis" / "proposal"
+
+    def test_la_propuesta_cabe_en_dos_paginas_y_tiene_sus_secciones(self):
+        texto = (self.CARPETA / "PROPOSAL.md").read_text(encoding="utf-8")
+        assert 500 <= len(texto.split()) <= 1100
+        for encabezado in ("## 1. The problem", "## 2. Where it sits", "## 3. Research questions",
+                           "## 4. Design and identification", "## 5. What already exists",
+                           "## 6. Risks", "## 7. Timeline", "## 8. What I am asking"):
+            assert encabezado in texto, encabezado
+        assert "NOVELTY_CHECK.md" in texto
+        assert "causality" in texto          # no promete identificación causal
+
+    def test_la_busqueda_de_novedad_no_afirma_mas_de_lo_que_encontro(self):
+        texto = (self.CARPETA / "NOVELTY_CHECK.md").read_text(encoding="utf-8")
+        assert "Absence of results in this search is not evidence of absence" in " ".join(texto.split())
+        filas = [f for f in texto.splitlines() if f.startswith("| ") and "http" in f or "| no link |" in f]
+        assert len(filas) == 17
+        permitidos = ("not read", "read: closer than expected", "read: adjacent", "read: irrelevant")
+        for fila in filas:
+            assert fila.rstrip(" |").endswith(permitidos), fila[:80]
+
+    def test_los_enlaces_de_la_carpeta_de_propuesta_existen(self):
+        for nombre in ("PROPOSAL.md", "SUPERVISOR_MEETING.md"):
+            texto = (self.CARPETA / nombre).read_text(encoding="utf-8")
+            for _, destino in re.findall(r"\[([^\]]+)\]\(([^)]+)\)", texto):
+                if destino.startswith(("http", "#")):
+                    continue
+                assert (self.CARPETA / destino).exists(), f"{nombre}: enlace roto {destino}"
+
+    def test_el_capitulo_2_enlaza_la_busqueda_y_conserva_sus_avisos(self):
+        cap = (PROJECT_DIR / "thesis" / "02_literature_review.md").read_text(encoding="utf-8")
+        assert "NOVELTY_CHECK.md" in cap and "not yet read" in cap and "citation needed" in cap
+
+
+# =============================================================================
 # EJECUCIÓN SIN PYTEST
 # =============================================================================
 if __name__ == "__main__":

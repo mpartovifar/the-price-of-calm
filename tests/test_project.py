@@ -54,9 +54,12 @@ from utils import (  # noqa: E402
     analysis,
     config as cfg,
     external,
+    factors as ff,
     holdout,
     inference,
     ingestion,
+    panel,
+    panel_tests as pt,
     peers,
     robustness,
     viz,
@@ -1142,6 +1145,201 @@ class TestPreregistro:
                           & (pooled.index.get_level_values(1) == f"{cfg.TARGET} vs {cfg.BENCHMARK}")]
         assert int(fila["Seasons"].iloc[0]) == 6
         assert float(fila["p_seasons_one_sided"].iloc[0]) > 0.05
+
+
+# =============================================================================
+# 16. ESTUDIO DE PANEL (PREREGISTRATION_PANEL.md): MAQUINARIA SOBRE DATOS SIMULADOS
+# =============================================================================
+def _mercado_simulado(g_pares=0.0, g_itx=0.0, k_gscpi=0.0, escala_itx=1.0, escala_pdd=1.0,
+                      semilla=7, fin="2020-12-31"):
+    """
+    Un mercado sintético con efectos conocidos: factores, cinco pares, ITX,
+    PDD y tres ADR chinos. `g_*` es la prima abril-junio diaria; `k_gscpi` la
+    sensibilidad mensual de ITX al cambio del GSCPI; las escalas multiplican
+    la volatilidad idiosincrática.
+    """
+    rng = np.random.default_rng(semilla)
+    dias = pd.bdate_range("2010-01-04", fin)
+    n = len(dias)
+    fac = pd.DataFrame(
+        {"Mkt-RF": rng.normal(3e-4, 0.010, n), "SMB": rng.normal(0, 0.004, n),
+         "HML": rng.normal(0, 0.004, n), "WML": rng.normal(0, 0.005, n), "RF": 5e-5},
+        index=dias,
+    )
+    ajd = pd.Series(dias.month.isin([4, 5, 6]).astype(float), index=dias)
+    meses = pd.PeriodIndex(dias, freq="M")
+    gscpi = pd.Series(rng.normal(0, 1, meses.nunique()).cumsum() * 0.3,
+                      index=pd.period_range(meses.min(), meses.max(), freq="M"))
+    dg = gscpi.diff().fillna(0.0)
+    dg_diario = pd.Series(dg.reindex(meses).to_numpy() / pd.Series(meses, index=dias).map(
+        pd.Series(meses).value_counts()).to_numpy(), index=dias)
+
+    def firma(escala, prima, sens=0.0):
+        eps = rng.normal(0, 0.012 * escala, n)
+        return fac["RF"] + fac["Mkt-RF"] + prima * ajd + sens * dg_diario + eps
+
+    ret = pd.DataFrame(index=dias)
+    for tk in cfg.PANEL_PEERS:
+        ret[tk] = firma(1.0, g_pares)
+    ret[cfg.PANEL_TARGET] = firma(escala_itx, g_itx, k_gscpi)
+    ret[cfg.PANEL_PDD] = firma(escala_pdd * 1.0, 0.0)
+    for tk in cfg.PANEL_CHINA_ADRS:
+        ret[tk] = firma(1.0, 0.0)
+    precios = 100 * (1 + ret).cumprod()
+    return ret, fac, precios, gscpi
+
+
+class TestPanel:
+
+    def test_el_parser_de_french_lee_la_tabla_diaria(self):
+        texto = ("This file was created using the 202609 Bloomberg database.\n\n"
+                 ",Mkt-RF,SMB,HML,RF\n"
+                 "19900702    ,0.99    ,0.06   ,-0.56    ,0.03\n"
+                 "19900703    ,-99.99  ,0.10   ,0.20     ,0.03\n"
+                 "\nCopyright 2026 Kenneth R. French\n")
+        out = ff.parse_french_csv(texto)
+        assert list(out.columns) == ["Mkt-RF", "SMB", "HML", "RF"]
+        assert list(out.index) == [pd.Timestamp("1990-07-02"), pd.Timestamp("1990-07-03")]
+        assert out.loc["1990-07-02", "HML"] == -0.56
+        assert np.isnan(out.loc["1990-07-03", "Mkt-RF"])
+
+    def test_la_regla_de_dias_sincronos_descarta_los_retornos_que_cruzan_un_festivo(self):
+        cal_factores = pd.DatetimeIndex(pd.bdate_range("2024-01-01", "2024-01-10"))
+        # el mercado local cierra el 4 de enero: el retorno del 5 abarca dos pasos del calendario
+        precios = pd.Series(100.0, index=cal_factores.delete(cal_factores.get_loc(pd.Timestamp("2024-01-04"))))
+        precios[:] = np.arange(len(precios)) + 100.0
+        r = panel.synchronous_returns(precios, cal_factores)
+        assert pd.Timestamp("2024-01-05") not in r.index
+        assert pd.Timestamp("2024-01-04") not in r.index
+        assert pd.Timestamp("2024-01-03") in r.index and pd.Timestamp("2024-01-08") in r.index
+
+    def test_a1_detecta_una_prima_de_abril_junio_en_los_pares(self):
+        ret, fac, _, _ = _mercado_simulado(g_pares=0.0015)
+        a = pt.study_a(ret, fac, cfg.PANEL_TARGET, cfg.PANEL_PEERS)
+        assert abs(a.loc["A1", "Estimate"] - 15) < 3 * a.loc["A1", "SE_HAC"]   # dentro de 3 errores estandar
+        assert a.loc["A1", "p_one_sided"] < 0.01
+
+    def test_a1_y_a2_no_detectan_nada_si_no_hay_efecto(self):
+        ret, fac, _, _ = _mercado_simulado()
+        a = pt.study_a(ret, fac, cfg.PANEL_TARGET, cfg.PANEL_PEERS)
+        assert (a["p_one_sided"] > 0.05).all()
+
+    def test_a2_detecta_una_prima_exclusiva_de_inditex(self):
+        ret, fac, _, _ = _mercado_simulado(g_itx=0.0020)
+        a = pt.study_a(ret, fac, cfg.PANEL_TARGET, cfg.PANEL_PEERS)
+        assert abs(a.loc["A2", "Estimate"] - 20) < 3 * a.loc["A2", "SE_HAC"]
+        assert a.loc["A2", "p_one_sided"] < 0.01
+        assert a.loc["A2", "MDE"] == pytest.approx(cfg.MDE_MULTIPLIER * a.loc["A2", "SE_HAC"])
+
+    def test_las_doce_ventanas_senalan_abril_junio_cuando_hay_prima(self):
+        ret, fac, _, _ = _mercado_simulado(g_itx=0.0025)
+        w = pt.study_a_windows(ret, fac, cfg.PANEL_TARGET, cfg.PANEL_PEERS)
+        assert len(w) == 12 and w["Is_Apr_Jun"].sum() == 1
+        assert w.loc["Apr-Jun", "Rank_Target_minus_peers"] == 1
+
+    def test_b1_recupera_la_sensibilidad_al_gscpi(self):
+        ret, fac, precios, gscpi = _mercado_simulado(k_gscpi=0.12)
+        b = pt.study_b(precios, fac, gscpi, cfg.PANEL_TARGET, cfg.PANEL_PEERS)
+        assert abs(b.loc["B1", "Estimate"] - 1200) < 3 * b.loc["B1", "SE_HAC"]   # 0.12 = 1200 pb
+        assert b.loc["B1", "p_one_sided"] < 0.01
+
+    def test_b1_es_nulo_sin_sensibilidad_y_su_rango_es_valido(self):
+        ret, fac, precios, gscpi = _mercado_simulado()
+        assert pt.study_b(precios, fac, gscpi, cfg.PANEL_TARGET, cfg.PANEL_PEERS).loc["B1", "p_one_sided"] > 0.05
+        firmas = pt.study_b_firms(precios, fac, gscpi, [cfg.PANEL_TARGET, *cfg.PANEL_PEERS], cfg.PANEL_TARGET)
+        assert len(firmas) == 6 and firmas["Rank_of_Estimate"].between(1, 6).all()
+        assert 1 / 6 <= firmas.attrs["target_rank_p"] <= 1.0
+
+    def test_un_mes_con_pocos_datos_se_descarta(self):
+        dias = pd.bdate_range("2020-01-01", "2020-04-30")
+        precios = pd.DataFrame({"X": np.arange(len(dias)) + 100.0}, index=dias)
+        precios.loc["2020-03-01":"2020-03-31", "X"] = np.nan
+        precios.loc["2020-03-02", "X"] = 150.0          # solo 1 dato en marzo
+        r = pt.monthly_returns(precios)
+        assert np.isnan(r.loc[pd.Period("2020-03", "M"), "X"])
+        assert np.isnan(r.loc[pd.Period("2020-04", "M"), "X"])   # el mes previo no es valido
+
+    def test_c2_detecta_que_inditex_es_mas_calmada_que_sus_pares(self):
+        ret, fac, _, _ = _mercado_simulado(escala_itx=0.7)
+        c, vols = pt.study_c(ret, fac, ret, fac, reps=400)
+        assert c.loc["C2", "CI_low"] - 0.05 < 0.7 < c.loc["C2", "CI_high"] + 0.05
+        assert c.loc["C2", "CI_high"] < 1.0
+        assert c.loc["C2", "Decision"] == "Calmer than its peer group"
+        assert set(vols.index.get_level_values(0)) == {"C1", "C2"}
+
+    def test_c1_dice_que_la_region_explica_la_brecha_si_pdd_es_como_sus_pares(self):
+        ret, fac, _, _ = _mercado_simulado(escala_pdd=1.1)
+        c, _ = pt.study_c(ret, fac, ret, fac, reps=400)
+        lo, hi = cfg.C1_EQUIVALENCE_BAND
+        assert lo < c.loc["C1", "CI_low"] and c.loc["C1", "CI_high"] < hi
+        assert c.loc["C1", "Decision"] == "Region explains the gap"
+
+    def test_c1_distingue_una_volatilidad_especifica_de_pdd(self):
+        ret, fac, _, _ = _mercado_simulado(escala_pdd=2.2)
+        c, _ = pt.study_c(ret, fac, ret, fac, reps=400)
+        assert c.loc["C1", "Decision"] == "Temu's owner is specifically more volatile"
+
+    def test_el_bootstrap_de_c_es_reproducible(self):
+        ret, fac, _, _ = _mercado_simulado(escala_itx=0.8)
+        a, _ = pt.study_c(ret, fac, ret, fac, reps=200)
+        b, _ = pt.study_c(ret, fac, ret, fac, reps=200)
+        pd.testing.assert_frame_equal(a, b)
+
+    def test_holm_y_la_regla_de_confirmacion_por_eras(self):
+        filas = {i: pd.Series({"Test": i, "Estimate": e, "p_one_sided": p, "MDE": 1.0})
+                 for i, e, p in (("A1", 12.0, 0.001), ("A2", 5.0, 0.2), ("B1", -3.0, 0.9))}
+        fam = pt.holm_family(filas)
+        assert (fam["p_Holm"] >= fam["p_one_sided"] - 1e-12).all()
+        v = pt.confirm(fam, {"A1": 4.0, "A2": 1.0, "B1": 1.0}, {"A1": 9.0, "A2": 2.0, "B1": -1.0})
+        assert v.loc["A1", "Verdict"] == "CONFIRMED"
+        assert "right direction" in v.loc["A2", "Verdict"]
+        assert "wrong direction" in v.loc["B1", "Verdict"]
+        # el mismo A1 con signo distinto en una era ya no se confirma
+        v2 = pt.confirm(fam, {"A1": -4.0, "A2": 1.0, "B1": 1.0}, {"A1": 9.0, "A2": 2.0, "B1": -1.0})
+        assert v2.loc["A1", "Verdict"].startswith("NOT CONFIRMED")
+
+    def test_las_eras_no_se_solapan(self):
+        (s1, e1), (s2, e2) = pt.eras()
+        assert s1 == cfg.PANEL_START and s2 == cfg.ERA_SPLIT
+        assert pd.Timestamp(e1) < pd.Timestamp(s2)
+        assert e2 == cfg.PANEL_END
+
+    def test_el_pipeline_completo_funciona_de_extremo_a_extremo(self, tmp_path):
+        """Escribe un panel simulado a disco, con el formato real, y ejecuta run_panel."""
+        ret, fac, precios, gscpi = _mercado_simulado(g_itx=0.0020, k_gscpi=0.12, fin="2026-09-30")
+        ancho = precios.copy()
+        # tres pares con historia mas corta, como ZAL / BABA / JD en la realidad
+        ancho.loc[:"2013-12-31", "ZAL.DE"] = np.nan
+        tidy = (ancho.stack().rename("Adj_Close").rename_axis(["Date", "Ticker"]).reset_index())
+        tidy["Volume"] = 1.0
+        tidy.to_csv(tmp_path / panel.PRICES_CSV, index=False)
+        # el mismo calendario de factores para las dos regiones, en porcentaje como los publica French
+        fr = (fac * 100.0)
+        fr["WML"] = fr["WML"]
+        for region in ("Europe", "North_America"):
+            fr.to_csv(tmp_path / f"ff_{region}_daily.csv", index_label="Date")
+        gscpi.rename("GSCPI").rename_axis("Date").reset_index().assign(
+            Date=lambda d: d["Date"].dt.to_timestamp("M")).to_csv(
+            tmp_path / "gscpi_monthly.csv", index=False)
+        tablas = tmp_path / "tables"
+        out = pt.run_panel(tmp_path, tablas, reps=100)
+        assert list(out["verdicts"].index) == ["A1", "A2", "B1"]
+        assert out["verdicts"].loc["A2", "Verdict"] == "CONFIRMED"
+        assert out["verdicts"].loc["B1", "Verdict"] == "CONFIRMED"
+        assert out["verdicts"].loc["A1", "Verdict"].startswith("NOT CONFIRMED")
+        assert set(out["c"].index) == {"C1", "C2"}
+        for nombre in ("verdicts", "by_era", "c", "a_windows", "b_firms", "coverage"):
+            assert (tablas / f"panel_{nombre}.md").exists()
+
+    def test_el_universo_cumple_lo_fijado_en_el_preregistro(self):
+        texto = (PROJECT_DIR / "PREREGISTRATION_PANEL.md").read_text(encoding="utf-8")
+        for tk in panel.panel_tickers():
+            assert tk in texto, f"{tk} no aparece en PREREGISTRATION_PANEL.md"
+        for marca in ("A1", "A2", "B1", "C1", "C2", "Holm", "v3-preregistered",
+                      cfg.PANEL_START, cfg.PANEL_END, cfg.ERA_SPLIT):
+            assert marca in texto
+        assert cfg.PANEL_TARGET not in cfg.PANEL_PEERS
+        assert set(cfg.PANEL_REGION) == set(panel.panel_tickers())
 
 
 # =============================================================================

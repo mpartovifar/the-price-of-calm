@@ -33,7 +33,7 @@ FRONT = """---
 title: "The Price of Calm"
 subtitle: "Supply-chain proximity, seasonality and risk in listed fashion retail. A pre-registered test of a business narrative."
 author: "Michael Arman Partovifar"
-date: "Working paper. Built from the repository on {today}."
+date: "Preprint, not peer reviewed. Working paper built from the repository on {today}."
 ---
 
 """

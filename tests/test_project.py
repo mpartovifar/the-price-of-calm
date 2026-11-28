@@ -875,9 +875,9 @@ class TestConclusionesDelReadme:
     """Cada README termina con las conclusiones del autor, el enlace a la tesis completa y la licencia."""
 
     @pytest.mark.parametrize("doc,titulo,central,licencia", [
-        ("README.md", "## Conclusions", "Inditex is demonstrably calmer, but whether near-shoring makes it calmer remains an open empirical question", "MIT licence"),
-        ("README.es.md", "## Conclusiones", "Inditex es demostrablemente más estable, pero si el near-shoring la hace más estable sigue siendo una cuestión empírica abierta", "Licencia MIT"),
-        ("README.de.md", "## Schlussfolgerungen", "Inditex ist nachweislich ruhiger, ob Near-Shoring es ruhiger macht, bleibt jedoch eine offene empirische Frage", "MIT-Lizenz"),
+        ("README.md", "## Conclusions", "Inditex is demonstrably calmer, but whether near-shoring makes it calmer remains an open empirical question", "PolyForm Noncommercial licence"),
+        ("README.es.md", "## Conclusiones", "Inditex es demostrablemente más estable, pero si el near-shoring la hace más estable sigue siendo una cuestión empírica abierta", "Licencia PolyForm Noncommercial"),
+        ("README.de.md", "## Schlussfolgerungen", "Inditex ist nachweislich ruhiger, ob Near-Shoring es ruhiger macht, bleibt jedoch eine offene empirische Frage", "PolyForm-Noncommercial-Lizenz"),
     ])
     def test_la_seccion_de_conclusiones_es_la_ultima_y_enlaza_la_tesis(self, doc, titulo, central, licencia):
         texto = (PROJECT_DIR / doc).read_text(encoding="utf-8")
@@ -891,6 +891,35 @@ class TestConclusionesDelReadme:
     def test_el_capitulo_8_de_la_tesis_lleva_la_misma_conclusion_central(self):
         texto = " ".join((PROJECT_DIR / "thesis" / "08_conclusion.md").read_text(encoding="utf-8").split())
         assert "Inditex is demonstrably calmer, but whether near-shoring makes it calmer remains an open empirical question" in texto
+
+
+class TestLicencias:
+    """El codigo es no comercial, los documentos CC BY-NC, y se dice como pedir uso comercial."""
+
+    def test_la_licencia_del_codigo_es_polyform_noncommercial_con_aviso_requerido(self):
+        texto = (PROJECT_DIR / "LICENSE").read_text(encoding="utf-8")
+        assert texto.startswith("Required Notice: Copyright (c) 2026 Michael Arman Partovifar")
+        assert "PolyForm Noncommercial License 1.0.0" in texto
+        assert "MIT License" not in texto
+
+    def test_los_documentos_son_cc_by_nc_y_los_datos_son_de_terceros(self):
+        docs = (PROJECT_DIR / "LICENSE-DOCS.md").read_text(encoding="utf-8")
+        assert "CC BY-NC 4.0" in docs and "by-nc/4.0" in docs and "COMMERCIAL.md" in docs
+        assert "PolyForm Noncommercial" in docs
+        datos = (PROJECT_DIR / "DATA_NOTICE.md").read_text(encoding="utf-8")
+        assert "Yahoo" in datos and "not legal advice" in datos
+
+    def test_commercial_md_dice_como_pedir_permiso_y_permite_evaluar(self):
+        texto = " ".join((PROJECT_DIR / "COMMERCIAL.md").read_text(encoding="utf-8").split())
+        assert "contact the author first" in texto and "github.com/mpartovifar" in texto
+        assert "Evaluating the work for hiring" in texto
+
+    @pytest.mark.parametrize("readme", ["README.md", "README.es.md", "README.de.md"])
+    def test_cada_readme_enlaza_las_licencias_y_el_uso_comercial(self, readme):
+        texto = (PROJECT_DIR / readme).read_text(encoding="utf-8")
+        for destino in ("LICENSE)", "LICENSE-DOCS.md", "COMMERCIAL.md", "DATA_NOTICE.md"):
+            assert destino in texto, f"{readme} no enlaza {destino}"
+        assert "MIT" not in texto.split("Conclusions" if readme == "README.md" else ("Conclusiones" if readme == "README.es.md" else "Schlussfolgerungen"))[-1]
 
 
 class TestIndiceDelReadme:

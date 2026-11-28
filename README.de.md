@@ -73,7 +73,7 @@ Jede Datei und jeder Ordner ist von hier erreichbar (Daten, Berichte und Thesis-
 | [`.changelog.cjs`](.changelog.cjs) | Einstellungen des Changelog-Generators |
 | [`.changelog-package.json`](.changelog-package.json) | Paketdatei des Changelog-Generators |
 | [`.gitignore`](.gitignore) | Von git ausgenommene Dateien |
-| [`LICENSE`](LICENSE), [`LICENSE-DOCS.md`](LICENSE-DOCS.md), [`DATA_NOTICE.md`](DATA_NOTICE.md) | MIT für Code, CC BY 4.0 für Dokumente, Hinweis zu Drittdaten |
+| [`LICENSE`](LICENSE), [`LICENSE-DOCS.md`](LICENSE-DOCS.md), [`DATA_NOTICE.md`](DATA_NOTICE.md) | PolyForm Noncommercial für Code, CC BY-NC 4.0 für Dokumente, Hinweis zu Drittdaten; [`COMMERCIAL.md`](COMMERCIAL.md): wie man kommerzielle Nutzung anfragt |
 | **Module in `src/utils/`** | [`__init__.py`](src/utils/__init__.py); [`config`](src/utils/config.py) Parameter, Pfade, Palette; [`audit`](src/utils/audit.py) Formprotokoll und NaN-Prüfungen; [`ingestion`](src/utils/ingestion.py) Download, Cache, Kalenderabgleich; [`features`](src/utils/features.py) Renditen, Basis 100, Ereignismaske; [`analysis`](src/utils/analysis.py) Tabellen und Tests zu H1, H2 und H3; [`robustness`](src/utils/robustness.py) Placebo-Fenster, je Saison, Intervalle; [`inference`](src/utils/inference.py) HAC-Fehler, Kalenderkontrollen, Holm; [`peers`](src/utils/peers.py) H&M als Kontrolle desselben Modells; [`external`](src/utils/external.py) INE-Hochzeiten und Bekleidungsumsätze; [`holdout`](src/utils/holdout.py) vorregistrierter Out-of-Sample-Test; [`factors`](src/utils/factors.py) Fama-French-Faktoren und Lieferkettenindex; [`panel`](src/utils/panel.py) Panelkurse und -renditen; [`panel_tests`](src/utils/panel_tests.py) Panelstudien A, B und C; [`sourcing`](src/utils/sourcing.py) Prüfung des Beschaffungsprotokolls; [`i18n`](src/utils/i18n.py) Dashboard-Texte in vier Sprachen; [`viz`](src/utils/viz.py) die vier 300-DPI-Diagramme |
 
 ## Reproduzieren
@@ -122,4 +122,4 @@ Die zentrale Schlussfolgerung lautet daher: Inditex ist nachweislich ruhiger, ob
 
 Der vollständige aktuelle Stand der Thesis steht in [`thesis/The_Price_of_Calm_thesis.pdf`](thesis/The_Price_of_Calm_thesis.pdf) (englisch, neu erzeugt mit `make thesis-pdf`); die offene Arbeit steht in [`KANBAN.md`](KANBAN.md).
 
-MIT-Lizenz für den Code ([`LICENSE`](LICENSE)), CC BY 4.0 für Dokumente, Folien und Abbildungen ([`LICENSE-DOCS.md`](LICENSE-DOCS.md)), Drittdaten unter den Bedingungen ihrer Anbieter ([`DATA_NOTICE.md`](DATA_NOTICE.md)) · Autor: Michael Arman Partovifar
+PolyForm-Noncommercial-Lizenz für den Code ([`LICENSE`](LICENSE)), CC BY-NC 4.0 für Dokumente, Folien und Abbildungen ([`LICENSE-DOCS.md`](LICENSE-DOCS.md)); kommerzielle Nutzung braucht die Erlaubnis des Autors ([`COMMERCIAL.md`](COMMERCIAL.md)); Drittdaten bleiben unter den Bedingungen ihrer Anbieter ([`DATA_NOTICE.md`](DATA_NOTICE.md)) · Autor: Michael Arman Partovifar

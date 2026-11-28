@@ -1,0 +1,13 @@
+{
+  "title": "The Price of Calm: supply-chain proximity, seasonality and risk in listed fashion retail",
+  "upload_type": "software",
+  "description": "A pre-registered, reproducible test of whether near-shoring (Inditex) pays off in returns or in calm, against cross-border ultra-fast fashion (Temu's owner, PDD). Working draft of an ongoing project: Inditex is demonstrably calmer, but whether near-shoring makes it calmer remains an open empirical question. Includes the analysis code, frozen data, pre-registrations, a thesis manuscript (PDF), slide decks and a dashboard. Third-party data stays under its providers' terms (see DATA_NOTICE.md).",
+  "creators": [
+    {"name": "Partovifar, Michael Arman"}
+  ],
+  "keywords": ["pre-registration", "near-shoring", "equity risk", "fashion retail", "reproducible research"],
+  "license": "mit",
+  "access_right": "open",
+  "version": "0.1.0-working-draft",
+  "language": "eng"
+}

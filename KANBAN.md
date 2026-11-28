@@ -12,6 +12,11 @@ An ongoing project; updated 2026-11-28. Move a card when its state changes, and 
 
 ## Next
 
+- [ ] **Archive on Zenodo** (free, permanent DOI): after pushing, connect the GitHub repository at
+  zenodo.org, turn it on, and publish a GitHub release from the tag `v0.1.0-working-draft`. The metadata
+  is in [`.zenodo.json`](.zenodo.json). Add the DOI to `CITATION.cff` and the READMEs afterwards.
+- [ ] **Post the thesis PDF on SSRN or OSF Preprints** (no endorsement needed) once an outside reader has seen it.
+
 - [ ] **Check the draft sample list** ([`SAMPLE_LIST_DRAFT.md`](thesis/proposal/SAMPLE_LIST_DRAFT.md)):
   verify the tickers, add near-shored firms, freeze it.
 - [ ] **Sourcing evidence for the new firms** in [`src/data/sourcing/`](src/data/sourcing/README.md),
@@ -25,6 +30,7 @@ An ongoing project; updated 2026-11-28. Move a card when its state changes, and 
 ## Later
 
 - [ ] Run the v4 cross-section and report it whatever the result.
+- [ ] Consider arXiv (q-fin or econ.GN) after the cross-section is run and an outside reader has seen it; a first-time submitter needs an endorsement.
 - [ ] Test the 2027 season in July 2027 and the 2028 season in July 2028.
 - [ ] Obtain the five unread papers (library or authors) and read them in full.
 - [ ] Finish the reference check ([`thesis/references.md`](thesis/references.md)): four entries are manual.

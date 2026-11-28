@@ -1,5 +1,11 @@
 ## [2.0.0-unreleased](https://github.com/mpartovifar/the-price-of-calm/compare/v0.1.0-working-draft...v2.0.0-unreleased) (2026-11-28)
 
+### Documentation
+
+* add two figures and page numbers to the thesis PDF ([3f699bf](https://github.com/mpartovifar/the-price-of-calm/commit/3f699bf861db7c6d0878a44aba2d14f39d1749f2))
+* regenerate CHANGELOG.md with the Zenodo preparation ([f820247](https://github.com/mpartovifar/the-price-of-calm/commit/f820247567cacc40405c972a8937004a3ee5ae45))
+* scope the literature review to sources that were read ([05f03d9](https://github.com/mpartovifar/the-price-of-calm/commit/05f03d9bab4776e46ed06d1c20f1736e224c7ab7))
+
 ## [0.1.0-working-draft](https://github.com/mpartovifar/the-price-of-calm/compare/79cd49b9f112869febef49a86dd03b1dc0e610b9...v0.1.0-working-draft) (2026-11-28)
 
 ### Features

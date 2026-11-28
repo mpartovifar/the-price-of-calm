@@ -13,7 +13,7 @@ An ongoing project; updated 2026-11-28. Move a card when its state changes, and 
 ## Next
 
 - [ ] **Archive on Zenodo** (free, permanent DOI): after pushing, connect the GitHub repository at
-  zenodo.org, turn it on, and publish a GitHub release from the tag `v0.1.0-working-draft`. The metadata
+  zenodo.org, turn it on, and publish a GitHub release from the tag `v0.2.0-preprint`. The metadata
   is in [`.zenodo.json`](.zenodo.json). Add the DOI to `CITATION.cff` and the READMEs afterwards.
 - [ ] **Post the thesis PDF on SSRN or OSF Preprints** (no endorsement needed) once an outside reader has seen it.
 

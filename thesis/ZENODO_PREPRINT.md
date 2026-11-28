@@ -10,7 +10,7 @@ undone: the DOI and the file stay public, so read the whole record in the previe
 | Record | Made by | What it holds | Why |
 |---|---|---|---|
 | **1. Preprint** | You, by hand (this sheet) | `The_Price_of_Calm_thesis.pdf` only | Search engines and Google Scholar treat a record typed as a publication with a PDF, title and abstract as a paper. A record typed as software is not read as one. |
-| **2. Code archive** | The GitHub release (`v0.1.0-working-draft`) | Code, frozen data, pre-registrations | Lets people cite and reproduce the code; links back to the paper. |
+| **2. Code archive** | The GitHub release (`v0.2.0-preprint`) | Code, frozen data, pre-registrations | Lets people cite and reproduce the code; links back to the paper. |
 
 Publish the preprint first, then cite its DOI in the code record and the other way round.
 

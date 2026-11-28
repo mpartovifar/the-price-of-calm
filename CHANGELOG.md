@@ -1,4 +1,6 @@
-## 2.0.0-unreleased (2026-11-28)
+## [2.0.0-unreleased](https://github.com/mpartovifar/the-price-of-calm/compare/v0.1.0-working-draft...v2.0.0-unreleased) (2026-11-28)
+
+## [0.1.0-working-draft](https://github.com/mpartovifar/the-price-of-calm/compare/79cd49b9f112869febef49a86dd03b1dc0e610b9...v0.1.0-working-draft) (2026-11-28)
 
 ### Features
 
@@ -38,6 +40,7 @@
 ### Tests
 
 * check the citation file ([6ca63e9](https://github.com/mpartovifar/the-price-of-calm/commit/6ca63e9664be51e8bae6ea4bb9853d9e0c51ee95))
+* check the Zenodo metadata against the citation file ([3ec9484](https://github.com/mpartovifar/the-price-of-calm/commit/3ec948437dece78c4cfb0b471241548347c5daf3))
 * cover the dashboard's v2 tab and the corrected H3 card ([f2b6339](https://github.com/mpartovifar/the-price-of-calm/commit/f2b633920cfa7a30bd04bfd31a04397317cd5a7d))
 * cover the four dashboard languages and the adopted conclusion ([67f6f71](https://github.com/mpartovifar/the-price-of-calm/commit/67f6f717695d70999efa0ba4ee3299c7b2145c67))
 * cover the licences and the commercial-use notice ([33578f2](https://github.com/mpartovifar/the-price-of-calm/commit/33578f2a91fb96404108bcebb41614aca779f8db))
@@ -92,6 +95,7 @@
 * pre-register the extension to the 2027 and 2028 seasons ([c0c0b20](https://github.com/mpartovifar/the-price-of-calm/commit/c0c0b208239233d91543bb4d33451532eb91fefb))
 * pre-register the out-of-sample test ([129857d](https://github.com/mpartovifar/the-price-of-calm/commit/129857d67401d007773512150c0fc3cc8cb182b4))
 * pre-register the panel study design ([8c7d102](https://github.com/mpartovifar/the-price-of-calm/commit/8c7d1025f58aaf01dc3c8fb8fc408a6577f7022f))
+* prepare the Zenodo archive metadata and the publishing steps ([ef58fbe](https://github.com/mpartovifar/the-price-of-calm/commit/ef58fbe39bf1e4509f73bce42a76db42c1472450))
 * record the ASOS sourcing dispute as a deviation note ([7a65b1b](https://github.com/mpartovifar/the-price-of-calm/commit/7a65b1b0405ee889782695e1e1ffd9ea3fb5b905))
 * record the author's review of the sourcing log ([9b97e17](https://github.com/mpartovifar/the-price-of-calm/commit/9b97e1730e1512c6744dc8695a05d03e39bde177))
 * record the holdout results ([8da37e4](https://github.com/mpartovifar/the-price-of-calm/commit/8da37e4aad239a443b7b2aa7511e08432c9356f9))
@@ -109,6 +113,7 @@
 * regenerate CHANGELOG.md with the kanban, sample list and thesis PDF ([c177d42](https://github.com/mpartovifar/the-price-of-calm/commit/c177d4208f88aced89c3669bfe64e9906c2fad8e))
 * regenerate CHANGELOG.md with the languages and conclusion commits ([c34ccc0](https://github.com/mpartovifar/the-price-of-calm/commit/c34ccc0d82e1b72fadc083d7ffd8f0782dad4399))
 * regenerate CHANGELOG.md with the licence commit ([12e312e](https://github.com/mpartovifar/the-price-of-calm/commit/12e312e4e61f5bb7f60f98742e4e9f15b69fd25c))
+* regenerate CHANGELOG.md with the licence commits ([e6df531](https://github.com/mpartovifar/the-price-of-calm/commit/e6df531c873ed9d448527086b5fbe646f2c84260))
 * regenerate CHANGELOG.md with the licence switch ([920a4cc](https://github.com/mpartovifar/the-price-of-calm/commit/920a4cc927ba4a2a114908b5f647375abdd842ac))
 * regenerate CHANGELOG.md with the literature, cleanup and v4 draft commits ([f5dca8b](https://github.com/mpartovifar/the-price-of-calm/commit/f5dca8b47956f694fc5ec110f17cbd5503ef61ae))
 * regenerate CHANGELOG.md with the panel study and thesis commits ([d283ec2](https://github.com/mpartovifar/the-price-of-calm/commit/d283ec28d922d23627f07a025bae850e60b7c62b))

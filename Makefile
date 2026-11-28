@@ -47,7 +47,8 @@ lint:  ## Lint with ruff
 deck:  ## Build the decks and infographics in English, Spanish and German
 	MPLBACKEND=Agg $(PY) presentation/build.py
 
-thesis-pdf:  ## Build the thesis manuscript as one PDF (needs LibreOffice)
+thesis-pdf:  ## Build the thesis manuscript as one PDF (needs LibreOffice and pdftotext)
+	MPLBACKEND=Agg $(PY) thesis/make_figures.py
 	$(PY) thesis/build_pdf.py
 
 checksums:  ## Re-record SHA-256 sums of the raw, holdout and panel CSVs

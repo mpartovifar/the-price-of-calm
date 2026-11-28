@@ -41,6 +41,8 @@ before 2020, so exposure is identified almost entirely in 2021-2026. The finding
 Idiosyncratic volatility (%, annualised): PDD 63.0, BABA 42.0, JD 45.2, VIPS 51.6;
 Inditex 20.4, H&M 27.9, Next 25.9, Associated British Foods 23.6, Zalando 37.6, ASOS 52.9.
 
+![Idiosyncratic volatility by firm, in the two peer groups of Study C.](figures/fig_volatility_by_firm.png)
+
 **C1 is the expectation I got wrong.** I expected the interval to fall inside [0.75,
 1.33], so that region would explain the gap. Temu's owner is instead about 36% more
 volatile than its Chinese e-commerce peers; the interval crosses the band's upper edge,
@@ -56,6 +58,8 @@ Temu's owner and Inditex (total 2.80x) splits as:
 | Inditex-specific (vs European peers) | 1.63x | **47.6%** |
 | PDD-specific (vs Chinese e-commerce ADRs) | 1.33x | 27.5% |
 | Region or sector (Chinese ADRs vs European peers) | 1.29x | 24.9% |
+
+![Split of the Zara-Temu volatility gap into Inditex-specific, PDD-specific and region or sector parts.](figures/fig_gap_decomposition.png)
 
 It is descriptive, has no standard errors, uses a single common sample, and is not part
 of the registered family (`PREREGISTRATION_PANEL.md`, section 14).

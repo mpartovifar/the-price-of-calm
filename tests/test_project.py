@@ -875,9 +875,9 @@ class TestConclusionesDelReadme:
     """Cada README termina con las conclusiones del autor, el enlace a la tesis completa y la licencia."""
 
     @pytest.mark.parametrize("doc,titulo,central,licencia", [
-        ("README.md", "## Conclusions", "Inditex is demonstrably calmer, but whether near-shoring makes it calmer remains an open empirical question", "PolyForm Noncommercial licence"),
-        ("README.es.md", "## Conclusiones", "Inditex es demostrablemente más estable, pero si el near-shoring la hace más estable sigue siendo una cuestión empírica abierta", "Licencia PolyForm Noncommercial"),
-        ("README.de.md", "## Schlussfolgerungen", "Inditex ist nachweislich ruhiger, ob Near-Shoring es ruhiger macht, bleibt jedoch eine offene empirische Frage", "PolyForm-Noncommercial-Lizenz"),
+        ("README.md", "## Conclusions", "Inditex is demonstrably calmer, but whether near-shoring makes it calmer remains an open empirical question", "MIT licence"),
+        ("README.es.md", "## Conclusiones", "Inditex es demostrablemente más estable, pero si el near-shoring la hace más estable sigue siendo una cuestión empírica abierta", "Licencia MIT"),
+        ("README.de.md", "## Schlussfolgerungen", "Inditex ist nachweislich ruhiger, ob Near-Shoring es ruhiger macht, bleibt jedoch eine offene empirische Frage", "MIT-Lizenz"),
     ])
     def test_la_seccion_de_conclusiones_es_la_ultima_y_enlaza_la_tesis(self, doc, titulo, central, licencia):
         texto = (PROJECT_DIR / doc).read_text(encoding="utf-8")
@@ -894,39 +894,43 @@ class TestConclusionesDelReadme:
 
 
 class TestLicencias:
-    """El codigo es no comercial, los documentos CC BY-NC, y se dice como pedir uso comercial."""
+    """Codigo MIT, documentos CC BY 4.0, credito visible dentro de los ficheros que viajan."""
 
-    def test_la_licencia_del_codigo_es_polyform_noncommercial_con_aviso_requerido(self):
+    def test_la_licencia_del_codigo_es_mit_a_nombre_del_autor(self):
         texto = (PROJECT_DIR / "LICENSE").read_text(encoding="utf-8")
-        assert texto.startswith("Required Notice: Copyright (c) 2026 Michael Arman Partovifar")
-        assert "PolyForm Noncommercial License 1.0.0" in texto
-        assert "MIT License" not in texto
+        assert texto.startswith("MIT License")
+        assert "Copyright (c) 2026 Michael Arman Partovifar" in texto
+        assert "PolyForm" not in texto
 
-    def test_los_documentos_son_cc_by_nc_y_los_datos_son_de_terceros(self):
+    def test_los_documentos_son_cc_by_y_los_datos_son_de_terceros(self):
         docs = (PROJECT_DIR / "LICENSE-DOCS.md").read_text(encoding="utf-8")
-        assert "CC BY-NC 4.0" in docs and "by-nc/4.0" in docs and "COMMERCIAL.md" in docs
-        assert "PolyForm Noncommercial" in docs
+        assert "CC BY 4.0" in docs and "licenses/by/4.0" in docs and "NonCommercial" not in docs
         datos = (PROJECT_DIR / "DATA_NOTICE.md").read_text(encoding="utf-8")
         assert "Yahoo" in datos and "not legal advice" in datos
 
-    def test_commercial_md_dice_como_pedir_permiso_y_permite_evaluar(self):
-        texto = " ".join((PROJECT_DIR / "COMMERCIAL.md").read_text(encoding="utf-8").split())
-        assert "contact the author first" in texto and "github.com/mpartovifar" in texto
-        assert "Evaluating the work for hiring" in texto
+    def test_contact_md_pide_credito_y_contacto_sin_imponerlo(self):
+        texto = " ".join((PROJECT_DIR / "CONTACT.md").read_text(encoding="utf-8").split())
+        assert "credit" in texto and "github.com/mpartovifar" in texto
+        assert "This is a request, not a condition" in texto
 
     def test_el_fichero_de_citacion_nombra_al_autor_y_la_licencia(self):
         texto = (PROJECT_DIR / "CITATION.cff").read_text(encoding="utf-8")
-        assert "cff-version: 1.2.0" in texto
+        assert "cff-version: 1.2.0" in texto and "license: MIT" in texto
         assert 'given-names: "Michael Arman"' in texto and 'family-names: "Partovifar"' in texto
-        assert "license: PolyForm-Noncommercial-1.0.0" in texto
         assert "https://github.com/mpartovifar/the-price-of-calm" in texto
 
+    def test_la_linea_de_credito_viaja_en_la_infografia_la_presentacion_y_el_pdf(self):
+        presentacion = (PROJECT_DIR / "presentation" / "build.py").read_text(encoding="utf-8")
+        assert "CC BY 4.0" in presentacion and presentacion.count("CREDIT") >= 3
+        pdf = (PROJECT_DIR / "thesis" / "build_pdf.py").read_text(encoding="utf-8")
+        assert "Licensed under CC BY 4.0" in pdf and "Michael Arman Partovifar" in pdf
+
     @pytest.mark.parametrize("readme", ["README.md", "README.es.md", "README.de.md"])
-    def test_cada_readme_enlaza_las_licencias_y_el_uso_comercial(self, readme):
+    def test_cada_readme_enlaza_las_licencias_y_el_contacto(self, readme):
         texto = (PROJECT_DIR / readme).read_text(encoding="utf-8")
-        for destino in ("LICENSE)", "LICENSE-DOCS.md", "COMMERCIAL.md", "DATA_NOTICE.md"):
+        for destino in ("LICENSE)", "LICENSE-DOCS.md", "CONTACT.md", "DATA_NOTICE.md", "CITATION.cff"):
             assert destino in texto, f"{readme} no enlaza {destino}"
-        assert "MIT" not in texto.split("Conclusions" if readme == "README.md" else ("Conclusiones" if readme == "README.es.md" else "Schlussfolgerungen"))[-1]
+        assert "PolyForm" not in texto and "COMMERCIAL" not in texto
 
 
 class TestIndiceDelReadme:

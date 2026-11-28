@@ -73,7 +73,7 @@ Cada archivo y carpeta es accesible desde aquí (datos, informes y capítulos de
 | [`.changelog.cjs`](.changelog.cjs) | Ajustes del generador del changelog |
 | [`.changelog-package.json`](.changelog-package.json) | Archivo de paquete del generador del changelog |
 | [`.gitignore`](.gitignore) | Archivos fuera de git |
-| [`LICENSE`](LICENSE) | Licencia MIT |
+| [`LICENSE`](LICENSE), [`LICENSE-DOCS.md`](LICENSE-DOCS.md), [`DATA_NOTICE.md`](DATA_NOTICE.md) | MIT para el código, CC BY 4.0 para documentos, aviso sobre datos de terceros |
 | **Módulos de `src/utils/`** | [`__init__.py`](src/utils/__init__.py); [`config`](src/utils/config.py) parámetros, rutas, paleta; [`audit`](src/utils/audit.py) registro de formas y control de NaN; [`ingestion`](src/utils/ingestion.py) descarga, caché, alineación de calendarios; [`features`](src/utils/features.py) rendimientos, base 100, máscara de eventos; [`analysis`](src/utils/analysis.py) tablas y contrastes de H1, H2 y H3; [`robustness`](src/utils/robustness.py) ventanas placebo, por temporada, intervalos; [`inference`](src/utils/inference.py) errores HAC, controles de calendario, Holm; [`peers`](src/utils/peers.py) H&M como control del mismo modelo; [`external`](src/utils/external.py) bodas y ventas de ropa del INE; [`holdout`](src/utils/holdout.py) contraste preregistrado fuera de muestra; [`factors`](src/utils/factors.py) factores Fama-French e índice de cadenas de suministro; [`panel`](src/utils/panel.py) precios y rendimientos del panel; [`panel_tests`](src/utils/panel_tests.py) estudios de panel A, B y C; [`sourcing`](src/utils/sourcing.py) validador del registro de aprovisionamiento; [`i18n`](src/utils/i18n.py) textos del panel en cuatro idiomas; [`viz`](src/utils/viz.py) los cuatro gráficos a 300 DPI |
 
 ## Reproducir
@@ -122,4 +122,4 @@ La conclusión central es, por tanto, que Inditex es demostrablemente más estab
 
 El estado completo actual de la tesis está en [`thesis/The_Price_of_Calm_thesis.pdf`](thesis/The_Price_of_Calm_thesis.pdf) (en inglés, se regenera con `make thesis-pdf`); el trabajo abierto está en [`KANBAN.md`](KANBAN.md).
 
-Licencia MIT · Autor: Michael Arman Partovifar
+Licencia MIT para el código ([`LICENSE`](LICENSE)), CC BY 4.0 para documentos, presentaciones y figuras ([`LICENSE-DOCS.md`](LICENSE-DOCS.md)), datos de terceros bajo los términos de sus proveedores ([`DATA_NOTICE.md`](DATA_NOTICE.md)) · Autor: Michael Arman Partovifar

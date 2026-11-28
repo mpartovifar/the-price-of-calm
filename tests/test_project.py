@@ -630,9 +630,9 @@ class TestApp:
     def test_las_cifras_clave_coinciden_con_el_readme_y_las_tablas(self, app_module):
         at = self._correr(app_module)
         valores = {m.label: m.value for m in at.metric}
-        assert valores["Temu's owner vs Inditex, volatility"] == "3.0x"
+        assert valores["Volatility, Temu's owner vs Inditex"] == "3.0x"
         assert valores["Same ratio on unseen data"] == "1.5x"
-        assert valores["Inditex vs European peers, idiosyncratic risk"] == "39% lower"
+        assert valores["Idiosyncratic risk, Inditex vs peers"] == "39% lower"
         assert valores["Smallest seasonal edge detectable against the IBEX"] == "10.5% per season"
 
     def test_dice_que_es_un_proyecto_en_curso_y_no_promete_causalidad(self, app_module):
@@ -669,6 +669,42 @@ class TestApp:
         assert "Near-shoring compresses" not in texto
         assert "Inditex has a thinner downside tail" in texto
 
+    @pytest.mark.parametrize("idioma,pestana,cifra", [
+        ("es", "La respuesta", "39% menos"), ("de", "Die Antwort", "39% niedriger"), ("nl", "Het antwoord", "39% lager"),
+    ])
+    def test_el_boton_de_idioma_traduce_la_app_sin_cambiar_las_cifras(self, app_module, idioma, pestana, cifra):
+        at = self._correr(app_module)
+        at.radio[0].set_value(idioma)
+        at.run()
+        assert not at.exception, [e.value for e in at.exception]
+        assert at.tabs[0].label == pestana
+        valores = [m.value for m in at.metric]
+        assert valores[:3] == ["3.0x", "1.5x", cifra]
+        assert len(at.tabs) == 5
+
+    def test_los_cuatro_idiomas_estan_completos(self):
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location("i18n_mod", SRC_DIR / "utils" / "i18n.py")
+        modulo = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(modulo)
+        assert list(modulo.LANGUAGES) == ["en", "es", "de", "nl"]
+        for clave, entrada in modulo.TEXT.items():
+            assert len(entrada) == 4 and all(t.strip() for t in entrada), clave
+            # los marcadores {x} y las barras | deben coincidir en los cuatro idiomas
+            marcas = {tuple(sorted(re.findall(r"\{(\w+)\}", t))) for t in entrada}
+            assert len(marcas) == 1, clave
+            assert len({t.count("|") for t in entrada}) == 1, clave
+            assert len({t.count("\n") for t in entrada}) == 1, clave
+
+    def test_el_idioma_desconocido_cae_en_ingles(self):
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location("i18n_mod2", SRC_DIR / "utils" / "i18n.py")
+        modulo = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(modulo)
+        assert modulo.tr("tab_calm", "fr") == "Calm"
+
     def test_el_filtro_de_anios_recalcula_las_metricas(self, app_module):
         completo = self._correr(app_module)
         filtrado = self._correr(app_module)
@@ -677,7 +713,7 @@ class TestApp:
         assert not filtrado.exception, [e.value for e in filtrado.exception]
         antes = {m.label: m.value for m in completo.metric}
         despues = {m.label: m.value for m in filtrado.metric}
-        assert antes["Inditex (Zara): annual volatility"] != despues["Inditex (Zara): annual volatility"]
+        assert antes["Inditex: annual volatility"] != despues["Inditex: annual volatility"]
 
     def test_el_umbral_de_desplome_recalcula_los_recuentos(self, app_module):
         at = self._correr(app_module)
@@ -686,7 +722,7 @@ class TestApp:
         at.run()
         assert not at.exception
         despues = {m.label: m.value for m in at.metric}
-        assert despues["PDD Holdings (Temu): crash days"] != antes["PDD Holdings (Temu): crash days"]
+        assert despues["PDD (Temu): crash days"] != antes["PDD (Temu): crash days"]
 
     def test_el_control_de_sesiones_reales_funciona(self, app_module):
         at = self._correr(app_module)
@@ -836,19 +872,25 @@ class TestEstadoDelProyecto:
 
 
 class TestConclusionesDelReadme:
-    """Cada README termina con una seccion de conclusiones, antes de la licencia."""
+    """Cada README termina con las conclusiones del autor, el enlace a la tesis completa y la licencia."""
 
-    @pytest.mark.parametrize("doc,titulo,licencia", [
-        ("README.md", "## Conclusions", "MIT licence"),
-        ("README.es.md", "## Conclusiones", "Licencia MIT"),
-        ("README.de.md", "## Schlussfolgerungen", "MIT-Lizenz"),
+    @pytest.mark.parametrize("doc,titulo,central,licencia", [
+        ("README.md", "## Conclusions", "Inditex is demonstrably calmer, but whether near-shoring makes it calmer remains an open empirical question", "MIT licence"),
+        ("README.es.md", "## Conclusiones", "Inditex es demostrablemente más estable, pero si el near-shoring la hace más estable sigue siendo una cuestión empírica abierta", "Licencia MIT"),
+        ("README.de.md", "## Schlussfolgerungen", "Inditex ist nachweislich ruhiger, ob Near-Shoring es ruhiger macht, bleibt jedoch eine offene empirische Frage", "MIT-Lizenz"),
     ])
-    def test_la_seccion_de_conclusiones_es_la_ultima(self, doc, titulo, licencia):
+    def test_la_seccion_de_conclusiones_es_la_ultima_y_enlaza_la_tesis(self, doc, titulo, central, licencia):
         texto = (PROJECT_DIR / doc).read_text(encoding="utf-8")
         assert texto.count(titulo) == 1
-        cola = texto[texto.index(titulo):]
-        assert licencia in cola and cola.count("\n## ") == 0
-        assert len(re.findall(r"^\d\. \*\*", cola, flags=re.M)) == 6
+        cola = " ".join(texto[texto.index(titulo):].split())
+        assert central in cola and licencia in cola and "\n## " not in texto[texto.index(titulo):]
+        assert "thesis/The_Price_of_Calm_thesis.pdf" in cola
+        for cifra in ("48%", "40%", "16"):
+            assert cifra in cola
+
+    def test_el_capitulo_8_de_la_tesis_lleva_la_misma_conclusion_central(self):
+        texto = " ".join((PROJECT_DIR / "thesis" / "08_conclusion.md").read_text(encoding="utf-8").split())
+        assert "Inditex is demonstrably calmer, but whether near-shoring makes it calmer remains an open empirical question" in texto
 
 
 class TestIndiceDelReadme:

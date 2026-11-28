@@ -914,6 +914,13 @@ class TestLicencias:
         assert "contact the author first" in texto and "github.com/mpartovifar" in texto
         assert "Evaluating the work for hiring" in texto
 
+    def test_el_fichero_de_citacion_nombra_al_autor_y_la_licencia(self):
+        texto = (PROJECT_DIR / "CITATION.cff").read_text(encoding="utf-8")
+        assert "cff-version: 1.2.0" in texto
+        assert 'given-names: "Michael Arman"' in texto and 'family-names: "Partovifar"' in texto
+        assert "license: PolyForm-Noncommercial-1.0.0" in texto
+        assert "https://github.com/mpartovifar/the-price-of-calm" in texto
+
     @pytest.mark.parametrize("readme", ["README.md", "README.es.md", "README.de.md"])
     def test_cada_readme_enlaza_las_licencias_y_el_uso_comercial(self, readme):
         texto = (PROJECT_DIR / readme).read_text(encoding="utf-8")

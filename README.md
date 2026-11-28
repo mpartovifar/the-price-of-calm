@@ -6,6 +6,8 @@
 
 > **An ongoing project, not a finished one.** Four rounds are done; the open work is in
 > [`KANBAN.md`](KANBAN.md). Read the [limits](#status-and-limits) before citing any number.
+>
+> **Cite.** Paper (preprint, not peer reviewed): <https://doi.org/10.5281/zenodo.24635861>. Code and data archive: <https://doi.org/10.5281/zenodo.24636457>. See [`CITATION.cff`](CITATION.cff).
 
 A pre-registered test of a business story: *does near-shoring (Inditex/Zara) pay off in
 returns or in calm, against cross-border ultra-fast fashion (Temu's owner, PDD)?*

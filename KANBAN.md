@@ -12,9 +12,8 @@ An ongoing project; updated 2026-11-28. Move a card when its state changes, and 
 
 ## Next
 
-- [ ] **Archive on Zenodo** (free, permanent DOI): after pushing, connect the GitHub repository at
-  zenodo.org, turn it on, and publish a GitHub release from the tag `v0.2.0-preprint`. The metadata
-  is in [`.zenodo.json`](.zenodo.json). Add the DOI to `CITATION.cff` and the READMEs afterwards.
+- [x] **Archive on Zenodo** (done 2026-11-28): the paper is <https://doi.org/10.5281/zenodo.24635861> and the code is <https://doi.org/10.5281/zenodo.24636457>.
+  Still to do there: upload the PDF that carries the DOI as a new version of the paper's record.
 - [ ] **Post the thesis PDF on SSRN or OSF Preprints** (no endorsement needed) once an outside reader has seen it.
 
 - [ ] **Check the draft sample list** ([`SAMPLE_LIST_DRAFT.md`](thesis/proposal/SAMPLE_LIST_DRAFT.md)):

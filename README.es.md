@@ -6,6 +6,8 @@
 
 > **Un proyecto en curso, no terminado.** Hay cuatro rondas hechas; el trabajo abierto está en
 > [`KANBAN.md`](KANBAN.md). Lea los [límites](#estado-y-límites) antes de citar una cifra.
+>
+> **Citar.** Artículo (preprint, sin revisión por pares): <https://doi.org/10.5281/zenodo.24635861>. Archivo del código y los datos: <https://doi.org/10.5281/zenodo.24636457>. Véase [`CITATION.cff`](CITATION.cff).
 
 Contraste preregistrado de una historia de negocio: *¿el near-shoring (Inditex/Zara) se paga en
 rentabilidad o en calma, frente a la moda ultrarrápida transfronteriza (el dueño de Temu, PDD)?*

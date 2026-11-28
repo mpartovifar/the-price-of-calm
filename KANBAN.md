@@ -46,4 +46,6 @@ An ongoing project; updated 2026-11-28. Move a card when its state changes, and 
 - [x] v4 power calculation: the 15% equivalence margin is not testable; 40% proposed.
 - [x] Extension to the 2027 and 2028 seasons pre-registered (tag `prereg-extension-2027`).
 - [x] READMEs, deck and infographic in English, Spanish and German.
+- [x] Dashboard rebuilt for business teams, with language buttons (English, Spanish, German, Dutch).
+- [x] Final conclusion adopted in the READMEs and thesis chapter 8.
 - [x] Thesis manuscript as one PDF ([`thesis/The_Price_of_Calm_thesis.pdf`](thesis/The_Price_of_Calm_thesis.pdf)).

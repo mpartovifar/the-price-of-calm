@@ -56,7 +56,7 @@ Cada archivo y carpeta es accesible desde aquí (datos, informes y capítulos de
 | Ruta | Contenido |
 |---|---|
 | [`src/main.py`](src/main.py) | Pipeline (CLI): ingesta, variables, contrastes, gráficos, veredictos |
-| [`src/app.py`](src/app.py) | Panel de Streamlit para equipos de negocio (en inglés): respuesta, calma, estacionalidad, evidencia, límites |
+| [`src/app.py`](src/app.py) | Panel de Streamlit para equipos de negocio (inglés, español, alemán, neerlandés): respuesta, calma, estacionalidad, evidencia, límites |
 | [`src/memoria.ipynb`](src/memoria.ipynb) | Cuaderno de la memoria, ya ejecutado |
 | [`src/notebooks/01_sandbox.ipynb`](src/notebooks/01_sandbox.ipynb) | Cuaderno sandbox |
 | [`src/data/`](src/data/) | CSV congelados con sumas de control: raw, holdout, panel, processed, sourcing |
@@ -74,7 +74,7 @@ Cada archivo y carpeta es accesible desde aquí (datos, informes y capítulos de
 | [`.changelog-package.json`](.changelog-package.json) | Archivo de paquete del generador del changelog |
 | [`.gitignore`](.gitignore) | Archivos fuera de git |
 | [`LICENSE`](LICENSE) | Licencia MIT |
-| **Módulos de `src/utils/`** | [`__init__.py`](src/utils/__init__.py); [`config`](src/utils/config.py) parámetros, rutas, paleta; [`audit`](src/utils/audit.py) registro de formas y control de NaN; [`ingestion`](src/utils/ingestion.py) descarga, caché, alineación de calendarios; [`features`](src/utils/features.py) rendimientos, base 100, máscara de eventos; [`analysis`](src/utils/analysis.py) tablas y contrastes de H1, H2 y H3; [`robustness`](src/utils/robustness.py) ventanas placebo, por temporada, intervalos; [`inference`](src/utils/inference.py) errores HAC, controles de calendario, Holm; [`peers`](src/utils/peers.py) H&M como control del mismo modelo; [`external`](src/utils/external.py) bodas y ventas de ropa del INE; [`holdout`](src/utils/holdout.py) contraste preregistrado fuera de muestra; [`factors`](src/utils/factors.py) factores Fama-French e índice de cadenas de suministro; [`panel`](src/utils/panel.py) precios y rendimientos del panel; [`panel_tests`](src/utils/panel_tests.py) estudios de panel A, B y C; [`sourcing`](src/utils/sourcing.py) validador del registro de aprovisionamiento; [`viz`](src/utils/viz.py) los cuatro gráficos a 300 DPI |
+| **Módulos de `src/utils/`** | [`__init__.py`](src/utils/__init__.py); [`config`](src/utils/config.py) parámetros, rutas, paleta; [`audit`](src/utils/audit.py) registro de formas y control de NaN; [`ingestion`](src/utils/ingestion.py) descarga, caché, alineación de calendarios; [`features`](src/utils/features.py) rendimientos, base 100, máscara de eventos; [`analysis`](src/utils/analysis.py) tablas y contrastes de H1, H2 y H3; [`robustness`](src/utils/robustness.py) ventanas placebo, por temporada, intervalos; [`inference`](src/utils/inference.py) errores HAC, controles de calendario, Holm; [`peers`](src/utils/peers.py) H&M como control del mismo modelo; [`external`](src/utils/external.py) bodas y ventas de ropa del INE; [`holdout`](src/utils/holdout.py) contraste preregistrado fuera de muestra; [`factors`](src/utils/factors.py) factores Fama-French e índice de cadenas de suministro; [`panel`](src/utils/panel.py) precios y rendimientos del panel; [`panel_tests`](src/utils/panel_tests.py) estudios de panel A, B y C; [`sourcing`](src/utils/sourcing.py) validador del registro de aprovisionamiento; [`i18n`](src/utils/i18n.py) textos del panel en cuatro idiomas; [`viz`](src/utils/viz.py) los cuatro gráficos a 300 DPI |
 
 ## Reproducir
 
@@ -106,13 +106,20 @@ exactos del repositorio.
 
 ## Conclusiones
 
-1. **Lo que se sostiene.** Inditex es mucho más estable que el dueño de Temu (3,0x en 2021-2024, 1,5x con datos no vistos) y alrededor de un 40% menos volátil de forma idiosincrática que los pares europeos. Superó cuatro rondas de pruebas cada vez más estrictas. Es en gran parte una diferencia entre tipos de empresa: solo un 48% de la brecha Zara-Temu es específico de Inditex.
-2. **Lo que no.** La historia de que el near-shoring se premia en la temporada de bodas española falla: no hay prima de rentabilidad estacional en 16 temporadas, y el pico de volumen de abril es sobre todo una fecha de dividendo.
-3. **Lo que los datos no pueden decir.** Por qué Inditex es estable. Es el único gran minorista cotizado con near-shoring, así que no se puede separar de todo lo demás de la empresa.
-4. **Cuánto fiarse.** Seis temporadas solo detectan efectos superiores a ~10,5% por temporada frente al IBEX, así que los resultados nulos son evidencia débil; el registro de aprovisionamiento y la afirmación de novedad no han tenido revisión externa.
-5. **Qué lo resolvería.** Una muestra preregistrada de 30-50 minoristas cotizados con una medida documentada de aprovisionamiento ([`PREREGISTRATION_V4.md`](PREREGISTRATION_V4.md)), tras la lectura de la afirmación por alguien externo. El avance está en [`KANBAN.md`](KANBAN.md).
-6. **Cuánto vale.** Como conocimiento nuevo, poco: el resultado principal es descriptivo y cercano a lo esperable, y el trabajo publicado más próximo (Jain y Wu, 2023) ya vincula medidas de aprovisionamiento basadas en importaciones con la rentabilidad. Como demostración de método es sólido: preregistrado, acotado ronda a ronda, con los fallos declarados y dos subproductos útiles: que un estudio de 30-50 empresas no puede contrastar un margen de equivalencia del 15% y que las empresas eligen la proximidad cuando sube el riesgo.
+Este estudio encuentra que Inditex presenta una volatilidad de la rentabilidad bursátil sustancialmente menor que PDD Holdings, el dueño de Temu. La diferencia es de aproximadamente el triple durante 2021–2024 y sigue siendo significativa, en torno a 1,5 veces, en los datos 2025–2026 no vistos. Inditex muestra además una volatilidad idiosincrática aproximadamente un 40% menor que la de minoristas de moda europeos comparables. La persistencia de estos resultados a lo largo de cuatro rondas de pruebas cada vez más exigentes indica que la menor volatilidad de Inditex es un hallazgo descriptivo robusto y no un artefacto de una sola especificación.
 
-La contribución es un contraste transparente y reproducible de una historia de negocio, no una prueba sobre el near-shoring.
+Sin embargo, los hallazgos no establecen que el near-shoring cause esta mayor estabilidad. Solo aproximadamente el 48% de la diferencia de volatilidad entre Inditex y PDD parece específico de Inditex, lo que sugiere que las diferencias entre los dos tipos de negocio explican una parte sustancial de la brecha observada. Además, Inditex es el único gran minorista cotizado de la comparación con un modelo de near-shoring claramente identificado, lo que impide aislar el efecto independiente de la geografía del aprovisionamiento.
+
+El estudio tampoco encuentra evidencia de una prima de rentabilidad estacional asociada a la temporada de bodas española en las 16 temporadas examinadas. El aumento observado del volumen de negociación en abril se explica en gran medida por la fecha ex-dividendo de Inditex y no por un efecto estacional del negocio. No obstante, la potencia estadística de los contrastes estacionales es limitada, por lo que la ausencia de una prima detectada no debe interpretarse como prueba definitiva de que ese efecto no exista.
+
+En conjunto, la evidencia sugiere que el perfil de Inditex en el mercado financiero se caracteriza más claramente por una estabilidad relativa que por rentabilidades superiores o una ventaja estacional detectable. Esto ofrece un punto de partida útil para examinar si un aprovisionamiento geográficamente más cercano se asocia con resiliencia financiera, pero no demuestra que el near-shoring en sí mismo cree valor para el accionista.
+
+Una prueba más concluyente exigiría un estudio transversal preregistrado de aproximadamente 30–50 minoristas cotizados, con una medida documentada y comparable de proximidad de aprovisionamiento. Esa investigación ayudaría a distinguir los efectos de la estrategia de aprovisionamiento de las características propias de cada empresa y las diferencias entre sectores.
+
+La conclusión central es, por tanto, que Inditex es demostrablemente más estable, pero si el near-shoring la hace más estable sigue siendo una cuestión empírica abierta.
+
+**Cuánto vale.** Como conocimiento nuevo, poco: el resultado principal es descriptivo, y el trabajo publicado más próximo (Jain y Wu, 2023) ya vincula medidas de aprovisionamiento basadas en importaciones con la rentabilidad. Como demostración de método es sólido: preregistrado, acotado ronda a ronda, con los fallos declarados.
+
+El estado completo actual de la tesis está en [`thesis/The_Price_of_Calm_thesis.pdf`](thesis/The_Price_of_Calm_thesis.pdf) (en inglés, se regenera con `make thesis-pdf`); el trabajo abierto está en [`KANBAN.md`](KANBAN.md).
 
 Licencia MIT · Autor: Michael Arman Partovifar

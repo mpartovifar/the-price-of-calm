@@ -1,31 +1,15 @@
 # 8. Conclusion
 
-The business narrative that near-shoring is rewarded in the Spanish wedding season
-does not survive. The first-pass alpha weakens under stricter inference, reverses on
-unseen data, appears equally in a comparator without the season, and is absent from a
-pre-registered 16-season panel. The April volume buildup is largely a dividend date.
+This study finds that Inditex exhibits substantially lower stock-return volatility than PDD Holdings, the owner of Temu. The difference is approximately threefold during 2021–2024 and remains significant at around 1.5 times in the unseen 2025–2026 data. Inditex also displays approximately 40% lower idiosyncratic volatility than comparable European fashion retailers. The persistence of these results across four rounds of increasingly stringent testing provides evidence that Inditex's lower volatility is a robust descriptive finding rather than an artefact of a single specification.
 
-What does survive is calm. Inditex has been far less volatile than Temu's owner, in the
-sample that shaped the tests and in two later seasons that did not, and it is also
-about 40% less idiosyncratically volatile than comparable European fashion retailers.
-Almost half of the Zara-Temu volatility gap belongs to Inditex itself, about a quarter
-to region or sector, and a bit over a quarter to Temu's owner. Inditex also looks the
-least exposed of six European firms to global supply-chain pressure, though not
-significantly so.
+However, the findings do not establish that near-shoring causes this greater stability. Only approximately 48% of the volatility difference between Inditex and PDD appears specific to Inditex, suggesting that differences between the two types of businesses account for a substantial part of the observed gap. Furthermore, Inditex is the only large listed retailer in the comparison with a clearly identified near-shoring model, preventing the independent effect of sourcing geography from being isolated.
 
-Whether near-shoring is the reason cannot be learned from this data: Inditex is the
-only large near-shored listed retailer. The contribution is therefore not a finding
-about near-shoring but a transparent, reproducible test of a business narrative, with
-its failures reported, its pre-registration auditable, and its limits stated. The
-route to a stronger claim is a wider cross-section, a credible identification
-strategy and a theory of why proximity should matter for equity risk (section 7.4).
+The study also finds no evidence of a seasonal stock-return premium associated with the Spanish wedding season across the 16 seasons examined. The observed April trading-volume increase is largely explained by Inditex's ex-dividend date rather than a seasonal business effect. Nevertheless, the statistical power of the seasonal tests is limited, meaning that the absence of a detected premium should not be interpreted as definitive evidence that no such effect exists.
 
-How much this is worth should be stated plainly. As new knowledge it is small: the main
-result is descriptive, close to what one would expect of a large stable retailer set against
-a volatile Chinese-listed stock (only about 48% of the volatility gap is specific to
-Inditex), and the closest published work already relates import-based sourcing measures to
-returns (Jain and Wu, 2023). As a demonstration of method it is stronger: a pre-registered
-design narrowed round by round, with its failures reported. Two by-products are worth keeping:
-a cross-section of 30-50 firms cannot test an equivalence margin of 15% (`PREREGISTRATION_V4.md`),
-and firms appear to choose proximity when risk rises, which any proximity study must treat as a
-reverse-causality problem.
+Overall, the evidence suggests that Inditex's financial-market profile is characterised more clearly by relative stability than by superior returns or a detectable seasonal advantage. This provides a useful starting point for examining whether geographically closer sourcing is associated with financial resilience, but it does not demonstrate that near-shoring itself creates shareholder value.
+
+A more conclusive test would require a pre-registered cross-sectional study of approximately 30–50 listed retailers, incorporating a documented and comparable measure of sourcing proximity. Such research would help distinguish the effects of sourcing strategy from company-specific characteristics and industry differences.
+
+The central conclusion is therefore that Inditex is demonstrably calmer, but whether near-shoring makes it calmer remains an open empirical question.
+
+How much this is worth should be stated plainly. As new knowledge it is small: the main result is descriptive, and the closest published work already relates import-based sourcing measures to returns (Jain and Wu, 2023). As a demonstration of method it is stronger: a pre-registered design narrowed round by round, with its failures reported. Two by-products are worth keeping: a cross-section of 30-50 firms cannot test an equivalence margin of 15% (`PREREGISTRATION_V4.md`), and firms appear to choose proximity when risk rises, which any proximity study must treat as a reverse-causality problem.

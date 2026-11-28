@@ -54,7 +54,7 @@ Every file and folder is reachable from here (data, reports and thesis chapters 
 | Path | Content |
 |---|---|
 | [`src/main.py`](src/main.py) | Pipeline (CLI): ingest, features, tests, charts, verdicts |
-| [`src/app.py`](src/app.py) | Streamlit dashboard for business teams (English): the answer, calm, seasonality, evidence, limits |
+| [`src/app.py`](src/app.py) | Streamlit dashboard for business teams (English, Spanish, German, Dutch): the answer, calm, seasonality, evidence, limits |
 | [`src/memoria.ipynb`](src/memoria.ipynb) | Executed report notebook (Spanish) |
 | [`src/notebooks/01_sandbox.ipynb`](src/notebooks/01_sandbox.ipynb) | Sandbox notebook |
 | [`src/data/`](src/data/) | Frozen, checksummed CSVs: raw, holdout, panel, processed, sourcing |
@@ -72,7 +72,7 @@ Every file and folder is reachable from here (data, reports and thesis chapters 
 | [`.changelog-package.json`](.changelog-package.json) | Changelog generator package file |
 | [`.gitignore`](.gitignore) | Files kept out of git |
 | [`LICENSE`](LICENSE) | MIT licence |
-| **Modules in `src/utils/`** | [`__init__.py`](src/utils/__init__.py); [`config`](src/utils/config.py) parameters, paths, palette; [`audit`](src/utils/audit.py) shape ledger and NaN guards; [`ingestion`](src/utils/ingestion.py) download, cache, calendar alignment; [`features`](src/utils/features.py) returns, base-100, event mask; [`analysis`](src/utils/analysis.py) H1, H2 and H3 tables and tests; [`robustness`](src/utils/robustness.py) placebo windows, per-season, intervals; [`inference`](src/utils/inference.py) HAC errors, calendar controls, Holm; [`peers`](src/utils/peers.py) H&M as a same-model control; [`external`](src/utils/external.py) INE weddings and clothing sales; [`holdout`](src/utils/holdout.py) pre-registered out-of-sample test; [`factors`](src/utils/factors.py) Fama-French factors and supply-chain index; [`panel`](src/utils/panel.py) panel prices and returns; [`panel_tests`](src/utils/panel_tests.py) panel studies A, B and C; [`sourcing`](src/utils/sourcing.py) sourcing-evidence log validator; [`viz`](src/utils/viz.py) the four 300-DPI charts |
+| **Modules in `src/utils/`** | [`__init__.py`](src/utils/__init__.py); [`config`](src/utils/config.py) parameters, paths, palette; [`audit`](src/utils/audit.py) shape ledger and NaN guards; [`ingestion`](src/utils/ingestion.py) download, cache, calendar alignment; [`features`](src/utils/features.py) returns, base-100, event mask; [`analysis`](src/utils/analysis.py) H1, H2 and H3 tables and tests; [`robustness`](src/utils/robustness.py) placebo windows, per-season, intervals; [`inference`](src/utils/inference.py) HAC errors, calendar controls, Holm; [`peers`](src/utils/peers.py) H&M as a same-model control; [`external`](src/utils/external.py) INE weddings and clothing sales; [`holdout`](src/utils/holdout.py) pre-registered out-of-sample test; [`factors`](src/utils/factors.py) Fama-French factors and supply-chain index; [`panel`](src/utils/panel.py) panel prices and returns; [`panel_tests`](src/utils/panel_tests.py) panel studies A, B and C; [`sourcing`](src/utils/sourcing.py) sourcing-evidence log validator; [`i18n`](src/utils/i18n.py) dashboard text in four languages; [`viz`](src/utils/viz.py) the four 300-DPI charts |
 
 ## Reproduce
 
@@ -103,13 +103,20 @@ Yahoo Finance revises history; the numbers above trace to the exact bytes in the
 
 ## Conclusions
 
-1. **What holds.** Inditex is far calmer than Temu's owner (3.0x in 2021-2024, 1.5x on unseen data) and about 40% less idiosyncratically volatile than European peers. It survived four rounds of stricter testing. It is largely a difference between kinds of company: only about 48% of the Zara-Temu gap is specific to Inditex.
-2. **What does not.** The business story that near-shoring is rewarded in the Spanish wedding season fails: no seasonal return premium in 16 seasons, and April's volume spike is mostly a dividend date.
-3. **What the data cannot say.** Why Inditex is calm. It is the only large near-shored listed retailer, so near-shoring cannot be separated from everything else about the company.
-4. **How far to trust it.** Six seasons detect only effects above about 10.5% per season against the IBEX, so the nulls are weak evidence; the sourcing log and the novelty claim have had no outside review.
-5. **What would settle it.** A pre-registered cross-section of 30-50 listed retailers with a documented sourcing measure ([`PREREGISTRATION_V4.md`](PREREGISTRATION_V4.md)), after an outside reader has seen the claim. Progress is in [`KANBAN.md`](KANBAN.md).
-6. **What it is worth.** As new knowledge, little: the main result is descriptive and close to what one would expect, and the closest published work (Jain and Wu, 2023) already links import-based sourcing measures to returns. As a demonstration of method it is strong: pre-registered, narrowed round by round, failures reported, with two useful by-products, namely that a 30-50 firm study cannot test a 15% equivalence margin and that firms choose proximity when risk rises.
+This study finds that Inditex exhibits substantially lower stock-return volatility than PDD Holdings, the owner of Temu. The difference is approximately threefold during 2021–2024 and remains significant at around 1.5 times in the unseen 2025–2026 data. Inditex also displays approximately 40% lower idiosyncratic volatility than comparable European fashion retailers. The persistence of these results across four rounds of increasingly stringent testing provides evidence that Inditex's lower volatility is a robust descriptive finding rather than an artefact of a single specification.
 
-The contribution is a transparent, reproducible test of a business story, not a proof about near-shoring.
+However, the findings do not establish that near-shoring causes this greater stability. Only approximately 48% of the volatility difference between Inditex and PDD appears specific to Inditex, suggesting that differences between the two types of businesses account for a substantial part of the observed gap. Furthermore, Inditex is the only large listed retailer in the comparison with a clearly identified near-shoring model, preventing the independent effect of sourcing geography from being isolated.
+
+The study also finds no evidence of a seasonal stock-return premium associated with the Spanish wedding season across the 16 seasons examined. The observed April trading-volume increase is largely explained by Inditex's ex-dividend date rather than a seasonal business effect. Nevertheless, the statistical power of the seasonal tests is limited, meaning that the absence of a detected premium should not be interpreted as definitive evidence that no such effect exists.
+
+Overall, the evidence suggests that Inditex's financial-market profile is characterised more clearly by relative stability than by superior returns or a detectable seasonal advantage. This provides a useful starting point for examining whether geographically closer sourcing is associated with financial resilience, but it does not demonstrate that near-shoring itself creates shareholder value.
+
+A more conclusive test would require a pre-registered cross-sectional study of approximately 30–50 listed retailers, incorporating a documented and comparable measure of sourcing proximity. Such research would help distinguish the effects of sourcing strategy from company-specific characteristics and industry differences.
+
+The central conclusion is therefore that Inditex is demonstrably calmer, but whether near-shoring makes it calmer remains an open empirical question.
+
+**What it is worth.** As new knowledge, little: the main result is descriptive, and the closest published work (Jain and Wu, 2023) already links import-based sourcing measures to returns. As a demonstration of method it is strong: pre-registered, narrowed round by round, failures reported.
+
+The full current state of the thesis is in [`thesis/The_Price_of_Calm_thesis.pdf`](thesis/The_Price_of_Calm_thesis.pdf) (English, rebuilt with `make thesis-pdf`); open work is in [`KANBAN.md`](KANBAN.md).
 
 MIT licence · Author: Michael Arman Partovifar

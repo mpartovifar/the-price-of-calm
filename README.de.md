@@ -56,7 +56,7 @@ Jede Datei und jeder Ordner ist von hier erreichbar (Daten, Berichte und Thesis-
 | Pfad | Inhalt |
 |---|---|
 | [`src/main.py`](src/main.py) | Pipeline (CLI): Einlesen, Merkmale, Tests, Diagramme, Urteile |
-| [`src/app.py`](src/app.py) | Streamlit-Dashboard für Fachbereiche (englisch): Antwort, Ruhe, Saisonalität, Belege, Grenzen |
+| [`src/app.py`](src/app.py) | Streamlit-Dashboard für Fachbereiche (Englisch, Spanisch, Deutsch, Niederländisch): Antwort, Ruhe, Saisonalität, Belege, Grenzen |
 | [`src/memoria.ipynb`](src/memoria.ipynb) | Ausgeführtes Berichts-Notebook (Spanisch) |
 | [`src/notebooks/01_sandbox.ipynb`](src/notebooks/01_sandbox.ipynb) | Sandbox-Notebook |
 | [`src/data/`](src/data/) | Eingefrorene CSV mit Prüfsummen: raw, holdout, panel, processed, sourcing |
@@ -74,7 +74,7 @@ Jede Datei und jeder Ordner ist von hier erreichbar (Daten, Berichte und Thesis-
 | [`.changelog-package.json`](.changelog-package.json) | Paketdatei des Changelog-Generators |
 | [`.gitignore`](.gitignore) | Von git ausgenommene Dateien |
 | [`LICENSE`](LICENSE) | MIT-Lizenz |
-| **Module in `src/utils/`** | [`__init__.py`](src/utils/__init__.py); [`config`](src/utils/config.py) Parameter, Pfade, Palette; [`audit`](src/utils/audit.py) Formprotokoll und NaN-Prüfungen; [`ingestion`](src/utils/ingestion.py) Download, Cache, Kalenderabgleich; [`features`](src/utils/features.py) Renditen, Basis 100, Ereignismaske; [`analysis`](src/utils/analysis.py) Tabellen und Tests zu H1, H2 und H3; [`robustness`](src/utils/robustness.py) Placebo-Fenster, je Saison, Intervalle; [`inference`](src/utils/inference.py) HAC-Fehler, Kalenderkontrollen, Holm; [`peers`](src/utils/peers.py) H&M als Kontrolle desselben Modells; [`external`](src/utils/external.py) INE-Hochzeiten und Bekleidungsumsätze; [`holdout`](src/utils/holdout.py) vorregistrierter Out-of-Sample-Test; [`factors`](src/utils/factors.py) Fama-French-Faktoren und Lieferkettenindex; [`panel`](src/utils/panel.py) Panelkurse und -renditen; [`panel_tests`](src/utils/panel_tests.py) Panelstudien A, B und C; [`sourcing`](src/utils/sourcing.py) Prüfung des Beschaffungsprotokolls; [`viz`](src/utils/viz.py) die vier 300-DPI-Diagramme |
+| **Module in `src/utils/`** | [`__init__.py`](src/utils/__init__.py); [`config`](src/utils/config.py) Parameter, Pfade, Palette; [`audit`](src/utils/audit.py) Formprotokoll und NaN-Prüfungen; [`ingestion`](src/utils/ingestion.py) Download, Cache, Kalenderabgleich; [`features`](src/utils/features.py) Renditen, Basis 100, Ereignismaske; [`analysis`](src/utils/analysis.py) Tabellen und Tests zu H1, H2 und H3; [`robustness`](src/utils/robustness.py) Placebo-Fenster, je Saison, Intervalle; [`inference`](src/utils/inference.py) HAC-Fehler, Kalenderkontrollen, Holm; [`peers`](src/utils/peers.py) H&M als Kontrolle desselben Modells; [`external`](src/utils/external.py) INE-Hochzeiten und Bekleidungsumsätze; [`holdout`](src/utils/holdout.py) vorregistrierter Out-of-Sample-Test; [`factors`](src/utils/factors.py) Fama-French-Faktoren und Lieferkettenindex; [`panel`](src/utils/panel.py) Panelkurse und -renditen; [`panel_tests`](src/utils/panel_tests.py) Panelstudien A, B und C; [`sourcing`](src/utils/sourcing.py) Prüfung des Beschaffungsprotokolls; [`i18n`](src/utils/i18n.py) Dashboard-Texte in vier Sprachen; [`viz`](src/utils/viz.py) die vier 300-DPI-Diagramme |
 
 ## Reproduzieren
 
@@ -106,13 +106,20 @@ die exakten Bytes im Repository zurückverfolgen.
 
 ## Schlussfolgerungen
 
-1. **Was gilt.** Inditex ist deutlich ruhiger als der Temu-Eigentümer (3,0x in 2021-2024, 1,5x in ungesehenen Daten) und rund 40% weniger idiosynkratisch volatil als europäische Wettbewerber. Es überstand vier Runden immer strengerer Tests. Es ist weitgehend ein Unterschied zwischen Unternehmensarten: nur etwa 48% der Zara-Temu-Lücke sind Inditex-spezifisch.
-2. **Was nicht gilt.** Die Geschichte, dass Near-Shoring in der spanischen Hochzeitssaison belohnt wird, scheitert: keine saisonale Renditeprämie in 16 Saisons, und der April-Volumenanstieg ist vor allem ein Dividendentermin.
-3. **Was die Daten nicht sagen können.** Warum Inditex ruhig ist. Es ist der einzige große börsennotierte Near-Shoring-Händler, Near-Shoring lässt sich also nicht vom Rest des Unternehmens trennen.
-4. **Wie weit man vertrauen darf.** Sechs Saisons erkennen nur Effekte über ~10,5% pro Saison gegen den IBEX, Nullergebnisse sind also schwache Evidenz; Beschaffungsprotokoll und Neuheitsanspruch hatten keine externe Prüfung.
-5. **Was es klären würde.** Ein vorregistrierter Querschnitt von 30-50 börsennotierten Händlern mit dokumentiertem Beschaffungsmaß ([`PREREGISTRATION_V4.md`](PREREGISTRATION_V4.md)), nachdem eine externe Person den Anspruch gelesen hat. Der Fortschritt steht in [`KANBAN.md`](KANBAN.md).
-6. **Was es wert ist.** Als neues Wissen wenig: Das Hauptergebnis ist beschreibend und nah an dem, was man erwartet, und die nächstliegende veröffentlichte Arbeit (Jain und Wu, 2023) verknüpft importbasierte Beschaffungsmaße bereits mit Renditen. Als Methodendemonstration ist es stark: vorregistriert, Runde für Runde eingegrenzt, Fehlschläge offengelegt, mit zwei nützlichen Nebenergebnissen: Eine Studie mit 30-50 Unternehmen kann keine 15%-Äquivalenzgrenze testen, und Unternehmen wählen Nähe, wenn das Risiko steigt.
+Diese Studie stellt fest, dass Inditex eine deutlich geringere Renditevolatilität aufweist als PDD Holdings, der Eigentümer von Temu. Der Unterschied beträgt in 2021–2024 etwa das Dreifache und bleibt in den ungesehenen Daten 2025–2026 mit rund dem 1,5-Fachen signifikant. Inditex zeigt zudem eine um etwa 40% geringere idiosynkratische Volatilität als vergleichbare europäische Modehändler. Dass diese Ergebnisse über vier Runden zunehmend strenger Tests bestehen bleiben, spricht dafür, dass die geringere Volatilität von Inditex ein robuster deskriptiver Befund und kein Artefakt einer einzelnen Spezifikation ist.
 
-Der Beitrag ist ein transparenter, reproduzierbarer Test einer Geschäftsgeschichte, kein Beweis über Near-Shoring.
+Die Ergebnisse belegen jedoch nicht, dass Near-Shoring diese größere Stabilität verursacht. Nur etwa 48% des Volatilitätsunterschieds zwischen Inditex und PDD scheinen Inditex-spezifisch zu sein, was nahelegt, dass Unterschiede zwischen den beiden Geschäftsmodellen einen erheblichen Teil der beobachteten Lücke erklären. Außerdem ist Inditex der einzige große börsennotierte Händler im Vergleich mit einem klar erkennbaren Near-Shoring-Modell, sodass sich der eigenständige Effekt der Beschaffungsgeografie nicht isolieren lässt.
+
+Die Studie findet zudem keinen Hinweis auf eine saisonale Renditeprämie im Zusammenhang mit der spanischen Hochzeitssaison in den 16 untersuchten Saisons. Der beobachtete Anstieg des Handelsvolumens im April erklärt sich weitgehend durch den Ex-Dividenden-Tag von Inditex und nicht durch einen saisonalen Geschäftseffekt. Allerdings ist die statistische Teststärke der saisonalen Tests begrenzt, sodass das Fehlen einer festgestellten Prämie nicht als endgültiger Beleg dafür gelesen werden darf, dass es keinen solchen Effekt gibt.
+
+Insgesamt deutet die Evidenz darauf hin, dass sich das Kapitalmarktprofil von Inditex klarer durch relative Stabilität auszeichnet als durch überlegene Renditen oder einen erkennbaren saisonalen Vorteil. Das ist ein nützlicher Ausgangspunkt, um zu untersuchen, ob eine geografisch nähere Beschaffung mit finanzieller Widerstandsfähigkeit zusammenhängt, belegt aber nicht, dass Near-Shoring selbst Aktionärswert schafft.
+
+Ein aussagekräftigerer Test erforderte eine vorregistrierte Querschnittsstudie mit etwa 30–50 börsennotierten Händlern und einem dokumentierten, vergleichbaren Maß für die Beschaffungsnähe. Eine solche Untersuchung würde helfen, die Wirkung der Beschaffungsstrategie von unternehmensspezifischen Merkmalen und Branchenunterschieden zu trennen.
+
+Die zentrale Schlussfolgerung lautet daher: Inditex ist nachweislich ruhiger, ob Near-Shoring es ruhiger macht, bleibt jedoch eine offene empirische Frage.
+
+**Was es wert ist.** Als neues Wissen wenig: Das Hauptergebnis ist beschreibend, und die nächstliegende veröffentlichte Arbeit (Jain und Wu, 2023) verknüpft importbasierte Beschaffungsmaße bereits mit Renditen. Als Methodendemonstration ist es stark: vorregistriert, Runde für Runde eingegrenzt, Fehlschläge offengelegt.
+
+Der vollständige aktuelle Stand der Thesis steht in [`thesis/The_Price_of_Calm_thesis.pdf`](thesis/The_Price_of_Calm_thesis.pdf) (englisch, neu erzeugt mit `make thesis-pdf`); die offene Arbeit steht in [`KANBAN.md`](KANBAN.md).
 
 MIT-Lizenz · Autor: Michael Arman Partovifar

@@ -940,7 +940,7 @@ class TestZenodo:
         meta = json.loads((PROJECT_DIR / ".zenodo.json").read_text(encoding="utf-8"))
         assert meta["creators"][0]["name"] == "Partovifar, Michael Arman"
         assert meta["license"] == "mit" and meta["access_right"] == "open"
-        assert meta["upload_type"] == "software" and meta["version"].endswith("working-draft")
+        assert meta["upload_type"] == "software" and meta["version"].endswith("preprint")
         cff = (PROJECT_DIR / "CITATION.cff").read_text(encoding="utf-8")
         assert meta["title"].split(":")[0] in cff
         assert "DATA_NOTICE.md" in meta["description"]

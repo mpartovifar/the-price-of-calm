@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite it as below. Commercial use needs the author's permission (see COMMERCIAL.md)."
+message: "If you use this work, please cite it as below, and tell the author (see CONTACT.md)."
 title: "The Price of Calm: supply-chain proximity, seasonality and risk in listed fashion retail"
 type: software
 authors:
   - given-names: "Michael Arman"
     family-names: "Partovifar"
 repository-code: "https://github.com/mpartovifar/the-price-of-calm"
-license: PolyForm-Noncommercial-1.0.0
+license: MIT
 date-released: 2026-11-28
 abstract: "A pre-registered test of whether near-shoring (Inditex) pays off in returns or in calm, against cross-border ultra-fast fashion (Temu's owner). An ongoing project: Inditex is demonstrably calmer, but whether near-shoring makes it calmer remains an open empirical question."
 keywords:

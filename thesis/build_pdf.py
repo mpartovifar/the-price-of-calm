@@ -34,6 +34,9 @@ date: "Working draft, ongoing project. Built from the repository on {today}."
 ---
 
 """
+CREDIT = ("© 2026 Michael Arman Partovifar. Licensed under CC BY 4.0 "
+          "(https://creativecommons.org/licenses/by/4.0/): you may share and adapt this work, with credit to the author. "
+          "Source and data notice: https://github.com/mpartovifar/the-price-of-calm\n\n")
 LINK = re.compile(r"\[([^\]]+)\]\((?!https?://|#)[^)]+\)")
 
 
@@ -52,7 +55,7 @@ def main() -> int:
     body = "\n\n".join(plain((THESIS / name).read_text(encoding="utf-8")) for name in CHAPTERS)
     heads = [m for name in CHAPTERS for m in re.findall(r"^# (.+)$", (THESIS / name).read_text(encoding="utf-8"), re.M)]
     contents = "# Contents\n\n" + "\n".join(f"- {h}" for h in heads) + "\n\n"
-    source = FRONT.format(today=date.today().isoformat()) + contents + body
+    source = FRONT.format(today=date.today().isoformat()) + CREDIT + contents + body
     with tempfile.TemporaryDirectory() as tmp:
         docx = Path(tmp) / "The_Price_of_Calm_thesis.docx"
         pypandoc.convert_text(source, "docx", format="markdown+pipe_tables", outputfile=str(docx),

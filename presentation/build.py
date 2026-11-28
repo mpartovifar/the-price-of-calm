@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(__file__).resolve().parent
 NAVY, GOLD, GREY, WHITE = RGBColor(0x14, 0x2A, 0x4A), RGBColor(0xC9, 0x9A, 0x2E), RGBColor(0x55, 0x5F, 0x6B), RGBColor(255, 255, 255)
 W, H = Inches(13.333), Inches(7.5)
+CREDIT = f"© 2026 {AUTHOR} · CC BY 4.0 · github.com/mpartovifar/the-price-of-calm"
 
 
 def _text(slide, x, y, w, h, text, size=18, bold=False, color=NAVY, align=None):
@@ -139,6 +140,7 @@ def build_deck(lang: str) -> Path:
                 ratio = Inches(12.1) / picture.width
                 picture.width, picture.height = Emu(int(picture.width * ratio)), Emu(int(picture.height * ratio))
             _text(slide, Inches(0.6), Inches(6.4), Inches(12.1), Inches(0.9), _pick(spec["note"], lang), size=14, color=GREY)
+    _text(prs.slides[len(prs.slides) - 1], Inches(0.6), Inches(7.0), Inches(11.0), Inches(0.4), CREDIT, size=11, color=GREY)
     path = OUT / f"The_Price_of_Calm.{lang}.pptx"
     prs.save(path)
     return path
@@ -171,6 +173,7 @@ def build_infographic(lang: str) -> Path:
         # wrap to the column width so long German and Spanish labels cannot run into the next column
         fig.text(x, 0.36, textwrap.fill(label.replace("\n", " "), width=24), color="white", fontsize=12, va="top")
     fig.text(0.04, 0.10, foot, color="white", fontsize=12)
+    fig.text(0.04, 0.03, CREDIT, color="#C99A2E", fontsize=10)
     path = OUT / f"infographic.{lang}.png"
     fig.savefig(path, dpi=150, facecolor=fig.get_facecolor())
     plt.close(fig)

@@ -1,8 +1,8 @@
 # Data notice
 
 The frozen CSV files in `src/data/` come from third parties. They are kept in the repository so results
-can be reproduced byte for byte (`make verify-data`). **The repository's PolyForm Noncommercial and CC BY-NC licences do
-not cover them**, and each provider's own terms apply.
+can be reproduced byte for byte (`make verify-data`). **The repository's MIT and CC BY licences do not
+cover them**, and each provider's own terms apply.
 
 | Data | Where | Source | Notes |
 |---|---|---|---|

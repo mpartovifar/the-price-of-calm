@@ -17,6 +17,7 @@ Reusable building blocks of the Zara vs Temu EDA.
     panel       panel prices and returns        (STEP G)
     panel_tests panel studies A, B and C        (STEP G)
     sourcing    sourcing-evidence log validator (author input)
+    i18n        dashboard text in en, es, de, nl
     viz         the four 300-DPI charts         (STEP D)
 
 The package deliberately contains NO analysis logic of its own: `main.py`
@@ -32,6 +33,7 @@ from . import (  # noqa: F401
     factors,
     features,
     holdout,
+    i18n,
     inference,
     ingestion,
     panel,
@@ -43,7 +45,7 @@ from . import (  # noqa: F401
 
 __all__ = [
     "config", "audit", "ingestion", "features", "analysis", "robustness", "inference",
-    "peers", "external", "holdout", "factors", "panel", "panel_tests", "sourcing", "viz",
+    "peers", "external", "holdout", "factors", "panel", "panel_tests", "sourcing", "i18n", "viz",
 ]
 
 

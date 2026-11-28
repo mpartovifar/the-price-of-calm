@@ -1,15 +1,17 @@
 """
 app.py
 ======
-Business dashboard for "The Price of Calm" (Inditex/Zara vs Temu's owner, PDD).
+Business dashboard for "The Price of Calm" (Inditex/Zara vs Temu's owner, PDD), in English,
+Spanish, German and Dutch (language buttons at the top of the sidebar).
 
 It answers three questions a business team asks, in this order:
   1. What is the answer, and how far can it be trusted?
-  2. Is Inditex really calmer? (live controls: years, crash threshold, real sessions)
+  2. Is Inditex really calmer? (live controls on the Calm tab: years, crash size, real sessions)
   3. Is there a wedding-season edge? (no, and how much the data could detect)
 
-Everything except the "Calm" tab is read from the committed tables in reports/tables/, so
-the dashboard can only show numbers the pipeline has published. It downloads nothing.
+Everything except the Calm tab is read from the committed tables in reports/tables/, so the
+dashboard can only show numbers the pipeline has published. It downloads nothing. All text
+lives in src/utils/i18n.py.
 
     streamlit run src/app.py        # needs: python src/main.py --offline (once)
 """
@@ -27,11 +29,22 @@ SRC_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SRC_DIR))
 
 from utils import analysis, config as cfg, viz  # noqa: E402
+from utils.i18n import LANGUAGES, tr, tr_list  # noqa: E402
+
+# must be the first Streamlit call, so the browser-tab title is fixed (English)
+st.set_page_config(page_title="The Price of Calm", page_icon="👗", layout="wide")
 
 viz.apply_style()
 C = cfg.COLORS
 
-st.set_page_config(page_title="The Price of Calm | Inditex vs Temu", page_icon="👗", layout="wide")
+with st.sidebar:
+    LANG = st.radio("Language / Idioma / Sprache / Taal", list(LANGUAGES), format_func=LANGUAGES.get, horizontal=True)
+
+
+def T(key: str, **fmt) -> str:
+    return tr(key, LANG, **fmt)
+
+
 st.markdown(
     f"""
     <style>
@@ -61,28 +74,21 @@ def table(name: str) -> pd.DataFrame | None:
     return None if frame is None else frame.reset_index()
 
 
-QUESTIONS = {
-    "H1a": "Did Inditex beat the Spanish market in April to June?",
-    "H1b": "Did Inditex beat Temu's owner in April to June?",
-    "H2": "Is Temu's owner more volatile than Inditex?",
-    "H3": "Does Inditex trade more heavily in April to June, net of dividend and results dates?",
-}
-
-
 def plain_holdout(holdout: pd.DataFrame) -> pd.DataFrame:
     """The pre-registered holdout in plain language: the question, what was found, the verdict."""
+    columns = tr_list("plain_cols", LANG)
     rows = []
     for _, r in holdout.iterrows():
         est = float(r["Estimate"])
-        found = f"{est:.1f}x volatility ratio" if r["Unit"] == "vol ratio" else f"{est:+.1f} {r['Unit']}"
+        found = T("found_ratio", x=f"{est:.1f}") if r["Unit"] == "vol ratio" else f"{est:+.1f} {r['Unit']}"
         verdict = str(r["Holdout verdict"])
         if verdict.startswith("CONFIRMED"):
-            plain = "Yes, confirmed"
+            answer = T("ans_yes")
         elif "wrong direction" in verdict:
-            plain = "No (the wrong way round)"
+            answer = T("ans_wrong")
         else:
-            plain = "Not proven (right direction, not significant)"
-        rows.append({"Question": QUESTIONS.get(r["ID"], r["Test"]), "What the data show": found, "Answer": plain})
+            answer = T("ans_weak")
+        rows.append(dict(zip(columns, (T(f"q_{r['ID']}"), found, answer), strict=True)))
     return pd.DataFrame(rows)
 
 
@@ -90,43 +96,31 @@ def card(kind: str, title: str, body: str) -> None:
     st.markdown(f'<div class="card {kind}"><h4>{title}</h4><p>{body}</p></div>', unsafe_allow_html=True)
 
 
+def rows_table(*keys: str, header: str) -> pd.DataFrame:
+    return pd.DataFrame([tr_list(k, LANG) for k in keys], columns=tr_list(header, LANG))
+
+
 if not (cfg.PROCESSED_DIR / "tidy_panel.csv").exists():
-    st.error("No processed data yet. Run the pipeline once, then reload this page.")
+    st.error(T("no_data"))
     st.code("python src/main.py --offline", language="bash")
     st.stop()
 
 PANEL = load_panel()
 RETURNS = PANEL.pivot(index="Date", columns="Ticker", values="Return")[cfg.TICKERS]
 GENUINE = PANEL.pivot(index="Date", columns="Ticker", values="GenuineSession").astype(bool)[cfg.TICKERS]
-NAMES = cfg.LABELS
+NAMES = {cfg.TARGET: "Inditex", cfg.COMPETITOR: "PDD (Temu)"}
 
-# --- sidebar: the controls -----------------------------------------------------------------
 with st.sidebar:
-    st.markdown("## The Price of Calm")
-    st.caption("An ongoing project: four rounds done, the open work is in KANBAN.md.")
-    years = sorted(RETURNS.index.year.unique())
-    year_range = st.select_slider("Years in the Calm tab", options=years, value=(years[0], years[-1]),
-                                  help="Recomputes the Calm tab for this period.")
-    threshold = st.slider("Crash day = a daily fall of at least (%)", -12.0, -2.0, 100 * cfg.CRASH_THRESHOLD, 0.5,
-                          help="Counts one-session shocks.")
-    real_only = st.checkbox("Real trading sessions only", value=False,
-                            help="Drops days filled forward when the other market was closed.")
-    st.caption(f"{len(RETURNS)} sessions, {RETURNS.index.min():%d %b %Y} to {RETURNS.index.max():%d %b %Y}. "
-               "Source: Yahoo Finance, adjusted close.")
-
-mask = (RETURNS.index.year >= year_range[0]) & (RETURNS.index.year <= year_range[1])
-returns = RETURNS.loc[mask]
-genuine = GENUINE.loc[mask]
-panel = PANEL[PANEL["Date"].dt.year.between(*year_range)]
+    st.markdown(f"## {T('sidebar_title')}")
+    st.caption(T("ongoing"))
+    st.caption(T("data_caption", n=len(RETURNS), a=f"{RETURNS.index.min():%d %b %Y}", b=f"{RETURNS.index.max():%d %b %Y}"))
 
 # --- header --------------------------------------------------------------------------------
-st.title("Is near-shoring paid for in returns, or in calm?")
-st.markdown(
-    "Inditex (Zara, made near its markets) against PDD Holdings (Temu, shipped from Chinese factories), "
-    "tested in four rounds, each stricter than the last. **This is an ongoing project, not a finished study.**"
-)
+st.title(T("title"))
+st.markdown(T("intro"))
+st.markdown(T("one_line"))
 
-tabs = st.tabs(["The answer", "Calm", "Seasonality", "Evidence trail", "Limits and next steps"])
+tabs = st.tabs([T("tab_answer"), T("tab_calm"), T("tab_season"), T("tab_evidence"), T("tab_limits")])
 
 # --- 1. the answer -------------------------------------------------------------------------
 with tabs[0]:
@@ -138,117 +132,97 @@ with tabs[0]:
     ratio_holdout = float(holdout.loc[holdout["ID"] == "H2", "Estimate"].iloc[0]) if holdout is not None else float("nan")
     c2 = panel_c.loc[panel_c["ID"] == "C2"].iloc[0] if panel_c is not None else None
     cols = st.columns(3)
-    cols[0].metric("Temu's owner vs Inditex, volatility", f"{ratio_v1:.1f}x", help="2021-2024, the data the tests were built on.")
-    cols[1].metric("Same ratio on unseen data", f"{ratio_holdout:.1f}x", help="2025-2026, pre-registered before download.")
-    cols[2].metric("Inditex vs European peers, idiosyncratic risk",
-                   f"{100 * (1 - float(c2['Value'])):.0f}% lower" if c2 is not None else "n/a",
-                   help="Ten-firm panel, 2010-2026; ratio of idiosyncratic volatilities.")
-    card("ok", "Holds: Inditex is calmer", "Far less volatile than Temu's owner, in the data that shaped the tests and in data that did not, "
-         "and about 40% less idiosyncratically volatile than comparable European fashion retailers.")
-    card("ko", "Does not hold: a wedding-season edge", "No seasonal return premium in 16 seasons. April's volume spike is mostly Inditex's ex-dividend date.")
-    card("warn", "Cannot be tested: that near-shoring is the reason",
-         "Inditex is the only large near-shored listed retailer, so near-shoring cannot be separated from everything else about the company. "
-         "Only about 48% of the Zara-Temu volatility gap is specific to Inditex.")
-    st.markdown("#### What this means for a business team")
-    st.markdown(
-        "- Treat Inditex's lower risk as a **fact about this company**, not as proof that moving production closer lowers risk.\n"
-        "- **Do not plan around a wedding-season premium**: the data do not show one.\n"
-        "- A 30-50 firm study with a documented sourcing measure would be needed to say more (draft protocol in the repository)."
-    )
+    cols[0].metric(T("m_vol"), f"{ratio_v1:.1f}x", help=T("m_vol_help"))
+    cols[1].metric(T("m_unseen"), f"{ratio_holdout:.1f}x", help=T("m_unseen_help"))
+    cols[2].metric(T("m_idio"), T("m_idio_value", p=f"{100 * (1 - float(c2['Value'])):.0f}") if c2 is not None else "n/a",
+                   help=T("m_idio_help"))
+    card("ok", T("card_ok_t"), T("card_ok_b"))
+    card("ko", T("card_ko_t"), T("card_ko_b"))
+    card("warn", T("card_warn_t"), T("card_warn_b"))
+    st.markdown(f"#### {T('biz_h')}")
+    st.markdown(f"- {T('biz_1')}\n- {T('biz_2')}\n- {T('biz_3')}")
 
 # --- 2. calm -----------------------------------------------------------------------------
 with tabs[1]:
-    st.markdown(f"### Risk, {year_range[0]} to {year_range[1]}")
+    st.markdown(f"##### {T('calm_controls')}")
+    ctrl = st.columns(3)
+    years = sorted(RETURNS.index.year.unique())
+    year_range = ctrl[0].select_slider(T("c_years"), options=years, value=(years[0], years[-1]), help=T("c_years_help"))
+    threshold = ctrl[1].slider(T("c_thr"), -12.0, -2.0, 100 * cfg.CRASH_THRESHOLD, 0.5, help=T("c_thr_help"))
+    real_only = ctrl[2].checkbox(T("c_real"), value=False, help=T("c_real_help"))
+    mask = (RETURNS.index.year >= year_range[0]) & (RETURNS.index.year <= year_range[1])
+    returns, genuine = RETURNS.loc[mask], GENUINE.loc[mask]
+    panel = PANEL[PANEL["Date"].dt.year.between(*year_range)]
+
+    st.markdown(f"### {T('risk_h', a=year_range[0], b=year_range[1])}")
     use = returns.where(genuine) if real_only else returns
     profile = analysis.h2_risk_profile(returns, genuine=genuine if real_only else None)
     cols = st.columns(4)
     for i, tk in enumerate((cfg.TARGET, cfg.COMPETITOR)):
         vol = float(profile.loc[(tk, "Full period"), "Ann_volatility_%"])
         crashes = int((use[tk].dropna() <= threshold / 100).sum())
-        cols[2 * i].metric(f"{NAMES[tk]}: annual volatility", f"{vol:.1f}%")
-        cols[2 * i + 1].metric(f"{NAMES[tk]}: crash days", f"{crashes}")
+        cols[2 * i].metric(T("m_annvol", c=NAMES[tk]), f"{vol:.1f}%")
+        cols[2 * i + 1].metric(T("m_crash", c=NAMES[tk]), f"{crashes}")
     fig = viz.chart2_return_distributions(panel, filename=None)
     st.pyplot(fig, width="stretch")
     plt.close(fig)
-    st.caption("Daily returns by regime. Dots are each stock's worst sessions. Chart labels are in English.")
+    st.caption(T("chart_cap"))
     vols = table("panel_c_vols.md")
     if vols is not None:
-        st.markdown("#### Idiosyncratic volatility by firm (annualised %, ten-firm panel)")
+        st.markdown(f"#### {T('vols_h')}")
         shown = vols.copy()
-        shown.columns = ["Group and firm", "Idiosyncratic volatility, %"]
+        shown.columns = tr_list("vols_cols", LANG)
         st.dataframe(shown, hide_index=True, width="stretch")
     decomposition = table("panel_c_decomposition.md")
     if decomposition is not None:
-        st.markdown("#### Where the Zara-Temu volatility gap comes from (exploratory)")
-        st.dataframe(decomposition[["Component", "Ratio", "Share_of_total_%"]], hide_index=True, width="stretch")
+        st.markdown(f"#### {T('decomp_h')}")
+        shown = decomposition[["Component", "Ratio", "Share_of_total_%"]].copy()
+        shown.columns = tr_list("decomp_cols", LANG)
+        st.dataframe(shown, hide_index=True, width="stretch")
 
 # --- 3. seasonality ------------------------------------------------------------------------
 with tabs[2]:
-    st.markdown("### Is there an April-to-June edge?")
+    st.markdown(f"### {T('season_h')}")
     holdout = table("holdout_verdicts.md")
-    st.markdown("**Pre-registered test on unseen 2025-2026 data** (written down before the data were downloaded)")
+    st.markdown(T("season_pre"))
     if holdout is not None:
         st.dataframe(plain_holdout(holdout), hide_index=True, width="stretch")
-        with st.expander("Technical detail: the statistical tests"):
+        with st.expander(T("tech_exp")):
             detail = holdout[["ID", "Test", "Estimate", "Unit", "p_Holm", "Holdout verdict"]].copy()
             detail["p_Holm"] = detail["p_Holm"].map(lambda p: "< 0.001" if p < 0.001 else f"{p:.3f}")
             st.dataframe(detail, hide_index=True, width="stretch")
-            st.caption("HAC = standard errors robust to day-to-day dependence. Holm = correction for running several tests.")
+            st.caption(T("tech_cap"))
     pooled = table("holdout_pooled.md")
     if pooled is not None:
         first = pooled.iloc[0]
-        st.markdown("**What six seasons can detect**")
-        st.metric("Smallest seasonal edge detectable against the IBEX", f"{float(first['MDE_%']):.1f}% per season",
-                  help="One-sided test, 80% power, six seasons.")
-        st.caption(f"Observed mean: {float(first['Mean_season_excess_%']):+.1f}% per season, which would need about "
-                   f"{int(float(first['Seasons_needed_for_observed_mean']))} seasons to detect. A null result rules out only larger effects.")
-    st.markdown("**April's volume spike**")
-    st.markdown("Inditex's volume rises about 29% in April to June, but about +10% (not significant) once the ex-dividend date, "
-                "results and index-expiry windows are removed. It is mostly a corporate-calendar effect.")
+        st.markdown(f"**{T('power_h')}**")
+        st.metric(T("power_m"), T("power_v", x=f"{float(first['MDE_%']):.1f}"), help=T("power_help"))
+        st.caption(T("power_cap", m=f"{float(first['Mean_season_excess_%']):+.1f}",
+                     n=int(float(first["Seasons_needed_for_observed_mean"]))))
+    st.markdown(f"**{T('vol_h')}**")
+    st.markdown(T("vol_t"))
 
 # --- 4. evidence trail ---------------------------------------------------------------------
 with tabs[3]:
-    st.markdown("### How the claim narrowed")
-    rounds = pd.DataFrame(
-        [("1. First pass (2021-2024)", "Calm and volume held; no alpha against Temu"),
-         ("2. Stricter tests (same data)", "Alpha against the IBEX no longer significant (Holm p = 0.063); April volume mostly the dividend"),
-         ("3. Pre-registered holdout (2025-2026)", "Only volatility confirmed (1.5x, p < 0.001)"),
-         ("4. Pre-registered panel (10 firms, 2010-2026)", "No seasonal premium; Inditex about 40% calmer than European peers")],
-        columns=["Round", "Result"])
-    st.dataframe(rounds, hide_index=True, width="stretch")
-    st.markdown("#### Each claim, round by round")
-    matrix = pd.DataFrame(
-        [("Seasonal alpha (April-June)", "Failed vs Temu", "p = 0.063 after correction", "-6.3 bps/day", "Not supported"),
-         ("Calm vs Temu's owner", "3.0x", "Confirmed", "1.5x, confirmed", "Supported"),
-         ("April volume spike", "+38%", "+10%, not significant", "+12.6%, not significant", "Not established")],
-        columns=["Claim", "First pass", "Stricter tests", "Unseen data", "Final"])
-    st.dataframe(matrix, hide_index=True, width="stretch")
-    st.caption("Zara's calm is the only claim that survived every round.")
-    with st.expander("Technical detail: the committed result tables"):
+    st.markdown(f"### {T('narrow_h')}")
+    st.dataframe(rows_table("rounds_1", "rounds_2", "rounds_3", "rounds_4", header="rounds_cols"), hide_index=True, width="stretch")
+    st.markdown(f"#### {T('matrix_h')}")
+    st.dataframe(rows_table("matrix_1", "matrix_2", "matrix_3", header="matrix_cols"), hide_index=True, width="stretch")
+    st.caption(T("matrix_cap"))
+    with st.expander(T("tech_tables")):
         verdicts = table("verdicts_v2.md")
         if verdicts is not None:
-            st.markdown("First pass next to the stricter re-test")
+            st.markdown(T("tech_t1"))
             st.dataframe(verdicts, hide_index=True, width="stretch")
         panel_verdicts = table("panel_verdicts.md")
         if panel_verdicts is not None:
-            st.markdown("Panel study: confirmatory tests")
+            st.markdown(T("tech_t2"))
             st.dataframe(panel_verdicts[["ID", "Test", "Estimate", "p_Holm", "Verdict"]], hide_index=True, width="stretch")
 
 # --- 5. limits and next steps --------------------------------------------------------------
 with tabs[4]:
-    st.markdown("### How far to trust it")
-    st.markdown(
-        "- **One near-shored firm.** Near-shoring cannot be isolated.\n"
-        "- **Six seasons are few.** Nulls are weak evidence.\n"
-        "- **PDD is an imperfect Temu proxy.**\n"
-        "- **No outside review yet** of the novelty claim, and the sourcing log was checked only by the author and Claude.\n"
-        "- Firms appear to choose proximity when risk rises, so a proximity-risk link may be reverse causality."
-    )
-    st.markdown("### Next")
-    st.markdown(
-        "1. Push and merge the work; find an outside reader.\n"
-        "2. Check the draft 37-firm sample list and collect sourcing evidence.\n"
-        "3. Review and register the v4 cross-section protocol, then run it.\n"
-        "4. Test the 2027 and 2028 seasons (already pre-registered)."
-    )
-    st.caption("Full list: KANBAN.md in the repository.")
+    st.markdown(f"### {T('limits_h')}")
+    st.markdown(T("limits_t"))
+    st.markdown(f"### {T('next_h')}")
+    st.markdown(T("next_t"))
+    st.caption(T("next_cap"))

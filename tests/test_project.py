@@ -933,6 +933,20 @@ class TestLicencias:
         assert "PolyForm" not in texto and "COMMERCIAL" not in texto
 
 
+class TestZenodo:
+    """Los metadatos de archivo son validos y coinciden con la citacion y la licencia."""
+
+    def test_los_metadatos_de_zenodo_son_validos_y_coherentes(self):
+        meta = json.loads((PROJECT_DIR / ".zenodo.json").read_text(encoding="utf-8"))
+        assert meta["creators"][0]["name"] == "Partovifar, Michael Arman"
+        assert meta["license"] == "mit" and meta["access_right"] == "open"
+        assert meta["upload_type"] == "software" and meta["version"].endswith("working-draft")
+        cff = (PROJECT_DIR / "CITATION.cff").read_text(encoding="utf-8")
+        assert meta["title"].split(":")[0] in cff
+        assert "DATA_NOTICE.md" in meta["description"]
+        assert "demonstrably calmer" in meta["description"]
+
+
 class TestIndiceDelReadme:
     """Todo fichero versionado se alcanza desde cada README (directamente, por su carpeta
     o a traves de otro documento enlazado)."""

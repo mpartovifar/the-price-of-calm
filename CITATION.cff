@@ -8,6 +8,7 @@ authors:
     orcid: "https://orcid.org/0009-0009-3267-8565"
 repository-code: "https://github.com/mpartovifar/the-price-of-calm"
 license: MIT
+doi: 10.5281/zenodo.24636457
 date-released: 2026-11-28
 abstract: "A pre-registered test of whether near-shoring (Inditex) pays off in returns or in calm, against cross-border ultra-fast fashion (Temu's owner). An ongoing project: Inditex is demonstrably calmer, but whether near-shoring makes it calmer remains an open empirical question."
 keywords:
@@ -15,3 +16,14 @@ keywords:
   - near-shoring
   - equity risk
   - fashion retail
+preferred-citation:
+  type: article
+  status: preprint
+  authors:
+    - given-names: "Michael Arman"
+      family-names: "Partovifar"
+      orcid: "https://orcid.org/0009-0009-3267-8565"
+  title: "The Price of Calm: supply-chain proximity, seasonality and risk in listed fashion retail. A pre-registered test of a business narrative."
+  year: 2026
+  doi: 10.5281/zenodo.24635861
+  notes: "Preprint, not peer reviewed."

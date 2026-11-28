@@ -51,6 +51,10 @@ licence field says MIT for the whole record, while the paper is CC BY 4.0 and th
 allows one licence per record, so keep MIT there (it is software) and say in the description that the
 paper is CC BY 4.0. Add the preprint DOI as a related identifier once you have it.
 
+## Published 2026-11-28
+
+Paper: <https://doi.org/10.5281/zenodo.24635861> (version 0.1: 10.5281/zenodo.24635862). Code: <https://doi.org/10.5281/zenodo.24636457> (v0.2.0-preprint: 10.5281/zenodo.24636458). Next: upload the PDF with the DOI as version 0.2 of the paper.
+
 ## After publishing
 
 1. Put the DOI in `CITATION.cff` and the READMEs.

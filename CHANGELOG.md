@@ -1,5 +1,10 @@
 ## [2.0.0-unreleased](https://github.com/mpartovifar/the-price-of-calm/compare/v0.2.0-preprint...v2.0.0-unreleased) (2026-11-28)
 
+### Documentation
+
+* add the Zenodo DOIs to the citation file, the READMEs and the kanban ([3d9cc6c](https://github.com/mpartovifar/the-price-of-calm/commit/3d9cc6ca5aebd03e3d476970f6d8b65ad6fc5209))
+* print the paper's DOI on the first page of the PDF ([d1e44da](https://github.com/mpartovifar/the-price-of-calm/commit/d1e44da894720b6f321a07d971f87cc40615f6ef))
+
 ## [0.2.0-preprint](https://github.com/mpartovifar/the-price-of-calm/compare/v0.1.0-working-draft...v0.2.0-preprint) (2026-11-28)
 
 ### Tests
@@ -12,6 +17,7 @@
 * add the Zenodo preprint sheet and mark the PDF as not peer reviewed ([34713bf](https://github.com/mpartovifar/the-price-of-calm/commit/34713bf4b042c8da703bd16d8b63dc354486c212))
 * add two figures and page numbers to the thesis PDF ([5daf2e3](https://github.com/mpartovifar/the-price-of-calm/commit/5daf2e3420c92be20d96d7c0bc55669f5cb3cb50))
 * point the Zenodo code release at the v0.2.0-preprint tag ([ad71b3e](https://github.com/mpartovifar/the-price-of-calm/commit/ad71b3e47fd6146fb247916c89562ff75f2da804))
+* regenerate CHANGELOG.md with the author email change ([9f58297](https://github.com/mpartovifar/the-price-of-calm/commit/9f58297e55ea75fbf32e6c80fd7dbd61ae3a6cae))
 * regenerate CHANGELOG.md with the literature scope and figures ([815f278](https://github.com/mpartovifar/the-price-of-calm/commit/815f278131b5135662e564cd9320e1133fda68af))
 * regenerate CHANGELOG.md with the ORCID ([26de297](https://github.com/mpartovifar/the-price-of-calm/commit/26de297f8e1bb6d1acf4eb3f5bdb6b95374df1d6))
 * regenerate CHANGELOG.md with the release tag ([c039a1d](https://github.com/mpartovifar/the-price-of-calm/commit/c039a1d81594ea8d99d0b38f0dc16c2eb0ea44cf))

@@ -1,5 +1,9 @@
 ## [2.0.0-unreleased](https://github.com/mpartovifar/the-price-of-calm/compare/v0.1.0-working-draft...v2.0.0-unreleased) (2026-11-28)
 
+### Tests
+
+* expect the preprint version label in the Zenodo metadata ([762ec5b](https://github.com/mpartovifar/the-price-of-calm/commit/762ec5b0561c46e904faa77a66767bd68b25161f))
+
 ### Documentation
 
 * add the author's ORCID to the citation and Zenodo metadata ([c24501f](https://github.com/mpartovifar/the-price-of-calm/commit/c24501f3c743e285f88193b4fb471f25b1d95812))
@@ -8,6 +12,7 @@
 * point the Zenodo code release at the v0.2.0-preprint tag ([7683fbd](https://github.com/mpartovifar/the-price-of-calm/commit/7683fbdaa15ee1fc332c2114d15952763729d1d6))
 * regenerate CHANGELOG.md with the literature scope and figures ([105cce5](https://github.com/mpartovifar/the-price-of-calm/commit/105cce52a7f1c072fe67a333c3c2d6387d7c068c))
 * regenerate CHANGELOG.md with the ORCID ([fd94e36](https://github.com/mpartovifar/the-price-of-calm/commit/fd94e36cf534d1ac4d948a39d0bd5d0295effeb4))
+* regenerate CHANGELOG.md with the release tag ([2f186e9](https://github.com/mpartovifar/the-price-of-calm/commit/2f186e988666c3fb3a9b06348db0e9372af56e13))
 * regenerate CHANGELOG.md with the Zenodo preparation ([f820247](https://github.com/mpartovifar/the-price-of-calm/commit/f820247567cacc40405c972a8937004a3ee5ae45))
 * regenerate CHANGELOG.md with the Zenodo preprint sheet ([a88112c](https://github.com/mpartovifar/the-price-of-calm/commit/a88112c00d0d84819a7ac444c8642be8f2639808))
 * scope the literature review to sources that were read ([05f03d9](https://github.com/mpartovifar/the-price-of-calm/commit/05f03d9bab4776e46ed06d1c20f1736e224c7ab7))

@@ -21,7 +21,7 @@ Publish the preprint first, then cite its DOI in the code record and the other w
 | Files | `thesis/The_Price_of_Calm_thesis.pdf` (the PDF whose first page carries the title and author) |
 | Resource type | Publication, then **Preprint** (or "Working paper" if offered) |
 | Title | The Price of Calm: supply-chain proximity, seasonality and risk in listed fashion retail. A pre-registered test of a business narrative. |
-| Authors | Partovifar, Michael Arman. Affiliation: Independent researcher. ORCID: add yours once registered (not in the repository) |
+| Authors | Partovifar, Michael Arman. Affiliation: Independent researcher. ORCID: 0009-0009-3267-8565 |
 | Publication date | The day you publish |
 | Description | The abstract below, then the status line |
 | Keywords | pre-registration; near-shoring; equity risk; fashion retail; idiosyncratic volatility; reproducible research |
@@ -54,6 +54,6 @@ paper is CC BY 4.0. Add the preprint DOI as a related identifier once you have i
 ## After publishing
 
 1. Put the DOI in `CITATION.cff` and the READMEs.
-2. Create your ORCID and Google Scholar profile (any Google account) and add the paper.
+2. Create your Google Scholar profile (any Google account) and add the paper.
 3. If Scholar has not found the paper after a few weeks, add it to the profile by hand.
 4. Optional second copy for readers in the field: SSRN or MPRA, the same PDF, "preprint" on the first page.

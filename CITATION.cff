@@ -5,6 +5,7 @@ type: software
 authors:
   - given-names: "Michael Arman"
     family-names: "Partovifar"
+    orcid: "https://orcid.org/0009-0009-3267-8565"
 repository-code: "https://github.com/mpartovifar/the-price-of-calm"
 license: MIT
 date-released: 2026-11-28

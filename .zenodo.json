@@ -3,7 +3,7 @@
   "upload_type": "software",
   "description": "A pre-registered, reproducible test of whether near-shoring (Inditex) pays off in returns or in calm, against cross-border ultra-fast fashion (Temu's owner, PDD). Ongoing project, not peer reviewed: Inditex is demonstrably calmer, but whether near-shoring makes it calmer remains an open empirical question. Includes the analysis code, frozen data, pre-registrations, a thesis manuscript (PDF), slide decks and a dashboard. The code is MIT; the paper and other documents are CC BY 4.0 (LICENSE-DOCS.md). Third-party data stays under its providers' terms (see DATA_NOTICE.md).",
   "creators": [
-    {"name": "Partovifar, Michael Arman"}
+    {"name": "Partovifar, Michael Arman", "orcid": "0009-0009-3267-8565"}
   ],
   "keywords": ["pre-registration", "near-shoring", "equity risk", "fashion retail", "reproducible research"],
   "license": "mit",

@@ -2,10 +2,12 @@
 
 ### Documentation
 
+* add the author's ORCID to the citation and Zenodo metadata ([c24501f](https://github.com/mpartovifar/the-price-of-calm/commit/c24501f3c743e285f88193b4fb471f25b1d95812))
 * add the Zenodo preprint sheet and mark the PDF as not peer reviewed ([5e358e9](https://github.com/mpartovifar/the-price-of-calm/commit/5e358e9a3367ed0f8ca01b03a1d4c157391d12eb))
 * add two figures and page numbers to the thesis PDF ([3f699bf](https://github.com/mpartovifar/the-price-of-calm/commit/3f699bf861db7c6d0878a44aba2d14f39d1749f2))
 * regenerate CHANGELOG.md with the literature scope and figures ([105cce5](https://github.com/mpartovifar/the-price-of-calm/commit/105cce52a7f1c072fe67a333c3c2d6387d7c068c))
 * regenerate CHANGELOG.md with the Zenodo preparation ([f820247](https://github.com/mpartovifar/the-price-of-calm/commit/f820247567cacc40405c972a8937004a3ee5ae45))
+* regenerate CHANGELOG.md with the Zenodo preprint sheet ([a88112c](https://github.com/mpartovifar/the-price-of-calm/commit/a88112c00d0d84819a7ac444c8642be8f2639808))
 * scope the literature review to sources that were read ([05f03d9](https://github.com/mpartovifar/the-price-of-calm/commit/05f03d9bab4776e46ed06d1c20f1736e224c7ab7))
 
 ## [0.1.0-working-draft](https://github.com/mpartovifar/the-price-of-calm/compare/79cd49b9f112869febef49a86dd03b1dc0e610b9...v0.1.0-working-draft) (2026-11-28)

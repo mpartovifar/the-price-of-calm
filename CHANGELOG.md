@@ -37,6 +37,7 @@
 
 ### Tests
 
+* check the citation file ([6ca63e9](https://github.com/mpartovifar/the-price-of-calm/commit/6ca63e9664be51e8bae6ea4bb9853d9e0c51ee95))
 * cover the dashboard's v2 tab and the corrected H3 card ([f2b6339](https://github.com/mpartovifar/the-price-of-calm/commit/f2b633920cfa7a30bd04bfd31a04397317cd5a7d))
 * cover the four dashboard languages and the adopted conclusion ([67f6f71](https://github.com/mpartovifar/the-price-of-calm/commit/67f6f717695d70999efa0ba4ee3299c7b2145c67))
 * cover the licences and the commercial-use notice ([33578f2](https://github.com/mpartovifar/the-price-of-calm/commit/33578f2a91fb96404108bcebb41614aca779f8db))
@@ -61,6 +62,7 @@
 
 ### Documentation
 
+* add a citation file so the work is credited to the author ([3ce0c97](https://github.com/mpartovifar/the-price-of-calm/commit/3ce0c97d118aa1e0d6fdae7f2cfdc0dfdd892a75))
 * add a guide for filling in the sourcing log ([32e7371](https://github.com/mpartovifar/the-price-of-calm/commit/32e73716031c582b5cb9d6ab1edb714459ae44d5))
 * add a kanban and a draft sample list for the cross-section ([89042e5](https://github.com/mpartovifar/the-price-of-calm/commit/89042e556edb9d77febcab027715a06d726e96a3))
 * add a novelty check of the closest existing literature ([53015b8](https://github.com/mpartovifar/the-price-of-calm/commit/53015b8dfe45703fa0394f27c939f297540c76d9))
@@ -104,6 +106,7 @@
 * regenerate CHANGELOG.md with the kanban, sample list and thesis PDF ([c177d42](https://github.com/mpartovifar/the-price-of-calm/commit/c177d4208f88aced89c3669bfe64e9906c2fad8e))
 * regenerate CHANGELOG.md with the languages and conclusion commits ([c34ccc0](https://github.com/mpartovifar/the-price-of-calm/commit/c34ccc0d82e1b72fadc083d7ffd8f0782dad4399))
 * regenerate CHANGELOG.md with the licence commit ([12e312e](https://github.com/mpartovifar/the-price-of-calm/commit/12e312e4e61f5bb7f60f98742e4e9f15b69fd25c))
+* regenerate CHANGELOG.md with the licence switch ([920a4cc](https://github.com/mpartovifar/the-price-of-calm/commit/920a4cc927ba4a2a114908b5f647375abdd842ac))
 * regenerate CHANGELOG.md with the literature, cleanup and v4 draft commits ([f5dca8b](https://github.com/mpartovifar/the-price-of-calm/commit/f5dca8b47956f694fc5ec110f17cbd5503ef61ae))
 * regenerate CHANGELOG.md with the panel study and thesis commits ([d283ec2](https://github.com/mpartovifar/the-price-of-calm/commit/d283ec28d922d23627f07a025bae850e60b7c62b))
 * regenerate CHANGELOG.md with the precision and extension commits ([cf45ef2](https://github.com/mpartovifar/the-price-of-calm/commit/cf45ef2a2add09468a18bd61b05fa1912a057c35))

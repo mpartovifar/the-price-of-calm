@@ -82,6 +82,34 @@ def to_markdown(frame: pd.DataFrame, filename: str, title: str) -> None:
     print(f"  Table saved -> reports/tables/{filename}")
 
 
+def from_markdown(filename: str) -> pd.DataFrame | None:
+    """
+    Read a table written by `to_markdown` back into a DataFrame, or None if the
+    file does not exist. The dashboard uses it so it can only ever show the
+    exact tables committed under reports/tables/, never a recomputed copy.
+
+    Numbers were written with thousands separators and four decimals; columns
+    whose cells all parse as numbers become floats, the rest stay text. A
+    multi-level index is kept as one text column, because markdown flattens it.
+    """
+    path = cfg.TABLES_DIR / filename
+    if not path.exists():
+        return None
+    rows = [
+        [cell.strip() for cell in line.strip().strip("|").split("|")]
+        for line in path.read_text(encoding="utf-8").splitlines()
+        if line.startswith("|")
+    ]
+    header, body = rows[0], [r for r in rows[2:] if len(r) == len(rows[0])]
+    frame = pd.DataFrame(body, columns=[h or "index" for h in header])
+    for column in frame.columns:
+        numeric = pd.to_numeric(frame[column].str.replace(",", "", regex=False),
+                                errors="coerce")
+        if numeric.notna().all():
+            frame[column] = numeric
+    return frame.set_index(frame.columns[0])
+
+
 # =============================================================================
 # H1. PERFORMANCE AND SEASONAL DECOUPLING
 # =============================================================================
@@ -241,7 +269,7 @@ def h1_within_ticker_tests(returns: pd.DataFrame) -> pd.DataFrame:
         off_season = returns.loc[~season_flag, ticker].dropna()
 
         t_stat, p_t = stats.ttest_ind(in_season, off_season, equal_var=False)
-        u_stat, p_u = stats.mannwhitneyu(
+        _, p_u = stats.mannwhitneyu(
             in_season, off_season, alternative="two-sided"
         )
 

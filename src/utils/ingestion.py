@@ -193,6 +193,82 @@ def load_cached() -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 # =============================================================================
+# 2-bis. CORPORATE CALENDARS  (results days and ex-dividend dates)
+# =============================================================================
+RAW_CALENDAR_CSV: Path = cfg.RAW_DIR / "itx_corporate_calendar.csv"
+MADRID_TZ = "Europe/Madrid"
+
+
+def download_corporate_calendar(
+    ticker: str = cfg.TARGET, path: Path = RAW_CALENDAR_CSV
+) -> pd.DataFrame:
+    """
+    Fetch a company's results-release dates and ex-dividend dates from Yahoo
+    (Inditex by default; the H&M peer control reuses it).
+
+    WHY: Inditex pays its dividend in two halves (ex-date late April and late
+    October) and publishes results in March, June, September and December.
+    Both move trading volume, and two of them fall inside or next to the BBC
+    window. H3 cannot attribute a Q2 volume bump to weddings without
+    controlling for them.
+
+    Yahoo stamps results releases in US Eastern time; converted to Madrid time
+    every timestamp lands on the release morning, so the Madrid calendar date
+    is the event session (Stockholm shares the same time zone, so the rule
+    holds for H&M too). The whole calendar is cached (it is not outcome data:
+    these dates are published months in advance).
+    """
+    tk = yf.Ticker(ticker)
+    earnings = tk.get_earnings_dates(limit=60)
+    if earnings is None or earnings.empty:
+        raise RuntimeError("Yahoo returned no earnings dates")
+    results = pd.DataFrame(
+        {
+            "Date": earnings.index.tz_convert(MADRID_TZ).tz_localize(None).normalize(),
+            "Event": "results",
+            "Value": earnings["Reported EPS"].to_numpy(),
+        }
+    )
+    dividends = tk.dividends
+    exdiv = pd.DataFrame(
+        {
+            "Date": dividends.index.tz_convert(MADRID_TZ).tz_localize(None).normalize(),
+            "Event": "ex_dividend",
+            "Value": dividends.to_numpy(),
+        }
+    )
+    calendar = (
+        pd.concat([results, exdiv], ignore_index=True)
+        .query("Date >= '2020-01-01'")
+        .sort_values(["Date", "Event"])
+        .reset_index(drop=True)
+    )
+    calendar["Source"] = "Yahoo Finance via yfinance (get_earnings_dates, dividends)"
+    calendar.to_csv(path, index=False, date_format="%Y-%m-%d")
+    print(f"  Corporate calendar cached -> {path.name} "
+          f"({len(calendar)} events)")
+    return calendar
+
+
+def load_corporate_calendar(
+    refresh: bool = False, ticker: str = cfg.TARGET, path: Path = RAW_CALENDAR_CSV
+) -> pd.DataFrame:
+    """
+    Cached corporate calendar; `refresh=True` tries Yahoo first and falls back
+    to the cache if the (unofficial) earnings endpoint fails.
+    """
+    if refresh:
+        try:
+            return download_corporate_calendar(ticker, path)
+        except Exception as error:  # noqa: BLE001 - any Yahoo failure -> cache
+            print(f"  [WARN] corporate calendar download failed ({error}); "
+                  "using the cached copy.")
+    if not path.exists():
+        raise FileNotFoundError(f"Missing {path}. Run online once.")
+    return pd.read_csv(path, parse_dates=["Date"])
+
+
+# =============================================================================
 # 3. CALENDAR ALIGNMENT  (the data-hygiene centrepiece)
 # =============================================================================
 def align_calendar(

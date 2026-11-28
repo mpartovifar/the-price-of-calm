@@ -1,0 +1,6 @@
+{
+  "name": "the-price-of-calm",
+  "version": "2.0.0-unreleased",
+  "description": "Metadata read by conventional-changelog to head CHANGELOG.md. This is a Python project; the file exists only for make changelog.",
+  "repository": { "type": "git", "url": "https://github.com/mpartovifar/the-price-of-calm" }
+}

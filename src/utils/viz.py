@@ -232,7 +232,7 @@ def chart1_cumulative_returns(
     )
     ax.legend(
         [h for h, _ in pairs],
-        [l for _, l in pairs],
+        [label for _, label in pairs],
         loc="upper left",
         ncol=2,
         handlelength=1.8,
@@ -346,7 +346,7 @@ def chart2_return_distributions(
         zorder=2,
     )
     ax.annotate(
-        f"{100 * cfg.CRASH_THRESHOLD:.0f}% day  (reputational shock threshold)",
+        f"{100 * cfg.CRASH_THRESHOLD:.0f}% shock day",
         xy=(1.48, 100 * cfg.CRASH_THRESHOLD),
         xytext=(0, 9),
         textcoords="offset points",
@@ -417,7 +417,7 @@ def chart2_return_distributions(
     _headline(
         fig,
         ax,
-        "Near-shoring compresses the downside tail; cross-border logistics does not",
+        "Inditex has a thinner downside tail than Temu's owner",
         "Daily total returns by regime. Dots = each ticker's worst 5% of "
         "sessions (historical VaR tail), drawn individually.\n"
         f"Annualised volatility: Inditex {std_itx * annualiser:.1f}% vs "
@@ -640,9 +640,8 @@ def chart4_correlation_heatmaps(
 
     fig.subplots_adjust(top=0.72, bottom=0.22, wspace=0.30)
 
-    def _add_colorbar(axes_subset, limit: float, label: str, x0: float,
-                      width: float) -> None:
-        """Draw an explicitly labelled horizontal scale under given panels."""
+    def _add_colorbar(limit: float, label: str, x0: float, width: float) -> None:
+        """Draw an explicitly labelled horizontal scale under the panels."""
         cax = fig.add_axes([x0, 0.10, width, 0.035])
         mappable = plt.cm.ScalarMappable(
             cmap=diverging, norm=plt.Normalize(-limit, limit)
@@ -653,13 +652,13 @@ def chart4_correlation_heatmaps(
         cbar.ax.tick_params(length=0, labelsize=9.5, colors=C["ink_muted"])
 
     _add_colorbar(
-        axes[:2], 1.0,
+        1.0,
         "Pearson correlation of daily returns   "
         "(red = move opposite | grey = unrelated | blue = move together)",
         0.09, 0.50,
     )
     _add_colorbar(
-        axes[2:], delta_limit,
+        delta_limit,
         f"Change in correlation - NOTE: different scale (+/-{delta_limit:.2f})",
         0.68, 0.25,
     )

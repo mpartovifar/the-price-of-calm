@@ -1,225 +1,125 @@
-# Zara vs Temu: ¿puede un avión chino llegar a tiempo a una boda española?
+# El precio de la calma
 
-> 🌍 **Español** · [English](README.md)
+[English](README.md) · **Español** · [Deutsch](README.de.md)
 
-## ▶ Resumen rápido
+![El precio de la calma: resultados clave](presentation/infographic.es.png)
 
-[![Ver el resumen de 7 minutos](presentation/overview_poster.jpg)](https://github.com/mpartovifar/the-price-of-calm/releases/download/v1.0-bootcamp/Zara_s_Event_Armor.mp4)
+> **Un proyecto en curso, no terminado.** Hay cuatro rondas hechas; el trabajo abierto está en
+> [`KANBAN.md`](KANBAN.md). Lea los [límites](#estado-y-límites) antes de citar una cifra.
 
-*Un recorrido visual de 7 minutos por todo el estudio — la pregunta, la prueba y
-lo que dicen los datos. Haz clic en la imagen para descargarlo; las diapositivas están en la [release v1.0-bootcamp](https://github.com/mpartovifar/the-price-of-calm/releases/tag/v1.0-bootcamp).*
+Contraste preregistrado de una historia de negocio: *¿el near-shoring (Inditex/Zara) se paga en
+rentabilidad o en calma, frente a la moda ultrarrápida transfronteriza (el dueño de Temu, PDD)?*
+Proyecto de portafolio de ciencia de decisiones: pipeline de datos, inferencia, preregistro,
+pruebas, panel interactivo y borrador de tesis. Proyecto de Análisis Exploratorio de Datos,
+Bootcamp de Data Science, The Bridge.
 
-**Exploratory Data Analysis — Módulo Data Analysis | Bootcamp Data Science, The Bridge**
+## La respuesta
 
-Análisis exploratorio del *near-shoring* ágil occidental (Inditex / Zara) frente
-al *ultra-fast fashion* chino transfronterizo (PDD Holdings / Temu), usando como
-banco de pruebas una ventana cultural que no se puede enviar por avión: **la
-Temporada de BBC** — Bodas, Bautizos y Comuniones, de abril a junio en España.
+**Una sola afirmación sobrevive a todas las rondas: Inditex es mucho más estable que el dueño
+de Temu (3,0 veces menos volátil en 2021-2024, 1,5 veces con datos 2025-2026 no vistos) y
+alrededor de un 40% menos volátil de forma idiosincrática que minoristas de moda europeos
+comparables.** No hay prima de rentabilidad estacional (16 temporadas), el pico de volumen de
+abril es sobre todo la fecha ex-dividendo de Inditex, e Inditex es el único gran minorista
+cotizado con near-shoring, así que los datos **no pueden decir que el near-shoring sea la causa**.
 
-<p align="center">
-  <img src="reports/figures/01_H1_cumulative_returns.png" width="820">
-</p>
+## Cómo se acotó la afirmación
 
----
-
-## El caso de negocio
-
-De abril a junio, España celebra su temporada de bodas, bautizos y comuniones.
-No es una campaña comercial más: es un acontecimiento social con código de
-vestimenta, fotografías que duran décadas y tolerancia **cero** a tres cosas
-que un envío transfronterizo no puede garantizar — que el paquete llegue antes
-del día de la ceremonia, que la talla sea la correcta, y que el tejido no
-transparente en las fotos.
-
-Resultado: la clienta acude a la tienda física a por la *colección de invitada*,
-se prueba la prenda y la recoge en 24 h, **a precio completo**. Esa es la
-ventaja que el near-shoring monetiza. Este proyecto la busca en los datos de
-mercado.
-
-| | Ticker | Papel |
+| Ronda | Qué hizo | Resultado |
 |---|---|---|
-| **Target** | `ITX.MC` | Inditex — fabricación ágil en España, Portugal, Marruecos y Turquía (~15 días de diseño a percha) |
-| **Competidor** | `PDD` | PDD Holdings (Temu) — proxy cotizado del modelo Shein: carga aérea directa de fábrica china |
-| **Benchmark** | `^IBEX` | IBEX 35 — referencia del mercado español |
+| 1. Primera pasada | Tres hipótesis, 2021-2024, ventanas de evento | La calma y el volumen aguantaron; sin alfa frente a Temu |
+| 2. Pruebas más estrictas | Errores HAC, modelo de mercado, controles de calendario, corrección de Holm | El alfa frente al IBEX deja de ser significativo (p = 0,063); el volumen de abril es sobre todo el dividendo |
+| 3. Muestra reservada | Temporadas 2025-2026; contrastes y resultados esperados registrados antes de descargar los datos | Solo la volatilidad se confirma (1,5x, p < 0,001) |
+| 4. Panel | Diez empresas, 2010-2026, factores Fama-French, dos eras, índice de presión de cadenas de suministro | Sin prima estacional; Inditex un 40% más estable que los pares europeos |
 
-**Datos:** Yahoo Finance vía `yfinance` · 2021-01-01 → 2024-11-01 · 991 sesiones
+El trabajo abierto está en [`PREREGISTRATION_V4.md`](PREREGISTRATION_V4.md): un protocolo borrador
+para una muestra de 30-50 empresas. Su cálculo de potencia muestra que el margen de equivalencia
+del 15% propuesto al principio no se puede contrastar con ese tamaño.
 
----
+## Qué leer después
 
-## Hipótesis y resultados
+| Archivo | Contenido |
+|---|---|
+| [`KANBAN.md`](KANBAN.md) | Qué está hecho y qué sigue (en inglés) |
+| [`DEFENSE.md`](DEFENSE.md) | Marcador, amenazas a la validez, preguntas difíciles (en inglés) |
+| [`thesis/The_Price_of_Calm_thesis.pdf`](thesis/The_Price_of_Calm_thesis.pdf) | El manuscrito hasta ahora, en un solo PDF (en inglés) |
+| [`thesis/`](thesis/README.es.md) | Borrador de tesis, notas de literatura, revisión de novedad, decisiones adoptadas |
+| [`PREREGISTRATION.md`](PREREGISTRATION.md), [`PREREGISTRATION_PANEL.md`](PREREGISTRATION_PANEL.md), [`PREREGISTRATION_EXTENSION.md`](PREREGISTRATION_EXTENSION.md) | Muestra reservada, panel y la ampliación 2027-2028, fijados antes de sus datos |
+| [`reports/`](reports/) | Cada tabla y figura detrás de las cifras anteriores, p. ej. [`verdicts.md`](reports/tables/verdicts.md) |
+| [`presentation/`](presentation/) | Presentaciones (inglés, español, alemán), generadas desde `content.py` |
+| [`src/data/sourcing/`](src/data/sourcing/README.es.md) | Registro de evidencia del modelo de aprovisionamiento de cada empresa |
+| [`CHANGELOG.md`](CHANGELOG.md), [`Makefile`](Makefile), [`requirements.txt`](requirements.txt), [`tests/`](tests/), [`.github/workflows/`](.github/workflows/tests.yml) | Historial, comandos, dependencias, pruebas y CI |
 
-Las tres hipótesis se formularon **antes** de mirar los datos, y las tres son
-falsables. Una de ellas no se cumple — y es la más interesante.
+## Mapa del repositorio
 
-| # | Hipótesis | Veredicto | Evidencia |
-|---|---|---|---|
-| **H1** | Zara genera alpha en temporada BBC frente al IBEX **y** frente a Temu | ❌ **No se cumple** | Bate al IBEX (+13,5 pb/día, p=0,026) pero **no** a PDD (−10,7 pb/día, n.s.) |
-| **H2** | Zara tiene menor volatilidad y menos días de desplome que Temu | ✅ **Se cumple** | 24,9% vs 75,6% anualizada (3,0×) · Levene p<0,001 · 5 vs 87 días por debajo de −5% |
-| **H3** | El volumen de Zara repunta de forma consistente en Q2 | ✅ **Se cumple, con matiz** | +38,3% vs resto del año · 4/4 años · p<0,001 — pero concentrado en **abril** |
+Cada archivo y carpeta es accesible desde aquí (datos, informes y capítulos de la tesis a través de sus carpetas).
 
-### La conclusión
+| Ruta | Contenido |
+|---|---|
+| [`src/main.py`](src/main.py) | Pipeline (CLI): ingesta, variables, contrastes, gráficos, veredictos |
+| [`src/app.py`](src/app.py) | Panel de Streamlit para equipos de negocio (inglés, español, alemán, neerlandés): respuesta, calma, estacionalidad, evidencia, límites |
+| [`src/memoria.ipynb`](src/memoria.ipynb) | Cuaderno de la memoria, ya ejecutado |
+| [`src/notebooks/01_sandbox.ipynb`](src/notebooks/01_sandbox.ipynb) | Cuaderno sandbox |
+| [`src/data/`](src/data/) | CSV congelados con sumas de control: raw, holdout, panel, processed, sourcing |
+| [`tests/`](tests/) | Batería de pruebas, sin red |
+| [`reports/`](reports/) | Tablas y figuras generadas |
+| [`thesis/`](thesis/) | Capítulos del manuscrito, carpeta de propuesta, referencias, generador del PDF |
+| [`thesis/tools/check_references.py`](thesis/tools/check_references.py) | Comprueba las referencias con Crossref |
+| [`presentation/`](presentation/) | Generadores de presentación e infografía y las tres infografías |
+| [`Makefile`](Makefile) | Atajos: `make help` |
+| [`requirements.txt`](requirements.txt) | Rangos de dependencias |
+| [`requirements-lock.txt`](requirements-lock.txt) | Versiones exactas verificadas |
+| [`ruff.toml`](ruff.toml) | Reglas de lint |
+| [`.github/workflows/tests.yml`](.github/workflows/tests.yml) | CI: lint y pruebas en cada push |
+| [`.changelog.cjs`](.changelog.cjs) | Ajustes del generador del changelog |
+| [`.changelog-package.json`](.changelog-package.json) | Archivo de paquete del generador del changelog |
+| [`.gitignore`](.gitignore) | Archivos fuera de git |
+| [`CITATION.cff`](CITATION.cff), [`.zenodo.json`](.zenodo.json), [`LICENSE`](LICENSE), [`LICENSE-DOCS.md`](LICENSE-DOCS.md), [`DATA_NOTICE.md`](DATA_NOTICE.md) | MIT para el código, CC BY 4.0 para documentos, aviso sobre datos de terceros; [`CONTACT.md`](CONTACT.md): crédito y cómo contactar al autor |
+| **Módulos de `src/utils/`** | [`__init__.py`](src/utils/__init__.py); [`config`](src/utils/config.py) parámetros, rutas, paleta; [`audit`](src/utils/audit.py) registro de formas y control de NaN; [`ingestion`](src/utils/ingestion.py) descarga, caché, alineación de calendarios; [`features`](src/utils/features.py) rendimientos, base 100, máscara de eventos; [`analysis`](src/utils/analysis.py) tablas y contrastes de H1, H2 y H3; [`robustness`](src/utils/robustness.py) ventanas placebo, por temporada, intervalos; [`inference`](src/utils/inference.py) errores HAC, controles de calendario, Holm; [`peers`](src/utils/peers.py) H&M como control del mismo modelo; [`external`](src/utils/external.py) bodas y ventas de ropa del INE; [`holdout`](src/utils/holdout.py) contraste preregistrado fuera de muestra; [`factors`](src/utils/factors.py) factores Fama-French e índice de cadenas de suministro; [`panel`](src/utils/panel.py) precios y rendimientos del panel; [`panel_tests`](src/utils/panel_tests.py) estudios de panel A, B y C; [`sourcing`](src/utils/sourcing.py) validador del registro de aprovisionamiento; [`i18n`](src/utils/i18n.py) textos del panel en cuatro idiomas; [`viz`](src/utils/viz.py) los cuatro gráficos a 300 DPI |
 
-**El near-shoring no se cobra en rentabilidad, se cobra en ausencia de sustos.**
-Zara no batió a Temu durante la temporada de bodas (H1 rechazada), pero entregó
-un **+131,8%** de rentabilidad total con un **24,9%** de volatilidad, frente al
-**−27,7%** de PDD con un **75,6%**. Y durante la temporada BBC, Inditex no tuvo
-**ni una sola** sesión por debajo del −5%; el peor día de PDD en todo el periodo
-fue **−28,5%**.
-
----
-
-## Estructura del proyecto
-
-```
-my-eda-project/
-├── README.md                    # inglés (principal)
-├── README.es.md                 # este documento (español)
-├── SETUP.md / SETUP.en.md       # guía de instalación paso a paso (ES / EN)
-├── requirements.txt
-├── tests/
-│   └── test_project.py          # 85 tests de verificación
-├── presentation/                # el entregable de presentación
-└── src/
-    ├── main.py                  # pipeline end-to-end (CLI)
-    ├── app.py                   # demo interactivo (Streamlit)
-    ├── memoria.ipynb            # MEMORIA: el desarrollo completo, ejecutado
-    ├── data/
-    │   ├── raw/                 # payload sin tocar de yfinance (caché)
-    │   └── processed/           # tablas listas para análisis
-    ├── notebooks/
-    │   └── 01_sandbox.ipynb     # pruebas y exploración previa
-    └── utils/
-        ├── config.py            # parámetros, rutas, paleta
-        ├── audit.py             # ledger de formas y guardas de NaN
-        ├── ingestion.py         # descarga, caché, alineación de calendarios
-        ├── features.py          # retornos, base 100, máscara de evento
-        ├── analysis.py          # tablas y tests de H1 / H2 / H3
-        └── viz.py               # los 4 gráficos a 300 DPI
-└── reports/
-    ├── figures/                 # 4 PNG a 300 DPI para la presentación
-    └── tables/                  # 16 tablas en markdown + ledger de auditoría
-```
-
----
-
-## Cómo ejecutarlo
-
-> 📖 **¿Primera vez?** [**SETUP.md**](SETUP.md) lo explica todo paso a paso,
-> desde instalar Python hasta lanzar la app — sin dar por supuesto nada.
+## Reproducir
 
 ```bash
-# 1. Entorno virtual
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1      # Windows PowerShell
-source .venv/Scripts/activate     # Windows Git Bash
-source .venv/bin/activate         # macOS / Linux
-python -m pip install -r requirements.txt
-
-# 2. Análisis completo
-python src/main.py                # descarga datos frescos de Yahoo Finance
-python src/main.py --offline      # reejecuta desde la caché en src/data/raw/
-python src/main.py --no-charts    # solo tablas (iteración rápida)
-
-# 3. Demo interactivo
-streamlit run src/app.py
-
-# 4. Memoria
-jupyter lab src/memoria.ipynb
-
-# 5. Verificar que todo funciona (85 tests, ~50 s)
-python -m pytest tests/ -v
+source .venv/bin/activate            # Windows Git Bash: source .venv/Scripts/activate
+python -m pip install -r requirements.txt     # versiones exactas: requirements-lock.txt
+python src/main.py --offline         # pipeline completo con los datos congelados (sin red)
+python -m pytest tests/ -q           # la batería de pruebas, alrededor de un minuto
+streamlit run src/app.py             # panel interactivo
+python presentation/build.py         # presentaciones e infografías en en, es, de
+python thesis/build_pdf.py           # el manuscrito de la tesis en un PDF (requiere LibreOffice)
 ```
 
-La memoria **ya viene ejecutada** (se lee en GitHub sin instalar nada) y se
-reejecuta entera sin conexión, porque reutiliza la caché.
+`make help` lista los atajos (`make analysis`, `make panel`, `make holdout`, `make test`,
+`make lint`, `make deck`, `make verify-data`). Una prueba falla si cambia algún CSV congelado,
+porque Yahoo Finance revisa su historial; las cifras anteriores se rastrean hasta los bytes
+exactos del repositorio.
 
----
+## Estado y límites
 
-## Demo interactivo
+* Seis temporadas son pocas: frente al IBEX solo se detecta un exceso medio superior a ~10,5% por
+  temporada (~36% frente a PDD), y el +4,4% observado necesitaría unas 26 temporadas. Un resultado nulo
+  solo descarta efectos mayores. PDD es un proxy imperfecto de Temu.
+* Con una sola empresa con near-shoring no se puede aislar su efecto. El registro de aprovisionamiento
+  se apoya en afirmaciones cualitativas de informes anuales de 2025 y lo revisaron el autor y Claude;
+  nadie fuera del proyecto ha revisado la afirmación de novedad.
+* La tesis es un borrador de trabajo, no un doctorado terminado. Véase [`thesis/`](thesis/README.es.md).
 
-`streamlit run src/app.py` levanta un dashboard de 6 pestañas pensado como
-apoyo a la presentación: cada hipótesis combina su gráfico definitivo a 300 DPI
-con controles que recalculan los números **en directo** delante del público.
+## Conclusiones
 
-Dos momentos preparados para la defensa:
+Este estudio encuentra que Inditex presenta una volatilidad de la rentabilidad bursátil sustancialmente menor que PDD Holdings, el dueño de Temu. La diferencia es de aproximadamente el triple durante 2021–2024 y sigue siendo significativa, en torno a 1,5 veces, en los datos 2025–2026 no vistos. Inditex muestra además una volatilidad idiosincrática aproximadamente un 40% menor que la de minoristas de moda europeos comparables. La persistencia de estos resultados a lo largo de cuatro rondas de pruebas cada vez más exigentes indica que la menor volatilidad de Inditex es un hallazgo descriptivo robusto y no un artefacto de una sola especificación.
 
-* **«¿Y si tu limpieza de datos está creando el resultado?»** → marca *«Solo
-  sesiones reales»*: excluye todos los días imputados por forward-fill y la
-  conclusión de H2 no se mueve.
-* **El umbral de desplome** → llévalo a −10%: Zara se queda en **0 sesiones**,
-  Temu en **12**.
+Sin embargo, los hallazgos no establecen que el near-shoring cause esta mayor estabilidad. Solo aproximadamente el 48% de la diferencia de volatilidad entre Inditex y PDD parece específico de Inditex, lo que sugiere que las diferencias entre los dos tipos de negocio explican una parte sustancial de la brecha observada. Además, Inditex es el único gran minorista cotizado de la comparación con un modelo de near-shoring claramente identificado, lo que impide aislar el efecto independiente de la geografía del aprovisionamiento.
 
----
+El estudio tampoco encuentra evidencia de una prima de rentabilidad estacional asociada a la temporada de bodas española en las 16 temporadas examinadas. El aumento observado del volumen de negociación en abril se explica en gran medida por la fecha ex-dividendo de Inditex y no por un efecto estacional del negocio. No obstante, la potencia estadística de los contrastes estacionales es limitada, por lo que la ausencia de una prima detectada no debe interpretarse como prueba definitiva de que ese efecto no exista.
 
-## Tests
+En conjunto, la evidencia sugiere que el perfil de Inditex en el mercado financiero se caracteriza más claramente por una estabilidad relativa que por rentabilidades superiores o una ventaja estacional detectable. Esto ofrece un punto de partida útil para examinar si un aprovisionamiento geográficamente más cercano se asocia con resiliencia financiera, pero no demuestra que el near-shoring en sí mismo cree valor para el accionista.
 
-```bash
-python -m pytest tests/ -v
-```
+Una prueba más concluyente exigiría un estudio transversal preregistrado de aproximadamente 30–50 minoristas cotizados, con una medida documentada y comparable de proximidad de aprovisionamiento. Esa investigación ayudaría a distinguir los efectos de la estrategia de aprovisionamiento de las características propias de cada empresa y las diferencias entre sectores.
 
-**85 tests** en [`tests/test_project.py`](tests/test_project.py), sin necesidad
-de conexión. Cubren diez bloques: estructura del repositorio, ingesta,
-**higiene de datos**, feature engineering, análisis estadístico, **los
-veredictos de las tres hipótesis**, gráficos, dashboard, notebooks y enlaces de
-la documentación.
+La conclusión central es, por tanto, que Inditex es demostrablemente más estable, pero si el near-shoring la hace más estable sigue siendo una cuestión empírica abierta.
 
-Los más valiosos son los que blindan las conclusiones: si algún día los datos
-dejaran de respaldar lo que dicen la memoria y la presentación, los tests
-avisan **antes** de la defensa, no durante.
+**Cuánto vale.** Como conocimiento nuevo, poco: el resultado principal es descriptivo, y el trabajo publicado más próximo (Jain y Wu, 2023) ya vincula medidas de aprovisionamiento basadas en importaciones con la rentabilidad. Como demostración de método es sólido: preregistrado, acotado ronda a ronda, con los fallos declarados.
 
----
+El estado completo actual de la tesis está en [`thesis/The_Price_of_Calm_thesis.pdf`](thesis/The_Price_of_Calm_thesis.pdf) (en inglés, se regenera con `make thesis-pdf`); el trabajo abierto está en [`KANBAN.md`](KANBAN.md).
 
-## Higiene de datos: las decisiones que sostienen el análisis
-
-Lo que más puede tumbar un proyecto de datos es perder filas sin darse cuenta.
-Aquí cada transformación se audita:
-
-**1. `Adj Close`, no `Close`.** Inditex reparte cada año dividendo ordinario más
-extraordinario. Sobre el cierre bruto, cada fecha *ex-dividendo* aparece como un
-desplome del ~3% que nunca existió — e inflaría artificialmente el riesgo de
-Inditex, que es justo lo que mide H2. Se descarga con `auto_adjust=False` y hay
-*fallback* explícito con aviso si una versión futura de `yfinance` retira la
-columna.
-
-**2. Forward-fill, nunca `.dropna()`.** Madrid y Nueva York no comparten
-festivos. Un `.dropna()` general habría destruido **35 filas (3,5% de la
-muestra)**: todos los días en los que *alguno* de los dos mercados cerraba. Y el
-sesgo no sería aleatorio — la Semana Santa cae siempre en marzo/abril, justo en
-el borde de la ventana estudiada. Se aplica `.ffill()` (un mercado cerrado no
-ha publicado información nueva) y solo se eliminan los `NaN` de frontera.
-
-**3. El volumen NO se rellena.** Un mercado cerrado negoció cero acciones.
-Arrastrar la sesión anterior a un festivo inventaría liquidez — precisamente la
-magnitud que mide H3. Los festivos se dejan como `NaN` y las medias mensuales se
-calculan solo sobre sesiones reales.
-
-**4. Control de robustez del forward-fill.** Cada día rellenado produce un
-retorno de 0,00%, y los ceros reducen la desviación típica. Como H2 afirma que
-Zara es *menos* volátil, H2 se calcula **dos veces**: sobre el panel completo y
-solo sobre sesiones reales. La conclusión no cambia — el resultado es una
-propiedad de las empresas, no de la limpieza.
-
-**5. Ledger de auditoría.** `reports/tables/audit_ledger.md` registra filas y
-columnas en cada paso. Las dos únicas variaciones de tamaño están justificadas:
-−1 fila en los retornos (el primer día no tiene `t−1`) y +1 en el acumulado (el
-ancla base 100).
-
----
-
-## Stack técnico
-
-`Python` · `pandas` · `numpy` · `scipy` (Welch, Mann-Whitney, Wilcoxon, Levene /
-Brown-Forsythe, test F) · `matplotlib` · `seaborn` · `yfinance` · `Streamlit` ·
-`Jupyter`
-
----
-
-## Limitaciones declaradas
-
-Correlación no es causalidad: medimos que el patrón existe, no que las bodas lo
-causen. PDD es un proxy imperfecto de Shein (incluye Pinduoduo, que no compite
-con Zara). Las series están en divisa local — convertir a una única divisa
-habría mezclado la volatilidad del EUR/USD en el perfil de riesgo de PDD. Solo
-hay 4 temporadas BBC en la ventana, y el periodo incluye la reapertura
-post-COVID y el shock inflacionista de 2022. La sección 8.3 de la memoria lo
-desarrolla.
+Licencia MIT para el código ([`LICENSE`](LICENSE)), CC BY 4.0 para documentos, presentaciones y figuras ([`LICENSE-DOCS.md`](LICENSE-DOCS.md)); cite al autor y salude ([`CONTACT.md`](CONTACT.md)); los datos de terceros siguen los términos de sus proveedores ([`DATA_NOTICE.md`](DATA_NOTICE.md)) · Autor: Michael Arman Partovifar

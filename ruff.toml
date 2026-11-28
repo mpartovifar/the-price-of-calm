@@ -1,0 +1,13 @@
+# Lint configuration - run with `make lint` (or `ruff check src tests`).
+# Rule set kept deliberately small: real errors (pyflakes), syntax-level
+# pycodestyle checks and import order. Formatting is not enforced.
+target-version = "py312"
+line-length = 100
+# Notebooks import after a sys.path bootstrap cell by design.
+extend-exclude = ["*.ipynb"]
+
+[lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[lint.isort]
+combine-as-imports = true

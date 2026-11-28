@@ -40,14 +40,25 @@ import argparse
 import sys
 from pathlib import Path
 
-import matplotlib.pyplot as plt
 import pandas as pd
 
 # Make `src/utils` importable whether this file is run as a script, as a
 # module, or imported from a notebook in src/notebooks/.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from utils import analysis, audit, config as cfg, features, ingestion, viz  # noqa: E402
+from utils import (  # noqa: E402
+    analysis,
+    audit,
+    config as cfg,
+    external,
+    features,
+    holdout,
+    inference,
+    ingestion,
+    panel_tests,
+    peers,
+    robustness,
+)
 
 
 # =============================================================================
@@ -189,11 +200,129 @@ def run(offline: bool = False, charts: bool = True) -> dict[str, object]:
     analysis.to_markdown(corr_delta, "synthesis_corr_delta.md",
                          "Correlation difference")
 
+    # ------------------------------------------------------- ROBUSTNESS -----
+    print("\n### ROBUSTNESS | IS THE BBC WINDOW ACTUALLY SPECIAL? "
+          "(placebo windows, per-season, Temu era, block bootstrap)")
+    placebo = robustness.placebo_windows(returns, volume)
+    placebo_summary = robustness.placebo_summary(placebo)
+    per_season = robustness.per_season_table(returns, volume)
+    era = robustness.era_summary(per_season)
+    alpha_ci = robustness.bootstrap_alpha_ci(returns)
+
+    show(placebo, "R.1 Same statistics on all 12 rolling three-month windows")
+    show(placebo_summary, "R.2 Where Apr-Jun ranks among the 12 windows")
+    show(per_season, "R.3 Season by season")
+    show(era, "R.4 Seasons won, before vs after Temu's launch")
+    show(alpha_ci, "R.5 Block-bootstrap 95% CI for BBC-season alpha")
+
+    analysis.to_markdown(placebo, "robustness_placebo_windows.md",
+                         "Robustness - placebo windows")
+    analysis.to_markdown(placebo_summary, "robustness_placebo_summary.md",
+                         "Robustness - BBC window rank among placebo windows")
+    analysis.to_markdown(per_season, "robustness_per_season.md",
+                         "Robustness - season by season")
+    analysis.to_markdown(era, "robustness_temu_era.md",
+                         "Robustness - before vs after Temu's launch")
+    analysis.to_markdown(alpha_ci, "robustness_bootstrap_ci.md",
+                         "Robustness - block-bootstrap CI for BBC alpha")
+
+    # ---------------------------------------------------- INFERENCE v2 -----
+    print("\n### INFERENCE v2 | DEPENDENCE-ROBUST TESTS, CORPORATE-CALENDAR "
+          "CONTROLS, POWER AND MULTIPLE TESTING")
+    calendar = ingestion.load_corporate_calendar(refresh=not offline)
+    h1_hac = inference.h1_hac_tests(returns)
+    h2_hac = inference.h2_hac_tests(returns, genuine)
+    h3_models = inference.h3_volume_models(volume, calendar)
+    h3_div_sens = inference.h3_dividend_window_sensitivity(volume, calendar)
+    h3_bandwidth = inference.h3_hac_bandwidth_sensitivity(volume, calendar)
+    h3_placebo_ctl = inference.h3_controlled_placebo(volume, calendar)
+    h3_clean_years = inference.h3_per_year_clean(volume, calendar)
+    season_power = inference.season_level_power(per_season)
+    family = inference.confirmatory_family(h1_hac, h2_hac, h3_models)
+
+    show(h1_hac, "I.1 H1 with HAC errors, market model and weekly returns")
+    show(h2_hac, "I.2 H2 as a HAC test on squared returns")
+    show(h3_models, "I.3 H3 log-volume models with corporate-calendar controls")
+    show(h3_div_sens, "I.4 H3 sensitivity to the ex-dividend window width")
+    show(h3_bandwidth, "I.5 H3 sensitivity to the HAC bandwidth")
+    show(h3_placebo_ctl, "I.6 H3 placebo windows, before and after controls")
+    show(h3_clean_years, "I.7 H3 year by year on clean sessions only")
+    show(season_power, "I.8 What four seasons can detect")
+    show(family, "I.9 Confirmatory family with Holm correction")
+
+    for frame, filename, title in (
+        (h1_hac, "inference_h1_hac.md", "Inference v2 - H1 with HAC errors"),
+        (h2_hac, "inference_h2_hac.md", "Inference v2 - H2 squared-return HAC test"),
+        (h3_models, "inference_h3_volume_models.md",
+         "Inference v2 - H3 volume models with corporate-calendar controls"),
+        (h3_div_sens, "inference_h3_dividend_window_sensitivity.md",
+         "Inference v2 - H3 sensitivity to the ex-dividend window"),
+        (h3_bandwidth, "inference_h3_hac_bandwidth.md",
+         "Inference v2 - H3 sensitivity to the HAC bandwidth"),
+        (h3_placebo_ctl, "inference_h3_controlled_placebo.md",
+         "Inference v2 - H3 placebo windows after controls"),
+        (h3_clean_years, "inference_h3_per_year_clean.md",
+         "Inference v2 - H3 per year on clean sessions"),
+        (season_power, "inference_season_power.md",
+         "Inference v2 - season-level power"),
+        (family, "inference_holm_family.md",
+         "Inference v2 - confirmatory family, Holm-adjusted"),
+    ):
+        analysis.to_markdown(frame, filename, title)
+
+    # ------------------------------------------------------- PEER CONTROL -----
+    print("\n### PEER CONTROL | H&M: SAME MODEL, NO SPANISH WEDDING SEASON")
+    peer_returns, peer_volume, peer_calendar = peers.load_peer(refresh=not offline)
+    peer_tests = peers.peer_hac_tests(returns, genuine, peer_returns)
+    peer_windows = peers.peer_placebo(returns, peer_returns)
+    peer_seasons = peers.peer_per_season(returns, peer_returns)
+    peer_volume_fit = peers.peer_volume_models(peer_volume, peer_calendar)
+
+    show(peer_tests, "P.1 H&M's own Apr-Jun excess, and the Spain-specific DiD")
+    show(peer_windows, "P.2 All 12 windows, Zara next to H&M")
+    show(peer_seasons, "P.3 Season by season, Zara vs H&M")
+    show(peer_volume_fit, "P.4 H&M volume through the H3 model ladder")
+
+    for frame, filename, title in (
+        (peer_tests, "peer_hac_tests.md", "Peer control - H&M and the Spain-specific DiD"),
+        (peer_windows, "peer_placebo_windows.md", "Peer control - 12 windows, Zara vs H&M"),
+        (peer_seasons, "peer_per_season.md", "Peer control - season by season"),
+        (peer_volume_fit, "peer_volume_models.md", "Peer control - H&M volume models"),
+    ):
+        analysis.to_markdown(frame, filename, title)
+
+    # -------------------------------------------------- EXTERNAL EVIDENCE -----
+    print("\n### EXTERNAL EVIDENCE | DOES THE REAL ECONOMY HAVE A BBC SEASON? (INE)")
+    marriages, retail = external.load_external(refresh=not offline)
+    season_monthly = external.monthly_table(marriages, retail)
+    season_windows = external.window_ranking(season_monthly, peer_windows, h3_placebo_ctl)
+    season_summary = external.window_summary(season_windows)
+
+    show(season_monthly, "E.1 Share of the year's weddings and clothing sales, by month")
+    show(season_windows, "E.2 Every three-month window, real economy next to markets")
+    show(season_summary, "E.3 Where Apr-Jun ranks, by whose data")
+
+    for frame, filename, title in (
+        (season_monthly, "external_monthly_profile.md",
+         "External evidence - INE weddings and clothing sales by month"),
+        (season_windows, "external_window_ranking.md",
+         "External evidence - every three-month window ranked"),
+        (season_summary, "external_window_summary.md",
+         "External evidence - where Apr-Jun ranks"),
+    ):
+        analysis.to_markdown(frame, filename, title)
+
     # =========================================================================
     # STEP D - VISUALISATION
     # =========================================================================
     figures: list[Path] = []
     if charts:
+        # matplotlib is imported only when charts are requested (saves ~0.6 s and
+        # ~70 MB for --no-charts runs).
+        import matplotlib.pyplot as plt
+
+        from utils import viz
+
         audit.banner("STEP D | PRESENTATION-READY VISUALISATIONS (300 DPI)")
         viz.apply_style()
 
@@ -220,6 +349,13 @@ def run(offline: bool = False, charts: bool = True) -> dict[str, object]:
     verdicts = build_verdicts(h1_alpha, h1_performance, h2_tests, h2_risk, h3_tests)
     show(verdicts, "Hypothesis scorecard")
     analysis.to_markdown(verdicts, "verdicts.md", "Hypothesis scorecard")
+
+    verdicts2 = inference.verdicts_v2(
+        verdicts, family, h1_hac, h2_hac, h3_models, season_power
+    )
+    show(verdicts2, "Hypothesis scorecard v2 (HAC, calendar controls, Holm)")
+    analysis.to_markdown(verdicts2, "verdicts_v2.md",
+                         "Hypothesis scorecard v2 - v1 verdict next to the stricter test")
 
     audit.banner("DATA HYGIENE | FULL SHAPE AUDIT LEDGER")
     ledger = audit.ledger_frame()
@@ -261,7 +397,31 @@ def run(offline: bool = False, charts: bool = True) -> dict[str, object]:
         "corr_season": corr_season,
         "corr_off": corr_off,
         "corr_delta": corr_delta,
+        "placebo": placebo,
+        "placebo_summary": placebo_summary,
+        "per_season": per_season,
+        "era": era,
+        "alpha_ci": alpha_ci,
+        "calendar": calendar,
+        "h1_hac": h1_hac,
+        "h2_hac": h2_hac,
+        "h3_models": h3_models,
+        "h3_div_sens": h3_div_sens,
+        "h3_bandwidth": h3_bandwidth,
+        "h3_placebo_ctl": h3_placebo_ctl,
+        "h3_clean_years": h3_clean_years,
+        "season_power": season_power,
+        "family": family,
         "verdicts": verdicts,
+        "verdicts_v2": verdicts2,
+        "peer_returns": peer_returns,
+        "peer_tests": peer_tests,
+        "peer_windows": peer_windows,
+        "peer_seasons": peer_seasons,
+        "peer_volume_fit": peer_volume_fit,
+        "season_monthly": season_monthly,
+        "season_windows": season_windows,
+        "season_summary": season_summary,
         "ledger": ledger,
         "figures": figures,
     }
@@ -371,9 +531,61 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="Skip chart rendering (tables only).",
     )
+    parser.add_argument(
+        "--holdout",
+        action="store_true",
+        help="Also run the pre-registered out-of-sample test (PREREGISTRATION.md) "
+             "from the frozen CSVs in src/data/holdout.",
+    )
+    parser.add_argument(
+        "--panel",
+        action="store_true",
+        help="Also run the pre-registered panel study (PREREGISTRATION_PANEL.md) "
+             "from the frozen CSVs in src/data/panel.",
+    )
+    parser.add_argument(
+        "--download-panel",
+        action="store_true",
+        help="Download the panel data into src/data/panel first (implies --panel).",
+    )
+    parser.add_argument(
+        "--download-holdout",
+        action="store_true",
+        help="Download the holdout data into src/data/holdout first (implies --holdout).",
+    )
     return parser.parse_args(argv)
+
+
+def run_holdout_section(results: dict[str, object], download: bool = False) -> dict:
+    """STEP F: the pre-registered out-of-sample test, printed and saved."""
+    audit.banner("STEP F | PRE-REGISTERED OUT-OF-SAMPLE TEST (PREREGISTRATION.md)")
+    out = holdout.run_holdout(download=download,
+                              explore_per_season=results["per_season"])
+    show(out["n_sessions"], "F.0 Holdout sample")
+    show(out["verdicts"], "F.1 Pre-registered verdicts")
+    show(out["secondary"], "F.2 Secondary tests (not in the Holm family)")
+    show(out["per_season"], "F.3 Holdout season by season")
+    show(out["pooled"], "F.4 Season-level tests, exploration + holdout")
+    return out
+
+
+def run_panel_section(download: bool = False) -> dict:
+    """STEP G: the pre-registered panel study, printed and saved."""
+    audit.banner("STEP G | PRE-REGISTERED PANEL STUDY (PREREGISTRATION_PANEL.md)")
+    out = panel_tests.run_panel(download=download)
+    show(out["coverage"], "G.0 Data coverage")
+    show(out["verdicts"], "G.1 Confirmatory family {A1, A2, B1}, Holm + era check")
+    show(out["by_era"], "G.2 The three tests by era")
+    show(out["c"], "G.3 Volatility ratios C1 and C2")
+    show(out["c_vols"], "G.4 Idiosyncratic volatility by firm")
+    show(out["b_firms"], "G.5 Exposure to the change in the GSCPI, by firm")
+    return out
 
 
 if __name__ == "__main__":
     args = parse_args()
-    run(offline=args.offline, charts=not args.no_charts)
+    results = run(offline=args.offline, charts=not args.no_charts)
+    if args.holdout or args.download_holdout:
+        run_holdout_section(results, download=args.download_holdout)
+    if args.panel or args.download_panel:
+        run_panel_section(download=args.download_panel)

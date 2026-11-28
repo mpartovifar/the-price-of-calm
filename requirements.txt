@@ -1,4 +1,4 @@
-# EDA "Zara vs Temu - La Temporada de BBC"
+# The Price of Calm (Zara vs Temu, BBC season)
 # Versions below are the ones the pipeline was developed and verified against
 # (Python 3.14, Windows 11). Lower bounds are given rather than pins so the
 # project still installs on a bootcamp Anaconda environment.
@@ -10,6 +10,8 @@ seaborn>=0.13        # verified on 0.13.2
 yfinance>=0.2.40     # verified on 1.8.0
 scipy>=1.11          # verified on 1.18.1  (hypothesis tests)
 tabulate>=0.9        # required by DataFrame.to_markdown()
+python-calamine>=0.2    # only to re-download the NY Fed GSCPI (old .xls format)
+statsmodels>=0.14     # verified on 0.15.0  (HAC errors, Holm, power)
 
 # Demo interactivo: streamlit run src/app.py
 streamlit>=1.30       # verified on 1.66.1
@@ -19,3 +21,12 @@ pytest>=8.0            # verified on 9.2.0
 
 # Only needed to open / re-run src/memoria.ipynb
 jupyter>=1.0
+
+# Slide decks and infographics in en/es/de: make deck
+python-pptx>=1.0     # verified on 1.0.2
+
+# Thesis manuscript as one PDF: make thesis-pdf (also needs LibreOffice on the PATH)
+pypandoc-binary>=1.13  # verified on 1.17
+
+# Linting: make lint
+ruff>=0.6             # verified on 0.17.6

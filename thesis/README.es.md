@@ -22,7 +22,7 @@
 
 Una exposición completa y honesta de lo que el proyecto **encontró**, con cada cifra rastreable hasta una tabla del repositorio. **No** es una tesis doctoral terminada. Lo que solo puede hacer el autor:
 
-1. **Terminar la revisión de referencias.** 16 de 23 entradas se cotejaron con Crossref y 3 con el editor; 4 están marcadas como manuales en `references.md`. Después, leer cada artículo citado para confirmar que respalda lo que se afirma. `[citation needed]` marca lo que aún necesita fuente.
+1. **Terminar la revisión de referencias.** Todas las entradas se cotejaron con Crossref o el editor, salvo las cuatro marcadas como manuales en `references.md` (Holm, MacKinlay, Politis y Romano, y la biblioteca de datos de French); una cuenta gratuita de JSTOR o un catálogo de biblioteca las resuelve. Después, leer cada artículo citado para confirmar que respalda lo que se afirma. Cinco artículos de pago figuran en la sección 2.4 como no leídos y no respaldan ninguna afirmación.
 2. **Que alguien ajeno al proyecto lea la afirmación de novedad** (el capítulo 1 la formula con modestia).
 3. **Decidir la ampliación del alcance** (sección 7.4): una muestra de 30-50 empresas, un experimento natural creíble, una teoría de por qué la proximidad importa para el riesgo bursátil. Hay un protocolo borrador en `../PREREGISTRATION_V4.md`.
 4. **Completar la evidencia de aprovisionamiento** en `../src/data/sourcing/` (10 de 12 filas rellenas, revisadas por máquina y por el autor; las filas de proximidad de Primark y Zalando siguen abiertas). `make sourcing` la comprueba.

@@ -25,7 +25,7 @@ is the least exposed of six European firms to global supply-chain pressure, but 
 significantly so. An exploratory decomposition attributes 48% of the volatility gap
 to Inditex-specific calm, 27% to Temu's owner and 25% to region or sector.
 
-Because Inditex is the only large near-shored listed retailer, the study cannot
+Because Inditex is the only firm in the peer set classified as mainly near-shored, the study cannot
 attribute any Inditex-specific difference to near-shoring. Its contribution is a
 transparent, reproducible test of a business narrative, an honest account of which
 parts fail, and a template for pre-registered empirical work in finance.

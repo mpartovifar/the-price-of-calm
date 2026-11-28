@@ -1,7 +1,7 @@
 # References
 
-> **Verify every entry marked "manual" or "publisher page" against the original
-> before submission.** The full BibTeX, with DOIs, is in
+> **Verify every entry marked "manual" or "publisher page" against the original before
+> submission; they rest on weaker checks than Crossref (see "Not checked, and why").** The full BibTeX, with DOIs, is in
 > [references.bib](references.bib); each entry carries a `verification` field.
 > Checked on 2026-11-27 with [tools/check_references.py](tools/check_references.py).
 
@@ -38,6 +38,29 @@
 | Nosek, B. A., Ebersole, C. R., DeHaven, A. C., and Mellor, D. T. (2018). The preregistration revolution. *PNAS* 115(11), 2600-2606. | Crossref | 10.1073/pnas.1708274114 |
 | Politis, D. N., and Romano, J. P. (1992). A circular block-resampling procedure for stationary data. In *Exploring the Limits of Bootstrap*, Wiley. | **Manual: editors and pages from memory** | not found in Crossref; check the library catalogue |
 | Rozeff, M. S., and Kinney, W. R. (1976). Capital market seasonality: the case of stock returns. *Journal of Financial Economics* 3(4), 379-402. | Crossref | 10.1016/0304-405X(76)90028-3 |
+
+## Related work read in open versions (section 2.4)
+
+Read from free versions (journal accepted manuscripts, SSRN, NBER, Cowles and conference
+working papers) by the introductions, measures and main results. Bibliographic fields of the
+journal articles were matched against Crossref on 2026-11-28; the working papers carry their
+series number and the title page of the PDF.
+
+| Reference | Status | DOI or link |
+|---|---|---|
+| Cheng, Tang, Lo, Yeung and Lam (2025). Return to the United States: impact of reshoring announcements and reshoring risks on market valuation. *Management Science* 71(4), 3253-3282. | Crossref | 10.1287/mnsc.2022.00599 |
+| Chai, Ali, Brosnan and Hasso (2024). Understanding researchers' perceptions and experiences in finance research replication studies. *Pacific-Basin Finance Journal* 86, 102454. | Crossref | 10.1016/j.pacfin.2024.102454 |
+| Ersahin, N., Giannetti, M., and Huang, R. (2023). Supply chain risk: changes in supplier composition and vertical integration. NBER Working Paper 31134. | Title page and Crossref | 10.3386/w31134 |
+| García, D., and Norli, Ø. (2012). Geographic dispersion and stock returns. *Journal of Financial Economics* 106(3), 547-565. | Crossref (read: May 2012 working paper) | 10.1016/j.jfineco.2012.06.007 |
+| Jain, N., and Wu, D. (2023). Can global sourcing strategy predict stock returns? *Manufacturing & Service Operations Management* 25(4), 1357-1375. | Crossref (read: open working paper) | 10.1287/msom.2023.1189 |
+| Liu, E., Liu, Y., Smirnyagin, V., and Tsyvinski, A. (2025). Supply chain disruptions, supplier capital, and financial constraints. Cowles Foundation Discussion Paper 2402R1. | Title page | cowles.yale.edu/sites/default/files/2025-04/d2402r1.pdf |
+| Smirnyagin, V., and Tsyvinski, A. (2022). Macroeconomic and asset pricing effects of supply chain disasters. Working paper, 21 September 2022. | Title page | conference.nber.org/conf_papers/f187294/f187294.pdf |
+| Wang, Ye, Li, Postema, Skorytska and Lam (2025). How does firm exit during geopolitical conflicts affect idiosyncratic risk? *Transportation Research Part E* 204, 104410. | Crossref (read: accepted-manuscript draft) | 10.1016/j.tre.2025.104410 |
+| Zhang, Zhang, Wang and Zhang (2025). Examining the impact of reshoring initiatives on shareholder wealth of its domestic suppliers. *International Journal of Production Economics* 287, 109700. | Crossref | 10.1016/j.ijpe.2025.109700 |
+
+The journal of Wang et al. gives the first author as Wang; earlier project notes called the
+paper "Lam et al." after its last author. Journal of Behavioral and Experimental Finance
+registered-reports guidelines (Elsevier, undated web document): cited as the journal's guidelines.
 
 ## What the check changed
 

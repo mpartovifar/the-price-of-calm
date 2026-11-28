@@ -32,9 +32,9 @@ The panel study (chapter 6) adds five registered claims:
 
 ## 3.3 Identification, and what it cannot do
 
-Identification is the main limit of this design. Inditex is the **only** large
-listed European fashion retailer with mainly near-shored production (company
-reports `[citation needed]`). Any contrast between Inditex and its peers therefore
+Identification is the main limit of this design. Inditex is the **only** firm in the study's peer set that the
+sourcing log classifies as mainly near-shored (annual reports, `src/data/sourcing/`; no
+report gives a regional percentage, so the classification is qualitative, and the Primark and Zalando rows are still open). Any contrast between Inditex and its peers therefore
 confounds near-shoring with everything else specific to Inditex: vertical
 integration, inventory model, scale, management, profitability. With one treated
 unit, no cross-sectional estimator can separate them.

@@ -22,7 +22,7 @@
 
 A complete, honest write-up of what the project **found**, with every number traceable to a committed table. It is **not** a finished doctoral thesis. What only the author can still do:
 
-1. **Finish the reference check.** 16 of 23 entries were matched against Crossref and 3 against the publisher; 4 are marked manual in `references.md`. Then read each cited paper to confirm it supports the claim made about it. `[citation needed]` marks what still needs a source.
+1. **Finish the reference check.** Every entry is matched against Crossref or the publisher except the four marked manual in `references.md` (Holm, MacKinlay, Politis and Romano, and the French data library); JSTOR's free reading account or a library catalogue settles them. Then read each cited paper to confirm it supports the claim made about it. Five paywalled papers are named in section 2.4 as not read and are used for no claim.
 2. **Have the novelty claim read** by someone outside the project (chapter 1 states it modestly).
 3. **Decide the scope extension** (section 7.4): a 30-50 firm cross-section, a credible natural experiment, a theory of why proximity matters for equity risk. A draft protocol is in `../PREREGISTRATION_V4.md`.
 4. **Complete the sourcing evidence** in `../src/data/sourcing/` (10 of 12 rows filled, machine-reviewed and author-checked; Primark and Zalando proximity rows are open). `make sourcing` checks it.

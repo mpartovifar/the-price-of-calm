@@ -1689,7 +1689,8 @@ class TestPanel:
         assert [c.name[:2] for c in capitulos] == ["00", "01", "02", "03", "04", "05", "06", "07", "08", "09"]
         refs = (carpeta / "references.md").read_text(encoding="utf-8")
         assert "Verify every entry" in refs                       # el aviso de verificar no se puede borrar
-        assert "citation needed" in (carpeta / "02_literature_review.md").read_text(encoding="utf-8")
+        cap2 = (carpeta / "02_literature_review.md").read_text(encoding="utf-8")
+        assert "citation needed" not in cap2                      # toda afirmación del capítulo 2 tiene fuente o se retiró
         cap6 = (carpeta / "06_results_panel.md").read_text(encoding="utf-8")
         v, c, d = resultados_panel["verdicts"], resultados_panel["c"], resultados_panel["c_decomposition"]
         assert f"{v.loc['A1', 'Estimate']:+.1f} bps/day" in cap6
@@ -1705,11 +1706,11 @@ class TestPanel:
         bib = (carpeta / "references.bib").read_text(encoding="utf-8")
         md = (carpeta / "references.md").read_text(encoding="utf-8")
         entradas = re.findall(r"@\w+\{(\w+),(.*?)\n\}", bib, re.S)
-        assert len(entradas) == 23
+        assert len(entradas) == 32                                # 23 originales + 9 de la sección 2.4
         estados = {}
         for clave, cuerpo in entradas:
-            estado = re.search(r"verification\s*=\s*\{([\w-]+)\}", cuerpo).group(1)
-            assert estado in {"crossref", "publisher-page", "manual"}, clave
+            estado = re.search(r"verification\s*=\s*\{([\w-]+)", cuerpo).group(1)
+            assert estado in {"crossref", "publisher-page", "manual", "working-paper"}, clave
             estados[clave] = estado
             doi = re.search(r"doi\s*=\s*\{([^}]+)\}", cuerpo)
             if estado == "crossref":
@@ -1718,8 +1719,9 @@ class TestPanel:
                 assert doi.group(1).lower() in md.lower(), f"El DOI de {clave} no aparece en references.md"
             if estado == "manual" and clave != "frenchdatalibrary":
                 assert "UNVERIFIED" in cuerpo, f"{clave} es manual y debe avisar de lo no verificado"
-        assert sum(e == "crossref" for e in estados.values()) == 16
+        assert sum(e == "crossref" for e in estados.values()) == 23
         assert sum(e == "manual" for e in estados.values()) == 4
+        assert sum(e == "working-paper" for e in estados.values()) == 2   # Liu et al. y Smirnyagin-Tsyvinski: sin DOI
 
     def test_el_universo_cumple_lo_fijado_en_el_preregistro(self):
         texto = (PROJECT_DIR / "PREREGISTRATION_PANEL.md").read_text(encoding="utf-8")
@@ -1876,7 +1878,9 @@ class TestPropuesta:
 
     def test_el_capitulo_2_enlaza_la_busqueda_y_conserva_sus_avisos(self):
         cap = (PROJECT_DIR / "thesis" / "02_literature_review.md").read_text(encoding="utf-8")
-        assert "NOVELTY_CHECK.md" in cap and "not yet read" in cap and "citation needed" in cap
+        assert "NOVELTY_CHECK.md" in cap and "citation needed" not in cap
+        # los cinco artículos de pago se declaran no leídos y no respaldan ninguna afirmación
+        assert "**Not read.**" in cap and "nothing is claimed about" in cap and "not yet read" not in cap
 
 
 # =============================================================================

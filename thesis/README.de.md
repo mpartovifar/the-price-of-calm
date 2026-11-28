@@ -22,7 +22,7 @@
 
 Eine vollständige, ehrliche Darstellung dessen, was das Projekt **gefunden** hat, jede Zahl auf eine eingecheckte Tabelle zurückführbar. Es ist **keine** fertige Doktorarbeit. Was nur der Autor noch tun kann:
 
-1. **Die Literaturprüfung abschließen.** 16 von 23 Einträgen wurden mit Crossref abgeglichen, 3 mit dem Verlag; 4 sind in `references.md` als manuell markiert. Danach jede zitierte Arbeit lesen und prüfen, ob sie die Aussage stützt. `[citation needed]` markiert, was noch eine Quelle braucht.
+1. **Die Literaturprüfung abschließen.** Alle Einträge sind mit Crossref oder dem Verlag abgeglichen, außer den vier in `references.md` als manuell markierten (Holm, MacKinlay, Politis und Romano, French-Datenbibliothek); ein kostenloses JSTOR-Konto oder ein Bibliothekskatalog klärt sie. Danach jede zitierte Arbeit lesen und prüfen, ob sie die Aussage stützt. Fünf Papiere hinter Bezahlschranken sind in Abschnitt 2.4 als ungelesen genannt und stützen keine Aussage.
 2. **Den Neuheitsanspruch von jemandem außerhalb des Projekts lesen lassen** (Kapitel 1 formuliert ihn bescheiden).
 3. **Die Erweiterung des Umfangs entscheiden** (Abschnitt 7.4): ein Querschnitt von 30-50 Unternehmen, ein glaubwürdiges natürliches Experiment, eine Theorie, warum Nähe für das Aktienrisiko zählt. Ein Protokollentwurf liegt in `../PREREGISTRATION_V4.md`.
 4. **Die Beschaffungsbelege vervollständigen** in `../src/data/sourcing/` (10 von 12 Zeilen gefüllt, maschinell und vom Autor geprüft; die Nähe-Zeilen von Primark und Zalando sind offen). `make sourcing` prüft sie.

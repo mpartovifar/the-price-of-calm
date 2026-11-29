@@ -7,6 +7,7 @@
 ### Documentation
 
 * describe the sourcing-log check without naming the tool, drop 'reviewer pair' ([e1a06a2](https://github.com/mpartovifar/the-price-of-calm/commit/e1a06a2945777dd5cd1120ec16d109579ee57c62))
+* disclose in one sentence that an AI assistant helped with drafting and reading sources ([b0d1e16](https://github.com/mpartovifar/the-price-of-calm/commit/b0d1e16749343bcea78b5050fe17ff77c961e58b))
 * regenerate CHANGELOG.md with the test commit ([8d39522](https://github.com/mpartovifar/the-price-of-calm/commit/8d3952211b321be57b22ea7ea3f2015dd7e3207d))
 * regenerate CHANGELOG.md with the tone-down commit ([ad39a57](https://github.com/mpartovifar/the-price-of-calm/commit/ad39a57ab8703284230ff5637ae1fb40c4d0fe4b))
 * regenerate CHANGELOG.md with the wording commit ([b967a0a](https://github.com/mpartovifar/the-price-of-calm/commit/b967a0adc2f3ddeb1d82f4c434f7dac270dc1679))

@@ -4,6 +4,7 @@
 
 * describe the sourcing-log check without naming the tool, drop 'reviewer pair' ([e1a06a2](https://github.com/mpartovifar/the-price-of-calm/commit/e1a06a2945777dd5cd1120ec16d109579ee57c62))
 * regenerate CHANGELOG.md with the tone-down commit ([ad39a57](https://github.com/mpartovifar/the-price-of-calm/commit/ad39a57ab8703284230ff5637ae1fb40c4d0fe4b))
+* replace 'robust', 'demonstrably' and 'strong' with what the evidence supports; state that round one was not pre-registered ([2cf9876](https://github.com/mpartovifar/the-price-of-calm/commit/2cf98764b99f04d0c0442a1f8eb8c80ef9a7504f))
 * tone down novelty and strength claims to what the evidence supports ([bd118f3](https://github.com/mpartovifar/the-price-of-calm/commit/bd118f37e548b7c05e17755e81c2d464d8264998))
 
 ## [0.3.1-preprint](https://github.com/mpartovifar/the-price-of-calm/compare/v0.3.0-preprint...v0.3.1-preprint) (2026-11-29)

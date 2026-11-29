@@ -110,6 +110,7 @@ Dateien werden die Tests, die sie brauchen, übersprungen.
 * Mit einem einzigen Near-Shoring-Unternehmen lässt sich Near-Shoring nicht isolieren. Das
   Beschaffungsprotokoll stützt sich auf qualitative Aussagen in Geschäftsberichten 2025 und wurde vom
   Autor und von Claude geprüft; niemand außerhalb des Projekts hat den Neuheitsanspruch geprüft.
+* Ein KI-Assistent half beim Entwerfen von Texten und beim Lesen von Quellendokumenten; der Autor traf die Entscheidungen und gibt an, die Zitate geprüft zu haben.
 * Die Thesis ist ein Arbeitsentwurf, keine fertige Promotion. Siehe [`thesis/`](thesis/README.de.md).
 
 ## Schlussfolgerungen

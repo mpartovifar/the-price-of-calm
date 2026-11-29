@@ -108,6 +108,7 @@ that need them are skipped.
 * Near-shoring cannot be isolated with one near-shored firm. The sourcing log rests on
   qualitative statements in 2025 annual reports and was checked by the author and by Claude;
   nobody outside the project has reviewed the novelty claim.
+* An AI assistant helped draft text and read source documents; the author made the decisions and reports checking the quotes.
 * The thesis is a working draft, not a finished doctorate. See [`thesis/`](thesis/README.md).
 
 ## Conclusions

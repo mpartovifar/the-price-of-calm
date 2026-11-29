@@ -110,6 +110,7 @@ pruebas que los necesitan se omiten.
 * Con una sola empresa con near-shoring no se puede aislar su efecto. El registro de aprovisionamiento
   se apoya en afirmaciones cualitativas de informes anuales de 2025 y lo revisaron el autor y Claude;
   nadie fuera del proyecto ha revisado la afirmación de novedad.
+* Un asistente de IA ayudó a redactar textos y a leer documentos fuente; el autor tomó las decisiones y declara haber comprobado las citas.
 * La tesis es un borrador de trabajo, no un doctorado terminado. Véase [`thesis/`](thesis/README.es.md).
 
 ## Conclusiones

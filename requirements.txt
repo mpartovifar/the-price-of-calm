@@ -1,10 +1,11 @@
 # The Price of Calm (Zara vs Temu, BBC season)
-# Versions below are the ones the pipeline was developed and verified against
-# (Python 3.14, Windows 11). Lower bounds are given rather than pins so the
-# project still installs on a bootcamp Anaconda environment.
+# Flexible lower bounds, so the project still installs on a bootcamp Anaconda
+# environment. The "verified on" notes are the versions first used during
+# development (Python 3.14, Windows 11). The exact set that CI and the byte-for-byte
+# reproduction use is requirements-lock.txt (Python 3.12, Linux): `make install-locked`.
 
 pandas>=2.2          # verified on 3.1.1
-numpy>=1.26          # verified on 2.5.4
+numpy>=1.26          # verified on 2.5.4 (the lock file has 2.5.5)
 matplotlib>=3.8      # verified on 3.11.2
 seaborn>=0.13        # verified on 0.13.2
 yfinance>=0.2.40     # verified on 1.8.0

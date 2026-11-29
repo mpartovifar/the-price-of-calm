@@ -114,7 +114,7 @@ pruebas que los necesitan se omiten.
 
 ## Conclusiones
 
-Este estudio encuentra que Inditex presenta una volatilidad de la rentabilidad bursátil sustancialmente menor que PDD Holdings, el dueño de Temu. La diferencia es de aproximadamente el triple durante 2021–2024 y sigue siendo significativa, en torno a 1,5 veces, en los datos 2025–2026 no vistos. Inditex muestra además una volatilidad idiosincrática aproximadamente un 40% menor que la de minoristas de moda europeos comparables. La persistencia de estos resultados a lo largo de cuatro rondas de pruebas cada vez más exigentes indica que la menor volatilidad de Inditex es un hallazgo descriptivo robusto y no un artefacto de una sola especificación.
+Este estudio encuentra que Inditex presenta una volatilidad de la rentabilidad bursátil sustancialmente menor que PDD Holdings, el dueño de Temu. La diferencia es de aproximadamente el triple durante 2021–2024 y sigue en torno a 1,5 veces, en los datos 2025–2026 no vistos. Inditex muestra además una volatilidad idiosincrática aproximadamente un 40% menor que la de minoristas de moda europeos comparables. La persistencia de estos resultados a lo largo de cuatro rondas de pruebas cada vez más exigentes es coherente con que la menor volatilidad de Inditex sea un patrón descriptivo real y no un artefacto de una sola especificación. No explica el porqué.
 
 Sin embargo, los hallazgos no establecen que el near-shoring cause esta mayor estabilidad. En una descomposición exploratoria hecha tras ver los datos (no es una de las pruebas registradas), solo aproximadamente el 48% de la diferencia de volatilidad entre Inditex y PDD parece específico de Inditex, lo que sugiere que las diferencias entre los dos tipos de negocio explican una parte sustancial de la brecha observada. Además, Inditex es la única empresa de la comparación clasificada como principalmente de near-shoring, lo que impide aislar el efecto independiente de la geografía del aprovisionamiento.
 
@@ -124,9 +124,9 @@ En conjunto, la evidencia sugiere que el perfil de Inditex en el mercado financi
 
 Una prueba más concluyente exigiría un estudio transversal preregistrado de aproximadamente 30–50 minoristas cotizados, con una medida documentada y comparable de proximidad de aprovisionamiento. Esa investigación ayudaría a distinguir los efectos de la estrategia de aprovisionamiento de las características propias de cada empresa y las diferencias entre sectores.
 
-La conclusión central es, por tanto, que Inditex es demostrablemente más estable, pero si el near-shoring la hace más estable sigue siendo una cuestión empírica abierta.
+La conclusión central es, por tanto, que Inditex ha sido más estable que el dueño de Temu en estos datos, pero si el near-shoring la hace más estable sigue siendo una cuestión empírica abierta.
 
-**Cuánto vale.** Como conocimiento nuevo, poco: el resultado principal es descriptivo, y el trabajo publicado más próximo (Jain y Wu, 2023) ya vincula medidas de aprovisionamiento basadas en importaciones con la rentabilidad. Como demostración de método es sólido: preregistrado, acotado ronda a ronda, con los fallos declarados.
+**Cuánto vale.** Como conocimiento nuevo, poco: el resultado principal es descriptivo, y el trabajo publicado más próximo (Jain y Wu, 2023) ya vincula medidas de aprovisionamiento basadas en importaciones con la rentabilidad. Como demostración de método es cuidadoso: dos de las cuatro rondas preregistradas, acotado ronda a ronda, con los fallos declarados. La primera ronda no se preregistró.
 
 El estado completo actual de la tesis está en [`thesis/The_Price_of_Calm_thesis.pdf`](thesis/The_Price_of_Calm_thesis.pdf) (en inglés, se regenera con `make thesis-pdf`); el trabajo abierto está en [`KANBAN.md`](KANBAN.md).
 

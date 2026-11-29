@@ -112,7 +112,7 @@ that need them are skipped.
 
 ## Conclusions
 
-This study finds that Inditex exhibits substantially lower stock-return volatility than PDD Holdings, the owner of Temu. The difference is approximately threefold during 2021–2024 and remains significant at around 1.5 times in the unseen 2025–2026 data. Inditex also displays approximately 40% lower idiosyncratic volatility than comparable European fashion retailers. The persistence of these results across four rounds of increasingly stringent testing provides evidence that Inditex's lower volatility is a robust descriptive finding rather than an artefact of a single specification.
+This study finds that Inditex exhibits substantially lower stock-return volatility than PDD Holdings, the owner of Temu. The difference is approximately threefold during 2021–2024 and remains at around 1.5 times in the unseen 2025–2026 data. Inditex also displays approximately 40% lower idiosyncratic volatility than comparable European fashion retailers. The persistence of these results across four rounds of increasingly stringent testing is consistent with Inditex's lower volatility being a real descriptive pattern, not an artefact of one specification. It does not show why.
 
 However, the findings do not establish that near-shoring causes this greater stability. In an exploratory split made after seeing the data (not one of the registered tests), only approximately 48% of the volatility difference between Inditex and PDD appears specific to Inditex, suggesting that differences between the two types of businesses account for a substantial part of the observed gap. Furthermore, Inditex is the only firm in the comparison classified as mainly near-shored, preventing the independent effect of sourcing geography from being isolated.
 
@@ -122,9 +122,9 @@ Overall, the evidence suggests that Inditex's financial-market profile is charac
 
 A more conclusive test would require a pre-registered cross-sectional study of approximately 30–50 listed retailers, incorporating a documented and comparable measure of sourcing proximity. Such research would help distinguish the effects of sourcing strategy from company-specific characteristics and industry differences.
 
-The central conclusion is therefore that Inditex is demonstrably calmer, but whether near-shoring makes it calmer remains an open empirical question.
+The central conclusion is therefore that Inditex has been calmer than Temu's owner in this data, but whether near-shoring makes it calmer remains an open empirical question.
 
-**What it is worth.** As new knowledge, little: the main result is descriptive, and the closest published work (Jain and Wu, 2023) already links import-based sourcing measures to returns. As a demonstration of method it is strong: pre-registered, narrowed round by round, failures reported.
+**What it is worth.** As new knowledge, little: the main result is descriptive, and the closest published work (Jain and Wu, 2023) already links import-based sourcing measures to returns. As a demonstration of method it is careful: two of the four rounds pre-registered, narrowed round by round, failures reported. Round one was not pre-registered.
 
 The full current state of the thesis is in [`thesis/The_Price_of_Calm_thesis.pdf`](thesis/The_Price_of_Calm_thesis.pdf) (English, rebuilt with `make thesis-pdf`); open work is in [`KANBAN.md`](KANBAN.md).
 

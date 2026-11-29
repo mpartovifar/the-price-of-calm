@@ -957,7 +957,7 @@ class TestZenodo:
         cff = (PROJECT_DIR / "CITATION.cff").read_text(encoding="utf-8")
         assert meta["title"].split(":")[0] in cff
         assert "DATA_NOTICE.md" in meta["description"]
-        assert "demonstrably calmer" in meta["description"]
+        assert "calmer than Temu's owner" in meta["description"]
 
 
 class TestIndiceDelReadme:

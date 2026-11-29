@@ -8,6 +8,7 @@
 
 * describe the sourcing-log check without naming the tool, drop 'reviewer pair' ([e1a06a2](https://github.com/mpartovifar/the-price-of-calm/commit/e1a06a2945777dd5cd1120ec16d109579ee57c62))
 * disclose in one sentence that an AI assistant helped with drafting and reading sources ([b0d1e16](https://github.com/mpartovifar/the-price-of-calm/commit/b0d1e16749343bcea78b5050fe17ff77c961e58b))
+* drop 'demonstrably' from the citation metadata, Zenodo description and dashboard line ([3eb9e7e](https://github.com/mpartovifar/the-price-of-calm/commit/3eb9e7ecbf9496cb154a1ad2294c20133c9995bf))
 * regenerate CHANGELOG.md with the disclosure commit ([58e23c9](https://github.com/mpartovifar/the-price-of-calm/commit/58e23c9f45df389dc46078532b86fb883b2a0953))
 * regenerate CHANGELOG.md with the test commit ([8d39522](https://github.com/mpartovifar/the-price-of-calm/commit/8d3952211b321be57b22ea7ea3f2015dd7e3207d))
 * regenerate CHANGELOG.md with the tone-down commit ([ad39a57](https://github.com/mpartovifar/the-price-of-calm/commit/ad39a57ab8703284230ff5637ae1fb40c4d0fe4b))

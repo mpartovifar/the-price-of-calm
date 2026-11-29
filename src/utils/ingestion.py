@@ -182,7 +182,8 @@ def load_cached() -> tuple[pd.DataFrame, pd.DataFrame]:
     """Offline path: rebuild the raw frames from the cached CSVs."""
     if not (RAW_PRICES_CSV.exists() and RAW_VOLUME_CSV.exists()):
         raise FileNotFoundError(
-            "No cache in src/data/raw/. Run the pipeline online at least once."
+            "No cache in src/data/raw/. The Yahoo price files are not part of the repository "
+            "(see DATA_NOTICE.md): run `make download` once to fetch them."
         )
     prices = pd.read_csv(RAW_PRICES_CSV, index_col="Date", parse_dates=True)
     volume = pd.read_csv(RAW_VOLUME_CSV, index_col="Date", parse_dates=True)

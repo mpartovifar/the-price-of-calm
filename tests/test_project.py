@@ -73,6 +73,13 @@ TOLERANCIA = 1e-9
 # =============================================================================
 # FIXTURES
 # =============================================================================
+def _exige_datos_yahoo(ruta):
+    """Los precios de Yahoo Finance no se redistribuyen en el repositorio (DATA_NOTICE.md):
+    sin ellos, los tests que los necesitan se omiten. `make download` los recrea."""
+    if not ruta.exists():
+        pytest.skip(f"falta {ruta.name}: los precios de Yahoo no estan en el repositorio (make download)")
+
+
 @pytest.fixture(scope="session")
 def resultados():
     """
@@ -82,6 +89,7 @@ def resultados():
     sobrescribir los PNG a 300 DPI que van a la presentación. Los gráficos se
     prueban aparte, construyéndolos en memoria.
     """
+    _exige_datos_yahoo(cfg.RAW_DIR / "adj_close_raw.csv")
     return pipeline.run(offline=True, charts=False)
 
 
@@ -94,12 +102,14 @@ def resultados_holdout(resultados):
 @pytest.fixture(scope="session")
 def resultados_panel(tmp_path_factory):
     """El estudio de panel pre-registrado, recalculado desde los CSV congelados."""
+    _exige_datos_yahoo(panel.PANEL_DIR / "panel_prices.csv")
     return pt.run_panel(tables_dir=tmp_path_factory.mktemp("panel_tablas"))
 
 
 @pytest.fixture(scope="session")
 def datos_procesados():
     """Los CSV que consume el dashboard, leídos tal cual desde disco."""
+    _exige_datos_yahoo(cfg.PROCESSED_DIR / "tidy_panel.csv")
     panel = pd.read_csv(
         cfg.PROCESSED_DIR / "tidy_panel.csv", parse_dates=["Date"]
     )
@@ -165,6 +175,7 @@ class TestEstructura:
 class TestIngesta:
 
     def test_la_cache_cruda_existe_y_carga(self):
+        _exige_datos_yahoo(cfg.RAW_DIR / "adj_close_raw.csv")
         precios, volumen = ingestion.load_cached()
         assert not precios.empty and not volumen.empty
         assert list(precios.columns) == cfg.TICKERS
@@ -225,10 +236,11 @@ class TestHigiene:
         esperadas = dict(
             reversed(linea.split()) for linea in sumas.read_text().splitlines()
         )
-        assert set(esperadas) == {p.name for p in carpeta.glob("*.csv")}
-        for nombre, hash_esperado in esperadas.items():
+        presentes = {p.name for p in carpeta.glob("*.csv")}
+        assert presentes <= set(esperadas), "hay CSV sin suma registrada"
+        for nombre in presentes:                    # los precios de Yahoo pueden faltar: se comprueba lo que hay
             real = hashlib.sha256((carpeta / nombre).read_bytes()).hexdigest()
-            assert real == hash_esperado, f"{nombre} no coincide con SHA256SUMS"
+            assert real == esperadas[nombre], f"{nombre} no coincide con SHA256SUMS"
 
     def test_leer_una_tabla_markdown_devuelve_lo_que_se_escribio(self, tmp_path, monkeypatch):
         """La app lee las tablas con `from_markdown`: ida y vuelta sin pérdidas."""
@@ -614,6 +626,7 @@ class TestApp:
     @classmethod
     def app_module(cls):
         pytest.importorskip("streamlit")
+        _exige_datos_yahoo(cfg.PROCESSED_DIR / "tidy_panel.csv")     # la app lee los CSV procesados
         from streamlit.testing.v1 import AppTest
         return AppTest
 
@@ -1172,6 +1185,7 @@ class TestInferencia:
         Verificación cruzada con datos independientes: el ex-dividendo es el
         día en que el cociente Adj Close / Close de Yahoo salta.
         """
+        _exige_datos_yahoo(cfg.RAW_DIR / "yfinance_full_payload.csv")
         bruto = pd.read_csv(cfg.RAW_DIR / "yfinance_full_payload.csv",
                             header=[0, 1], index_col=0, parse_dates=True)
         cociente = bruto[("Adj Close", cfg.TARGET)] / bruto[("Close", cfg.TARGET)]

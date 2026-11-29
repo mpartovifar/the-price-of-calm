@@ -24,3 +24,15 @@ presentation/*.pptx
 
 # --- Local reference material (see refrences/notes.md) ---
 refrences/
+
+# --- Yahoo Finance price files: not redistributed (see DATA_NOTICE.md) ---
+# `make download` fetches them into these paths; the SHA256SUMS files stay tracked.
+src/data/raw/adj_close_raw.csv
+src/data/raw/peer_hm_raw.csv
+src/data/raw/volume_raw.csv
+src/data/raw/yfinance_full_payload.csv
+src/data/holdout/peer_hm_raw.csv
+src/data/holdout/yfinance_full_payload.csv
+src/data/panel/panel_prices.csv
+# derived from the Yahoo prices; `make analysis` rebuilds them
+src/data/processed/*.csv

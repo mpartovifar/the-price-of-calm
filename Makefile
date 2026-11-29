@@ -33,7 +33,7 @@ panel:  ## Run the pre-registered panel study (PREREGISTRATION_PANEL.md)
 
 download:  ## Re-download from Yahoo Finance (changes the raw snapshot!)
 	MPLBACKEND=Agg $(PY) src/main.py
-	@echo "Raw data refreshed. If intended, run 'make checksums' and commit."
+	@echo "Raw data refreshed. The Yahoo price files are not committed (see DATA_NOTICE.md); 'make verify-data' compares them with the recorded sums."
 
 app:  ## Launch the Streamlit dashboard
 	.venv/bin/streamlit run src/app.py
@@ -56,10 +56,10 @@ checksums:  ## Re-record SHA-256 sums of the raw, holdout and panel CSVs
 	cd $(HOLDOUT_DIR) && sha256sum *.csv > SHA256SUMS
 	cd $(PANEL_DIR) && sha256sum *.csv > SHA256SUMS
 
-verify-data:  ## Check the raw, holdout and panel CSVs still match their recorded sums
-	cd $(RAW_DIR) && sha256sum -c SHA256SUMS
-	cd $(HOLDOUT_DIR) && sha256sum -c SHA256SUMS
-	cd $(PANEL_DIR) && sha256sum -c SHA256SUMS
+verify-data:  ## Check the CSVs you have still match their recorded sums (Yahoo files are not in the repo)
+	cd $(RAW_DIR) && sha256sum -c --ignore-missing SHA256SUMS
+	cd $(HOLDOUT_DIR) && sha256sum -c --ignore-missing SHA256SUMS
+	cd $(PANEL_DIR) && sha256sum -c --ignore-missing SHA256SUMS
 
 lock:  ## Regenerate requirements-lock.txt from the current .venv
 	@{ sed -n '1,4p' requirements-lock.txt; $(PIP) freeze --exclude-editable; } > requirements-lock.tmp

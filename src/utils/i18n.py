@@ -197,6 +197,16 @@ TEXT: dict[str, tuple[str, str, str, str]] = {
     "next_cap": ("Full list: KANBAN.md in the repository.", "Lista completa: KANBAN.md en el repositorio.", "Vollständige Liste: KANBAN.md im Repository.", "Volledige lijst: KANBAN.md in de repository."),
     "no_data": ("No processed data yet. Run the pipeline once, then reload this page.", "Aún no hay datos procesados. Ejecute el pipeline una vez y recargue la página.",
                 "Noch keine verarbeiteten Daten. Führen Sie die Pipeline einmal aus und laden Sie die Seite neu.", "Nog geen verwerkte data. Draai de pipeline één keer en laad de pagina opnieuw."),
+    "run_button": ("Download the data and run the pipeline", "Descargar los datos y ejecutar el pipeline",
+                   "Daten herunterladen und Pipeline ausführen", "Data downloaden en pipeline draaien"),
+    "run_note": ("This downloads price history from Yahoo Finance to your own computer (the repository does not include it) and can take a few minutes. Yahoo's terms allow personal use only; see DATA_NOTICE.md. Do not use this button on a public server.",
+                 "Esto descarga el historial de precios de Yahoo Finance a su propio ordenador (el repositorio no lo incluye) y puede tardar unos minutos. Los términos de Yahoo solo permiten uso personal; véase DATA_NOTICE.md. No use este botón en un servidor público.",
+                 "Dies lädt den Kursverlauf von Yahoo Finance auf Ihren eigenen Rechner (das Repository enthält ihn nicht) und kann einige Minuten dauern. Die Yahoo-Bedingungen erlauben nur die persönliche Nutzung; siehe DATA_NOTICE.md. Nutzen Sie diese Schaltfläche nicht auf einem öffentlichen Server.",
+                 "Dit downloadt de koersgeschiedenis van Yahoo Finance naar uw eigen computer (de repository bevat die niet) en kan enkele minuten duren. De voorwaarden van Yahoo staan alleen persoonlijk gebruik toe; zie DATA_NOTICE.md. Gebruik deze knop niet op een openbare server."),
+    "run_working": ("Downloading and running the pipeline...", "Descargando y ejecutando el pipeline...",
+                    "Daten werden geladen und die Pipeline läuft...", "Data wordt gedownload en de pipeline draait..."),
+    "run_failed": ("The pipeline failed. The last lines of its output are below.", "El pipeline falló. Abajo están las últimas líneas de su salida.",
+                   "Die Pipeline ist fehlgeschlagen. Unten stehen die letzten Zeilen ihrer Ausgabe.", "De pipeline is mislukt. Hieronder staan de laatste regels van de uitvoer."),
 }
 
 

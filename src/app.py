@@ -10,14 +10,16 @@ It answers three questions a business team asks, in this order:
   3. Is there a wedding-season edge? (no, and how much the data could detect)
 
 Everything except the Calm tab is read from the committed tables in reports/tables/, so the
-dashboard can only show numbers the pipeline has published. It downloads nothing. All text
-lives in src/utils/i18n.py.
+dashboard can only show numbers the pipeline has published. The only download is the optional
+button shown when no processed data exists (it runs src/main.py on the user's own computer). All
+text lives in src/utils/i18n.py.
 
-    streamlit run src/app.py        # needs: python src/main.py --offline (once)
+    streamlit run src/app.py        # first run: use the button, or python src/main.py (once)
 """
 
 from __future__ import annotations
 
+import subprocess
 import sys
 from pathlib import Path
 
@@ -102,7 +104,17 @@ def rows_table(*keys: str, header: str) -> pd.DataFrame:
 
 if not (cfg.PROCESSED_DIR / "tidy_panel.csv").exists():
     st.error(T("no_data"))
-    st.code("python src/main.py --offline", language="bash")
+    st.caption(T("run_note"))
+    if st.button(T("run_button"), type="primary"):
+        with st.spinner(T("run_working")):
+            run = subprocess.run([sys.executable, str(SRC_DIR / "main.py"), "--no-charts"],
+                                 capture_output=True, text=True, check=False)
+        if run.returncode == 0:
+            st.cache_data.clear()
+            st.rerun()
+        st.error(T("run_failed"))
+        st.code("\n".join((run.stdout + run.stderr).splitlines()[-15:]), language="text")
+    st.code("python src/main.py", language="bash")
     st.stop()
 
 PANEL = load_panel()

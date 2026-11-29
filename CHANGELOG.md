@@ -4,6 +4,10 @@
 
 * let the dashboard run the pipeline from a button when no processed data exists ([13134e3](https://github.com/mpartovifar/the-price-of-calm/commit/13134e39bccc56f9ea5d3a1c5e9d32abc8da7812))
 
+### Bug Fixes
+
+* point the no-data message at the button in all four languages ([edee86b](https://github.com/mpartovifar/the-price-of-calm/commit/edee86b55235a83500eb4dd7713fd2d5299ff943))
+
 ### Tests
 
 * pin the revised central conclusion wording ([0473abd](https://github.com/mpartovifar/the-price-of-calm/commit/0473abd0e8ab6ce8733724682b76f26c101fadaa))
@@ -15,6 +19,7 @@
 * drop 'demonstrably' from the citation metadata, Zenodo description and dashboard line ([3eb9e7e](https://github.com/mpartovifar/the-price-of-calm/commit/3eb9e7ecbf9496cb154a1ad2294c20133c9995bf))
 * point to the new code DOI, add the disclaimer and the yfinance note, trim two notebook outputs ([d74088b](https://github.com/mpartovifar/the-price-of-calm/commit/d74088b90bba42b119f3d10f1083eb22ddd3b7ef))
 * rebuild the thesis PDF with the corrected wording ([924ca38](https://github.com/mpartovifar/the-price-of-calm/commit/924ca381f6fb9f49fe600eaf62839bc61791068c))
+* regenerate CHANGELOG.md with the dashboard button commit ([1c7be98](https://github.com/mpartovifar/the-price-of-calm/commit/1c7be9826aa9ac77cc97e75d30c98c9984efe88e))
 * regenerate CHANGELOG.md with the disclosure commit ([58e23c9](https://github.com/mpartovifar/the-price-of-calm/commit/58e23c9f45df389dc46078532b86fb883b2a0953))
 * regenerate CHANGELOG.md with the DOI and disclaimer commits ([2a2a266](https://github.com/mpartovifar/the-price-of-calm/commit/2a2a2668708f3dd4caab40d4dacd3c8f95a2c75a))
 * regenerate CHANGELOG.md with the metadata commit ([57e1171](https://github.com/mpartovifar/the-price-of-calm/commit/57e117139984d103f2910f7da652e585404e1f34))

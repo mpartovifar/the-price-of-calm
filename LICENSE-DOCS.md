@@ -16,3 +16,8 @@ and `CHANGELOG.md`.
 * The **data** in `src/data/`: it belongs to its providers, see [`DATA_NOTICE.md`](DATA_NOTICE.md).
 * **Quotations** from companies' annual reports, which stay the property of those companies and are
   reproduced briefly with their source in the sourcing log.
+
+**If the two licences seem to overlap.** The MIT text in [`LICENSE`](LICENSE) mentions "associated
+documentation files". For this repository the split above decides: the files listed under "What it
+covers" are CC BY 4.0, and the MIT licence applies to the source code and build scripts. Files that
+carry their own licence statement follow that statement.

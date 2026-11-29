@@ -1,5 +1,9 @@
 ## [2.0.0-unreleased](https://github.com/mpartovifar/the-price-of-calm/compare/v0.3.1-preprint...v2.0.0-unreleased) (2026-11-29)
 
+### Documentation
+
+* tone down novelty and strength claims to what the evidence supports ([bd118f3](https://github.com/mpartovifar/the-price-of-calm/commit/bd118f37e548b7c05e17755e81c2d464d8264998))
+
 ## [0.3.1-preprint](https://github.com/mpartovifar/the-price-of-calm/compare/v0.3.0-preprint...v0.3.1-preprint) (2026-11-29)
 
 ### Documentation

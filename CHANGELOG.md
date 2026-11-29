@@ -1,9 +1,16 @@
-## [2.0.0-unreleased](https://github.com/mpartovifar/the-price-of-calm/compare/v0.2.0-preprint...v2.0.0-unreleased) (2026-11-28)
+## [2.0.0-unreleased](https://github.com/mpartovifar/the-price-of-calm/compare/v0.2.0-preprint...v2.0.0-unreleased) (2026-11-29)
 
 ### Documentation
 
 * add the Zenodo DOIs to the citation file, the READMEs and the kanban ([3d9cc6c](https://github.com/mpartovifar/the-price-of-calm/commit/3d9cc6ca5aebd03e3d476970f6d8b65ad6fc5209))
+* list in the READMEs what did not hold and label the 48% split as exploratory ([26f9056](https://github.com/mpartovifar/the-price-of-calm/commit/26f9056257b94eef8030304b6250ef90fd9cb7f7))
 * print the paper's DOI on the first page of the PDF ([d1e44da](https://github.com/mpartovifar/the-price-of-calm/commit/d1e44da894720b6f321a07d971f87cc40615f6ef))
+* regenerate CHANGELOG.md with the DOI commits ([f62bd72](https://github.com/mpartovifar/the-price-of-calm/commit/f62bd72a58b71630efe6460f3da7e0433a02e578))
+* say which licence applies where the MIT text and CC BY overlap ([19293cd](https://github.com/mpartovifar/the-price-of-calm/commit/19293cd8753753cf5fe83cb9a30b062aac2a787f))
+
+### Continuous Integration
+
+* test the pinned lock file and keep the flexible ranges as a non-blocking job ([8ecfa9b](https://github.com/mpartovifar/the-price-of-calm/commit/8ecfa9b75c58b2e725addd5581f2a912c666ff64))
 
 ## [0.2.0-preprint](https://github.com/mpartovifar/the-price-of-calm/compare/v0.1.0-working-draft...v0.2.0-preprint) (2026-11-28)
 

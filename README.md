@@ -31,6 +31,8 @@ near-shored listed retailer, so the data **cannot say that near-shoring is the r
 | 3. Holdout | 2025-2026 seasons, tests and expected outcomes committed before the data were downloaded | Only volatility confirmed (1.5x, p < 0.001) |
 | 4. Panel | Ten firms, 2010-2026, Fama-French factors, two eras, supply-chain-pressure index | No seasonal premium; Inditex about 40% calmer than European peers |
 
+**What did not hold.** The April-June return premium against the IBEX lost its significance in round 2 (Holm p = 0.063) and came out with the opposite sign in the holdout (-6.3 bps/day); the premium against Temu's owner was not supported; the panel finds no premium in the sector or in Inditex, and the signs flip between eras. Lower sensitivity to supply-chain pressure is suggestive (Holm p = 0.20), not confirmed, and the expectation that region explains the Temu gap (C1) was wrong. The full verdict table is in [`DEFENSE.md`](DEFENSE.md).
+
 Open work is in [`PREREGISTRATION_V4.md`](PREREGISTRATION_V4.md): a draft protocol for a 30-50
 firm cross-section. Its power calculation shows that the 15% equivalence margin first proposed
 cannot be tested at that size.
@@ -107,7 +109,7 @@ Yahoo Finance revises history; the numbers above trace to the exact bytes in the
 
 This study finds that Inditex exhibits substantially lower stock-return volatility than PDD Holdings, the owner of Temu. The difference is approximately threefold during 2021–2024 and remains significant at around 1.5 times in the unseen 2025–2026 data. Inditex also displays approximately 40% lower idiosyncratic volatility than comparable European fashion retailers. The persistence of these results across four rounds of increasingly stringent testing provides evidence that Inditex's lower volatility is a robust descriptive finding rather than an artefact of a single specification.
 
-However, the findings do not establish that near-shoring causes this greater stability. Only approximately 48% of the volatility difference between Inditex and PDD appears specific to Inditex, suggesting that differences between the two types of businesses account for a substantial part of the observed gap. Furthermore, Inditex is the only large listed retailer in the comparison with a clearly identified near-shoring model, preventing the independent effect of sourcing geography from being isolated.
+However, the findings do not establish that near-shoring causes this greater stability. In an exploratory split made after seeing the data (not one of the registered tests), only approximately 48% of the volatility difference between Inditex and PDD appears specific to Inditex, suggesting that differences between the two types of businesses account for a substantial part of the observed gap. Furthermore, Inditex is the only large listed retailer in the comparison with a clearly identified near-shoring model, preventing the independent effect of sourcing geography from being isolated.
 
 The study also finds no evidence of a seasonal stock-return premium associated with the Spanish wedding season across the 16 seasons examined. The observed April trading-volume increase is largely explained by Inditex's ex-dividend date rather than a seasonal business effect. Nevertheless, the statistical power of the seasonal tests is limited, meaning that the absence of a detected premium should not be interpreted as definitive evidence that no such effect exists.
 

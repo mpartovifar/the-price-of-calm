@@ -20,6 +20,13 @@ git log --oneline -- src/data/panel/ PREREGISTRATION_PANEL.md
 git tag -n1 v2-preregistered v3-preregistered
 ```
 
+A note on the history. On 2026-11-28 the repository's history was rewritten twice, before the
+paper was archived: first to change the author email on every commit, then to remove the Yahoo
+Finance price files from every commit. Commit dates and messages were kept, the `SHA256SUMS` files
+that record the data were kept, and the tags were re-created on the new commits; the commit
+hashes are therefore different from those of earlier local copies. The order of events in the
+commands above is unchanged.
+
 ## C. Map from claim to evidence
 
 | Claim | Table |

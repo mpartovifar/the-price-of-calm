@@ -10,7 +10,7 @@ undone: the DOI and the file stay public, so read the whole record in the previe
 | Record | Made by | What it holds | Why |
 |---|---|---|---|
 | **1. Preprint** | You, by hand (this sheet) | `The_Price_of_Calm_thesis.pdf` only | Search engines and Google Scholar treat a record typed as a publication with a PDF, title and abstract as a paper. A record typed as software is not read as one. |
-| **2. Code archive** | The GitHub release (`v0.3.0-preprint`) | Code, non-Yahoo data, pre-registrations | Lets people cite and reproduce the code; links back to the paper. |
+| **2. Code archive** | The GitHub release (`v0.3.1-preprint`) | Code, non-Yahoo data, pre-registrations | Lets people cite and reproduce the code; links back to the paper. |
 
 Publish the preprint first, then cite its DOI in the code record and the other way round.
 
@@ -51,9 +51,14 @@ licence field says MIT for the whole record, while the paper is CC BY 4.0 and th
 allows one licence per record, so keep MIT there (it is software) and say in the description that the
 paper is CC BY 4.0. Add the preprint DOI as a related identifier once you have it.
 
-## Published 2026-11-28
+## Published
 
-Paper: <https://doi.org/10.5281/zenodo.24635861> (version 0.1: 10.5281/zenodo.24635862). Code: <https://doi.org/10.5281/zenodo.24636457> (v0.2.0-preprint: 10.5281/zenodo.24636458). Next: upload the PDF with the DOI as version 0.2 of the paper.
+Paper: <https://doi.org/10.5281/zenodo.24635861> (all versions). Version 0.1: 10.5281/zenodo.24635862;
+version 0.2: 10.5281/zenodo.24636515 (adds the DOI to the first page). Version 0.3 is the next upload.
+
+Code and data archive: <https://doi.org/10.5281/zenodo.24642247> (all versions). The first code record
+(v0.2.0-preprint, 2026-11-28) contained the Yahoo Finance price files and was deleted the same day; its
+DOI shows a tombstone page. Release v0.3.0-preprint is the first without those files (10.5281/zenodo.24642248).
 
 ## After publishing
 

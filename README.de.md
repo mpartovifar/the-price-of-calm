@@ -7,7 +7,9 @@
 > **Ein laufendes Projekt, kein abgeschlossenes.** Vier Runden sind erledigt; die offene Arbeit steht in
 > [`KANBAN.md`](KANBAN.md). Lesen Sie die [Grenzen](#stand-und-grenzen), bevor Sie eine Zahl zitieren.
 >
-> **Zitieren.** Aufsatz (Preprint, nicht begutachtet): <https://doi.org/10.5281/zenodo.24635861>. Archiv von Code und Daten: <https://doi.org/10.5281/zenodo.24636457>. Siehe [`CITATION.cff`](CITATION.cff).
+> **Zitieren.** Aufsatz (Preprint, nicht begutachtet): <https://doi.org/10.5281/zenodo.24635861>. Archiv von Code und Daten: <https://doi.org/10.5281/zenodo.24642247>. Siehe [`CITATION.cff`](CITATION.cff).
+>
+> Dies ist Forschung, keine Anlageberatung. Nichts hier ist eine Empfehlung, ein Wertpapier zu kaufen oder zu verkaufen.
 
 Ein vorregistrierter Test einer Geschäftsgeschichte: *Zahlt sich Near-Shoring (Inditex/Zara) in
 Rendite oder in Ruhe aus, verglichen mit grenzüberschreitender Ultra-Fast-Fashion (Temu-Eigentümer

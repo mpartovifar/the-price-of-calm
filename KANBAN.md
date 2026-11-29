@@ -12,7 +12,7 @@ An ongoing project; updated 2026-11-28. Move a card when its state changes, and 
 
 ## Next
 
-- [x] **Archive on Zenodo** (done 2026-11-28): the paper is <https://doi.org/10.5281/zenodo.24635861> and the code is <https://doi.org/10.5281/zenodo.24636457>.
+- [x] **Archive on Zenodo** (done 2026-11-28): the paper is <https://doi.org/10.5281/zenodo.24635861> and the code is <https://doi.org/10.5281/zenodo.24642247>.
   Still to do there: upload the PDF that carries the DOI as a new version of the paper's record.
 - [ ] **Post the thesis PDF on SSRN or OSF Preprints** (no endorsement needed) once an outside reader has seen it.
 

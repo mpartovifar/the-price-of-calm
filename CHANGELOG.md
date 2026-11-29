@@ -1,4 +1,8 @@
-## [2.0.0-unreleased](https://github.com/mpartovifar/the-price-of-calm/compare/v0.3.0-preprint...v2.0.0-unreleased) (2026-11-29)
+## [2.0.0-unreleased](https://github.com/mpartovifar/the-price-of-calm/compare/v0.3.1-preprint...v2.0.0-unreleased) (2026-11-29)
+
+### Features
+
+* let the dashboard run the pipeline from a button when no processed data exists ([13134e3](https://github.com/mpartovifar/the-price-of-calm/commit/13134e39bccc56f9ea5d3a1c5e9d32abc8da7812))
 
 ### Tests
 
@@ -14,6 +18,7 @@
 * regenerate CHANGELOG.md with the disclosure commit ([58e23c9](https://github.com/mpartovifar/the-price-of-calm/commit/58e23c9f45df389dc46078532b86fb883b2a0953))
 * regenerate CHANGELOG.md with the DOI and disclaimer commits ([2a2a266](https://github.com/mpartovifar/the-price-of-calm/commit/2a2a2668708f3dd4caab40d4dacd3c8f95a2c75a))
 * regenerate CHANGELOG.md with the metadata commit ([57e1171](https://github.com/mpartovifar/the-price-of-calm/commit/57e117139984d103f2910f7da652e585404e1f34))
+* regenerate CHANGELOG.md with the PDF commit ([ed10c46](https://github.com/mpartovifar/the-price-of-calm/commit/ed10c46231d22095d4c318787a272ad0af7bd40b))
 * regenerate CHANGELOG.md with the test commit ([8d39522](https://github.com/mpartovifar/the-price-of-calm/commit/8d3952211b321be57b22ea7ea3f2015dd7e3207d))
 * regenerate CHANGELOG.md with the tone-down commit ([ad39a57](https://github.com/mpartovifar/the-price-of-calm/commit/ad39a57ab8703284230ff5637ae1fb40c4d0fe4b))
 * regenerate CHANGELOG.md with the wording commit ([b967a0a](https://github.com/mpartovifar/the-price-of-calm/commit/b967a0adc2f3ddeb1d82f4c434f7dac270dc1679))

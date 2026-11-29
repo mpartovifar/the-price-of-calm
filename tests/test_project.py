@@ -622,6 +622,15 @@ class TestGraficos:
 class TestApp:
     """El dashboard es de negocio, en ingles, y cuenta la conclusion final."""
 
+    def test_sin_datos_procesados_ofrece_un_boton_en_vez_de_romperse(self, monkeypatch, tmp_path):
+        pytest.importorskip("streamlit")
+        from streamlit.testing.v1 import AppTest
+        monkeypatch.setattr(cfg, "PROCESSED_DIR", tmp_path)          # carpeta vacia: no hay tidy_panel.csv
+        app = AppTest.from_file(str(SRC_DIR / "app.py"), default_timeout=60).run()
+        assert not app.exception
+        assert [b.label for b in app.button] == ["Download the data and run the pipeline"]
+        assert "No processed data yet" in app.error[0].value
+
     @pytest.fixture(scope="class")
     @classmethod
     def app_module(cls):

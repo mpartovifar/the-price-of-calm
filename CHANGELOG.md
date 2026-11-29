@@ -2,16 +2,18 @@
 
 ### Documentation
 
-* disclose that the history was rewritten to remove the vendor price files ([77493f7](https://github.com/mpartovifar/the-price-of-calm/commit/77493f7ef57d69cb31d3011810bc70946dd00c3f))
+* point to the new code DOI, add the disclaimer and the yfinance note, trim two notebook outputs ([d74088b](https://github.com/mpartovifar/the-price-of-calm/commit/d74088b90bba42b119f3d10f1083eb22ddd3b7ef))
 
 ## [0.3.0-preprint](https://github.com/mpartovifar/the-price-of-calm/compare/v0.2.0-preprint...v0.3.0-preprint) (2026-11-29)
 
 ### Documentation
 
 * add the Zenodo DOIs to the citation file, the READMEs and the kanban ([71feaa5](https://github.com/mpartovifar/the-price-of-calm/commit/71feaa58adaa24e66411be57632e5f2821c914df))
+* disclose that the history was rewritten to remove the vendor price files ([77493f7](https://github.com/mpartovifar/the-price-of-calm/commit/77493f7ef57d69cb31d3011810bc70946dd00c3f))
 * list in the READMEs what did not hold and label the 48% split as exploratory ([ced4101](https://github.com/mpartovifar/the-price-of-calm/commit/ced4101c856a942bc4c7a9543d01dc282f61ea13))
 * prepare the v0.3.0-preprint release without the Yahoo price files ([0833e5d](https://github.com/mpartovifar/the-price-of-calm/commit/0833e5da5c13bd023b9a54da84277dce66803c56))
 * print the paper's DOI on the first page of the PDF ([92aa611](https://github.com/mpartovifar/the-price-of-calm/commit/92aa611fc9c6a4da1885f2e24313a8612275d227))
+* regenerate CHANGELOG.md after the history rewrite ([e8da25f](https://github.com/mpartovifar/the-price-of-calm/commit/e8da25fabbed59b5fbb158f359a6c46d13450abb))
 * regenerate CHANGELOG.md with the CI and README commits ([e675549](https://github.com/mpartovifar/the-price-of-calm/commit/e67554990314b287309e4793353eb631b9004d36))
 * regenerate CHANGELOG.md with the data removal commits ([ff80bcc](https://github.com/mpartovifar/the-price-of-calm/commit/ff80bcc115e59397104e0befa5508763a630cec1))
 * regenerate CHANGELOG.md with the DOI commits ([5eee20d](https://github.com/mpartovifar/the-price-of-calm/commit/5eee20db289cd4821bbeab691d01b45270bf555a))

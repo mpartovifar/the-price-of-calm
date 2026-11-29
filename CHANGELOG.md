@@ -4,9 +4,16 @@
 
 * add the Zenodo DOIs to the citation file, the READMEs and the kanban ([3d9cc6c](https://github.com/mpartovifar/the-price-of-calm/commit/3d9cc6ca5aebd03e3d476970f6d8b65ad6fc5209))
 * list in the READMEs what did not hold and label the 48% split as exploratory ([26f9056](https://github.com/mpartovifar/the-price-of-calm/commit/26f9056257b94eef8030304b6250ef90fd9cb7f7))
+* prepare the v0.3.0-preprint release without the Yahoo price files ([8e87233](https://github.com/mpartovifar/the-price-of-calm/commit/8e872332858b24a7e0b740a1b5fe7a70372a0431))
 * print the paper's DOI on the first page of the PDF ([d1e44da](https://github.com/mpartovifar/the-price-of-calm/commit/d1e44da894720b6f321a07d971f87cc40615f6ef))
+* regenerate CHANGELOG.md with the CI and README commits ([178e512](https://github.com/mpartovifar/the-price-of-calm/commit/178e5121fe7fff3f2d6b840c81791ef802b12a92))
 * regenerate CHANGELOG.md with the DOI commits ([f62bd72](https://github.com/mpartovifar/the-price-of-calm/commit/f62bd72a58b71630efe6460f3da7e0433a02e578))
+* say that the Yahoo price files are not redistributed ([935a7e8](https://github.com/mpartovifar/the-price-of-calm/commit/935a7e84fd245ef5b39f917592a60d9dbb8d1ac0))
 * say which licence applies where the MIT text and CC BY overlap ([19293cd](https://github.com/mpartovifar/the-price-of-calm/commit/19293cd8753753cf5fe83cb9a30b062aac2a787f))
+
+### Build System
+
+* stop tracking the Yahoo Finance price files and skip the tests that need them ([c8d8c5a](https://github.com/mpartovifar/the-price-of-calm/commit/c8d8c5a6b0df5af97bf31af3920a5bccbafce9e7))
 
 ### Continuous Integration
 

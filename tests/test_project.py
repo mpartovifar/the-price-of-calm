@@ -888,9 +888,9 @@ class TestConclusionesDelReadme:
     """Cada README termina con las conclusiones del autor, el enlace a la tesis completa y la licencia."""
 
     @pytest.mark.parametrize("doc,titulo,central,licencia", [
-        ("README.md", "## Conclusions", "Inditex is demonstrably calmer, but whether near-shoring makes it calmer remains an open empirical question", "MIT licence"),
-        ("README.es.md", "## Conclusiones", "Inditex es demostrablemente más estable, pero si el near-shoring la hace más estable sigue siendo una cuestión empírica abierta", "Licencia MIT"),
-        ("README.de.md", "## Schlussfolgerungen", "Inditex ist nachweislich ruhiger, ob Near-Shoring es ruhiger macht, bleibt jedoch eine offene empirische Frage", "MIT-Lizenz"),
+        ("README.md", "## Conclusions", "Inditex has been calmer than Temu's owner in this data, but whether near-shoring makes it calmer remains an open empirical question", "MIT licence"),
+        ("README.es.md", "## Conclusiones", "Inditex ha sido más estable que el dueño de Temu en estos datos, pero si el near-shoring la hace más estable sigue siendo una cuestión empírica abierta", "Licencia MIT"),
+        ("README.de.md", "## Schlussfolgerungen", "Inditex war in diesen Daten ruhiger als der Eigentümer von Temu, ob Near-Shoring es ruhiger macht, bleibt jedoch eine offene empirische Frage", "MIT-Lizenz"),
     ])
     def test_la_seccion_de_conclusiones_es_la_ultima_y_enlaza_la_tesis(self, doc, titulo, central, licencia):
         texto = (PROJECT_DIR / doc).read_text(encoding="utf-8")
@@ -903,7 +903,7 @@ class TestConclusionesDelReadme:
 
     def test_el_capitulo_8_de_la_tesis_lleva_la_misma_conclusion_central(self):
         texto = " ".join((PROJECT_DIR / "thesis" / "08_conclusion.md").read_text(encoding="utf-8").split())
-        assert "Inditex is demonstrably calmer, but whether near-shoring makes it calmer remains an open empirical question" in texto
+        assert "Inditex has been calmer than Temu's owner in this data, but whether near-shoring makes it calmer remains an open empirical question" in texto
 
 
 class TestLicencias:
@@ -957,7 +957,7 @@ class TestZenodo:
         cff = (PROJECT_DIR / "CITATION.cff").read_text(encoding="utf-8")
         assert meta["title"].split(":")[0] in cff
         assert "DATA_NOTICE.md" in meta["description"]
-        assert "demonstrably calmer" in meta["description"]
+        assert "calmer than Temu's owner" in meta["description"]
 
 
 class TestIndiceDelReadme:

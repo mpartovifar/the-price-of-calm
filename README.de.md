@@ -7,7 +7,9 @@
 > **Ein laufendes Projekt, kein abgeschlossenes.** Vier Runden sind erledigt; die offene Arbeit steht in
 > [`KANBAN.md`](KANBAN.md). Lesen Sie die [Grenzen](#stand-und-grenzen), bevor Sie eine Zahl zitieren.
 >
-> **Zitieren.** Aufsatz (Preprint, nicht begutachtet): <https://doi.org/10.5281/zenodo.24635861>. Archiv von Code und Daten: <https://doi.org/10.5281/zenodo.24636457>. Siehe [`CITATION.cff`](CITATION.cff).
+> **Zitieren.** Aufsatz (Preprint, nicht begutachtet): <https://doi.org/10.5281/zenodo.24635861>. Archiv von Code und Daten: <https://doi.org/10.5281/zenodo.24642247>. Siehe [`CITATION.cff`](CITATION.cff).
+>
+> Dies ist Forschung, keine Anlageberatung. Nichts hier ist eine Empfehlung, ein Wertpapier zu kaufen oder zu verkaufen.
 
 Ein vorregistrierter Test einer Geschäftsgeschichte: *Zahlt sich Near-Shoring (Inditex/Zara) in
 Rendite oder in Ruhe aus, verglichen mit grenzüberschreitender Ultra-Fast-Fashion (Temu-Eigentümer
@@ -21,7 +23,7 @@ von The Bridge.
 weniger volatil in 2021-2024, 1,5-mal in ungesehenen Daten 2025-2026) und rund 40% weniger
 idiosynkratisch volatil als vergleichbare europäische Modehändler.** Es gibt keine saisonale
 Renditeprämie (16 Saisons), der April-Volumenanstieg ist vor allem Inditex' Ex-Dividenden-Tag,
-und Inditex ist der einzige große börsennotierte Near-Shoring-Händler. Die Daten **können daher
+und Inditex ist die einzige Firma im Vergleich, die überwiegend als Near-Shoring eingestuft ist. Die Daten **können daher
 nicht sagen, dass Near-Shoring der Grund ist**.
 
 ## Wie die Aussage eingegrenzt wurde
@@ -108,11 +110,12 @@ Dateien werden die Tests, die sie brauchen, übersprungen.
 * Mit einem einzigen Near-Shoring-Unternehmen lässt sich Near-Shoring nicht isolieren. Das
   Beschaffungsprotokoll stützt sich auf qualitative Aussagen in Geschäftsberichten 2025 und wurde vom
   Autor und von Claude geprüft; niemand außerhalb des Projekts hat den Neuheitsanspruch geprüft.
+* Ein KI-Assistent half beim Entwerfen von Texten und beim Lesen von Quellendokumenten; der Autor traf die Entscheidungen und gibt an, die Zitate geprüft zu haben.
 * Die Thesis ist ein Arbeitsentwurf, keine fertige Promotion. Siehe [`thesis/`](thesis/README.de.md).
 
 ## Schlussfolgerungen
 
-Diese Studie stellt fest, dass Inditex eine deutlich geringere Renditevolatilität aufweist als PDD Holdings, der Eigentümer von Temu. Der Unterschied beträgt in 2021–2024 etwa das Dreifache und bleibt in den ungesehenen Daten 2025–2026 mit rund dem 1,5-Fachen signifikant. Inditex zeigt zudem eine um etwa 40% geringere idiosynkratische Volatilität als vergleichbare europäische Modehändler. Dass diese Ergebnisse über vier Runden zunehmend strenger Tests bestehen bleiben, spricht dafür, dass die geringere Volatilität von Inditex ein robuster deskriptiver Befund und kein Artefakt einer einzelnen Spezifikation ist.
+Diese Studie stellt fest, dass Inditex eine deutlich geringere Renditevolatilität aufweist als PDD Holdings, der Eigentümer von Temu. Der Unterschied beträgt in 2021–2024 etwa das Dreifache und liegt in den ungesehenen Daten 2025–2026 bei rund dem 1,5-Fachen. Inditex zeigt zudem eine um etwa 40% geringere idiosynkratische Volatilität als vergleichbare europäische Modehändler. Dass diese Ergebnisse über vier Runden zunehmend strenger Tests bestehen bleiben, ist damit vereinbar, dass die geringere Volatilität von Inditex ein echtes deskriptives Muster und kein Artefakt einer einzelnen Spezifikation ist. Warum, zeigt sie nicht.
 
 Die Ergebnisse belegen jedoch nicht, dass Near-Shoring diese größere Stabilität verursacht. In einer explorativen Zerlegung, die gemacht wurde, nachdem die Daten bekannt waren (kein registrierter Test), scheinen nur etwa 48% des Volatilitätsunterschieds zwischen Inditex und PDD Inditex-spezifisch zu sein, was nahelegt, dass Unterschiede zwischen den beiden Geschäftsmodellen einen erheblichen Teil der beobachteten Lücke erklären. Außerdem ist Inditex der einzige große börsennotierte Händler im Vergleich mit einem klar erkennbaren Near-Shoring-Modell, sodass sich der eigenständige Effekt der Beschaffungsgeografie nicht isolieren lässt.
 
@@ -122,9 +125,9 @@ Insgesamt deutet die Evidenz darauf hin, dass sich das Kapitalmarktprofil von In
 
 Ein aussagekräftigerer Test erforderte eine vorregistrierte Querschnittsstudie mit etwa 30–50 börsennotierten Händlern und einem dokumentierten, vergleichbaren Maß für die Beschaffungsnähe. Eine solche Untersuchung würde helfen, die Wirkung der Beschaffungsstrategie von unternehmensspezifischen Merkmalen und Branchenunterschieden zu trennen.
 
-Die zentrale Schlussfolgerung lautet daher: Inditex ist nachweislich ruhiger, ob Near-Shoring es ruhiger macht, bleibt jedoch eine offene empirische Frage.
+Die zentrale Schlussfolgerung lautet daher: Inditex war in diesen Daten ruhiger als der Eigentümer von Temu, ob Near-Shoring es ruhiger macht, bleibt jedoch eine offene empirische Frage.
 
-**Was es wert ist.** Als neues Wissen wenig: Das Hauptergebnis ist beschreibend, und die nächstliegende veröffentlichte Arbeit (Jain und Wu, 2023) verknüpft importbasierte Beschaffungsmaße bereits mit Renditen. Als Methodendemonstration ist es stark: vorregistriert, Runde für Runde eingegrenzt, Fehlschläge offengelegt.
+**Was es wert ist.** Als neues Wissen wenig: Das Hauptergebnis ist beschreibend, und die nächstliegende veröffentlichte Arbeit (Jain und Wu, 2023) verknüpft importbasierte Beschaffungsmaße bereits mit Renditen. Als Methodendemonstration ist es sorgfältig: zwei der vier Runden vorregistriert, Runde für Runde eingegrenzt, Fehlschläge offengelegt. Die erste Runde war nicht vorregistriert.
 
 Der vollständige aktuelle Stand der Thesis steht in [`thesis/The_Price_of_Calm_thesis.pdf`](thesis/The_Price_of_Calm_thesis.pdf) (englisch, neu erzeugt mit `make thesis-pdf`); die offene Arbeit steht in [`KANBAN.md`](KANBAN.md).
 

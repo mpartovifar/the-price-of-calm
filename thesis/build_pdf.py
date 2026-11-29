@@ -39,7 +39,7 @@ date: "Preprint, not peer reviewed. Working paper built from the repository on {
 """
 CREDIT = ("© 2026 Michael Arman Partovifar. Licensed under CC BY 4.0 "
           "(https://creativecommons.org/licenses/by/4.0/): you may share and adapt this work, with credit to the author. "
-          "Cite as: https://doi.org/10.5281/zenodo.24635861. Source and data notice: https://github.com/mpartovifar/the-price-of-calm\n\n")
+          "Cite as: https://doi.org/10.5281/zenodo.24635861. This is research, not investment advice. Source and data notice: https://github.com/mpartovifar/the-price-of-calm\n\n")
 LINK = re.compile(r"(?<!!)\[([^\]]+)\]\((?!https?://|#)[^)]+\)")
 
 

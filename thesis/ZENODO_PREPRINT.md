@@ -10,7 +10,7 @@ undone: the DOI and the file stay public, so read the whole record in the previe
 | Record | Made by | What it holds | Why |
 |---|---|---|---|
 | **1. Preprint** | You, by hand (this sheet) | `The_Price_of_Calm_thesis.pdf` only | Search engines and Google Scholar treat a record typed as a publication with a PDF, title and abstract as a paper. A record typed as software is not read as one. |
-| **2. Code archive** | The GitHub release (`v0.3.0-preprint`) | Code, non-Yahoo data, pre-registrations | Lets people cite and reproduce the code; links back to the paper. |
+| **2. Code archive** | The GitHub release (`v0.3.1-preprint`) | Code, non-Yahoo data, pre-registrations | Lets people cite and reproduce the code; links back to the paper. |
 
 Publish the preprint first, then cite its DOI in the code record and the other way round.
 
@@ -42,7 +42,7 @@ Publish the preprint first, then cite its DOI in the code record and the other w
 >
 > Only one claim survives every round: Inditex's returns are far less volatile than those of Temu's owner (3.0 times in 2021-2024, 1.5 times out of sample), and also about 40% less idiosyncratically volatile than comparable European fashion retailers. No seasonal return premium is found, in the sector or in Inditex, across 16 seasons. The April volume buildup is largely Inditex's ex-dividend date. Inditex is the least exposed of six European firms to global supply-chain pressure, but not significantly so. An exploratory decomposition attributes 48% of the volatility gap to Inditex-specific calm, 27% to Temu's owner and 25% to region or sector.
 >
-> Because Inditex is the only firm in the peer set classified as mainly near-shored, the study cannot attribute any Inditex-specific difference to near-shoring. Its contribution is a transparent, reproducible test of a business narrative, an honest account of which parts fail, and a template for pre-registered empirical work in finance.
+> Because Inditex is the only firm in the peer set classified as mainly near-shored, the study cannot attribute any Inditex-specific difference to near-shoring. Its contribution is a transparent, reproducible test of a business narrative, and an account of which parts fail.
 
 ## Fields to change in record 2 (before the GitHub release)
 
@@ -51,9 +51,14 @@ licence field says MIT for the whole record, while the paper is CC BY 4.0 and th
 allows one licence per record, so keep MIT there (it is software) and say in the description that the
 paper is CC BY 4.0. Add the preprint DOI as a related identifier once you have it.
 
-## Published 2026-11-28
+## Published
 
-Paper: <https://doi.org/10.5281/zenodo.24635861> (version 0.1: 10.5281/zenodo.24635862). Code: <https://doi.org/10.5281/zenodo.24636457> (v0.2.0-preprint: 10.5281/zenodo.24636458). Next: upload the PDF with the DOI as version 0.2 of the paper.
+Paper: <https://doi.org/10.5281/zenodo.24635861> (all versions). Version 0.1: 10.5281/zenodo.24635862;
+version 0.2: 10.5281/zenodo.24636515 (adds the DOI to the first page). Version 0.3 is the next upload.
+
+Code and data archive: <https://doi.org/10.5281/zenodo.24642247> (all versions). The first code record
+(v0.2.0-preprint, 2026-11-28) contained the Yahoo Finance price files and was deleted the same day; its
+DOI shows a tombstone page. Release v0.3.0-preprint is the first without those files (10.5281/zenodo.24642248).
 
 ## After publishing
 

@@ -8,9 +8,9 @@ authors:
     orcid: "https://orcid.org/0009-0009-3267-8565"
 repository-code: "https://github.com/mpartovifar/the-price-of-calm"
 license: MIT
-doi: 10.5281/zenodo.24636457
+doi: 10.5281/zenodo.24642247
 date-released: 2026-11-28
-abstract: "A pre-registered test of whether near-shoring (Inditex) pays off in returns or in calm, against cross-border ultra-fast fashion (Temu's owner). An ongoing project: Inditex is demonstrably calmer, but whether near-shoring makes it calmer remains an open empirical question."
+abstract: "A pre-registered test of whether near-shoring (Inditex) pays off in returns or in calm, against cross-border ultra-fast fashion (Temu's owner). An ongoing project: Inditex has been calmer than Temu's owner in this data, but whether near-shoring makes it calmer remains an open empirical question."
 keywords:
   - pre-registration
   - near-shoring

@@ -13,5 +13,7 @@ cover them**, and each provider's own terms apply. The Yahoo Finance price files
 | Corporate calendars | `src/data/raw/*_corporate_calendar.csv` | Company-published results and dividend dates | Dates only, published in advance by the companies. |
 | Sourcing quotations | `src/data/sourcing/sourcing_evidence.csv` | 2025 annual reports of six companies | Short quotations with their source; the reports remain the companies' property. |
 
+**About `yfinance`.** The library is open source (Apache 2.0) and covers the code only, not the data it fetches. Its own notice says it "uses Yahoo's publicly available APIs, and is intended for research and educational purposes", tells users to read Yahoo's terms "for details on your rights to use the actual data downloaded", and adds that "the Yahoo! finance API is intended for personal use only". That is why `make download` is meant for your own use and the files are not redistributed here.
+
 This notice states what the author knows and is **not legal advice**. When in doubt, read each provider's
 current terms.

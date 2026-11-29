@@ -1,17 +1,38 @@
-## [2.0.0-unreleased](https://github.com/mpartovifar/the-price-of-calm/compare/v0.3.0-preprint...v2.0.0-unreleased) (2026-11-29)
+## [2.0.0-unreleased](https://github.com/mpartovifar/the-price-of-calm/compare/v0.3.1-preprint...v2.0.0-unreleased) (2026-11-29)
+
+### Tests
+
+* pin the revised central conclusion wording ([0473abd](https://github.com/mpartovifar/the-price-of-calm/commit/0473abd0e8ab6ce8733724682b76f26c101fadaa))
 
 ### Documentation
 
-* disclose that the history was rewritten to remove the vendor price files ([77493f7](https://github.com/mpartovifar/the-price-of-calm/commit/77493f7ef57d69cb31d3011810bc70946dd00c3f))
+* describe the sourcing-log check without naming the tool, drop 'reviewer pair' ([e1a06a2](https://github.com/mpartovifar/the-price-of-calm/commit/e1a06a2945777dd5cd1120ec16d109579ee57c62))
+* disclose in one sentence that an AI assistant helped with drafting and reading sources ([b0d1e16](https://github.com/mpartovifar/the-price-of-calm/commit/b0d1e16749343bcea78b5050fe17ff77c961e58b))
+* drop 'demonstrably' from the citation metadata, Zenodo description and dashboard line ([3eb9e7e](https://github.com/mpartovifar/the-price-of-calm/commit/3eb9e7ecbf9496cb154a1ad2294c20133c9995bf))
+* regenerate CHANGELOG.md with the disclosure commit ([58e23c9](https://github.com/mpartovifar/the-price-of-calm/commit/58e23c9f45df389dc46078532b86fb883b2a0953))
+* regenerate CHANGELOG.md with the test commit ([8d39522](https://github.com/mpartovifar/the-price-of-calm/commit/8d3952211b321be57b22ea7ea3f2015dd7e3207d))
+* regenerate CHANGELOG.md with the tone-down commit ([ad39a57](https://github.com/mpartovifar/the-price-of-calm/commit/ad39a57ab8703284230ff5637ae1fb40c4d0fe4b))
+* regenerate CHANGELOG.md with the wording commit ([b967a0a](https://github.com/mpartovifar/the-price-of-calm/commit/b967a0adc2f3ddeb1d82f4c434f7dac270dc1679))
+* replace 'robust', 'demonstrably' and 'strong' with what the evidence supports; state that round one was not pre-registered ([2cf9876](https://github.com/mpartovifar/the-price-of-calm/commit/2cf98764b99f04d0c0442a1f8eb8c80ef9a7504f))
+* tone down novelty and strength claims to what the evidence supports ([bd118f3](https://github.com/mpartovifar/the-price-of-calm/commit/bd118f37e548b7c05e17755e81c2d464d8264998))
+
+## [0.3.1-preprint](https://github.com/mpartovifar/the-price-of-calm/compare/v0.3.0-preprint...v0.3.1-preprint) (2026-11-29)
+
+### Documentation
+
+* point to the new code DOI, add the disclaimer and the yfinance note, trim two notebook outputs ([d74088b](https://github.com/mpartovifar/the-price-of-calm/commit/d74088b90bba42b119f3d10f1083eb22ddd3b7ef))
+* regenerate CHANGELOG.md with the DOI and disclaimer commits ([2a2a266](https://github.com/mpartovifar/the-price-of-calm/commit/2a2a2668708f3dd4caab40d4dacd3c8f95a2c75a))
 
 ## [0.3.0-preprint](https://github.com/mpartovifar/the-price-of-calm/compare/v0.2.0-preprint...v0.3.0-preprint) (2026-11-29)
 
 ### Documentation
 
 * add the Zenodo DOIs to the citation file, the READMEs and the kanban ([71feaa5](https://github.com/mpartovifar/the-price-of-calm/commit/71feaa58adaa24e66411be57632e5f2821c914df))
+* disclose that the history was rewritten to remove the vendor price files ([77493f7](https://github.com/mpartovifar/the-price-of-calm/commit/77493f7ef57d69cb31d3011810bc70946dd00c3f))
 * list in the READMEs what did not hold and label the 48% split as exploratory ([ced4101](https://github.com/mpartovifar/the-price-of-calm/commit/ced4101c856a942bc4c7a9543d01dc282f61ea13))
 * prepare the v0.3.0-preprint release without the Yahoo price files ([0833e5d](https://github.com/mpartovifar/the-price-of-calm/commit/0833e5da5c13bd023b9a54da84277dce66803c56))
 * print the paper's DOI on the first page of the PDF ([92aa611](https://github.com/mpartovifar/the-price-of-calm/commit/92aa611fc9c6a4da1885f2e24313a8612275d227))
+* regenerate CHANGELOG.md after the history rewrite ([e8da25f](https://github.com/mpartovifar/the-price-of-calm/commit/e8da25fabbed59b5fbb158f359a6c46d13450abb))
 * regenerate CHANGELOG.md with the CI and README commits ([e675549](https://github.com/mpartovifar/the-price-of-calm/commit/e67554990314b287309e4793353eb631b9004d36))
 * regenerate CHANGELOG.md with the data removal commits ([ff80bcc](https://github.com/mpartovifar/the-price-of-calm/commit/ff80bcc115e59397104e0befa5508763a630cec1))
 * regenerate CHANGELOG.md with the DOI commits ([5eee20d](https://github.com/mpartovifar/the-price-of-calm/commit/5eee20db289cd4821bbeab691d01b45270bf555a))

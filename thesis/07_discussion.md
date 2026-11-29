@@ -8,7 +8,7 @@
    narrative's seasonal implication is not supported.
 2. **The volume buildup is mostly a corporate-calendar artefact.** The dividend window
    explains most of April's volume, and the same spike occurs in October.
-3. **Calm is the robust finding, and it is Inditex's.** The volatility gap to Temu's
+3. **Calm is the finding that held, and it is Inditex's.** The volatility gap to Temu's
    owner survives every round, and the panel shows Inditex is also calmer than European
    peers. Roughly half the gap is Inditex-specific; a quarter is region or sector; a
    quarter is specific to PDD.

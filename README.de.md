@@ -23,7 +23,7 @@ von The Bridge.
 weniger volatil in 2021-2024, 1,5-mal in ungesehenen Daten 2025-2026) und rund 40% weniger
 idiosynkratisch volatil als vergleichbare europäische Modehändler.** Es gibt keine saisonale
 Renditeprämie (16 Saisons), der April-Volumenanstieg ist vor allem Inditex' Ex-Dividenden-Tag,
-und Inditex ist der einzige große börsennotierte Near-Shoring-Händler. Die Daten **können daher
+und Inditex ist die einzige Firma im Vergleich, die überwiegend als Near-Shoring eingestuft ist. Die Daten **können daher
 nicht sagen, dass Near-Shoring der Grund ist**.
 
 ## Wie die Aussage eingegrenzt wurde

@@ -1,8 +1,11 @@
-## [2.0.0-unreleased](https://github.com/mpartovifar/the-price-of-calm/compare/v0.3.0-preprint...v2.0.0-unreleased) (2026-11-29)
+## [2.0.0-unreleased](https://github.com/mpartovifar/the-price-of-calm/compare/v0.3.1-preprint...v2.0.0-unreleased) (2026-11-29)
+
+## [0.3.1-preprint](https://github.com/mpartovifar/the-price-of-calm/compare/v0.3.0-preprint...v0.3.1-preprint) (2026-11-29)
 
 ### Documentation
 
 * point to the new code DOI, add the disclaimer and the yfinance note, trim two notebook outputs ([d74088b](https://github.com/mpartovifar/the-price-of-calm/commit/d74088b90bba42b119f3d10f1083eb22ddd3b7ef))
+* regenerate CHANGELOG.md with the DOI and disclaimer commits ([2a2a266](https://github.com/mpartovifar/the-price-of-calm/commit/2a2a2668708f3dd4caab40d4dacd3c8f95a2c75a))
 
 ## [0.3.0-preprint](https://github.com/mpartovifar/the-price-of-calm/compare/v0.2.0-preprint...v0.3.0-preprint) (2026-11-29)
 

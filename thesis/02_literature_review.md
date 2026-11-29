@@ -69,13 +69,13 @@ being conducted" (journal guidelines), and Chai, Ali, Brosnan and Hasso (2024) r
 first such study at the *Pacific-Basin Finance Journal*. That is evidence that the format
 exists in finance, not a count of how rare it is.
 
-## 2.3 Where this thesis sits, and its gap to the frontier
+## 2.3 Where this thesis sits, and what it lacks
 
 * It **applies** established tools; it does not develop new econometrics.
-* Its **distinctive element** is procedural: a committed, tagged pre-registration with
+* Its main feature is procedural: a committed, tagged pre-registration with
   code, tests on simulated markets with known effects, frozen and checksummed data,
-  and a full account of results that fail.
-* Its **gap to the frontier** is what a doctoral committee would press on: the
+  and a full account of results that fail. Each of these practices exists elsewhere.
+* What it **lacks** is what a doctoral committee would press on: the
   narrow universe (section 3.4), the absence of a causal design (section 3.3), no
   theoretical model linking proximity to risk, and a literature review that is
   shorter than a thesis would need. Section 7.4 lists how to close each.
@@ -83,8 +83,8 @@ exists in finance, not a count of how rare it is.
 ## 2.4 Closest existing work
 
 Ten recent papers were read in open versions (list and quotations in
-[proposal/LITERATURE_NOTES.md](proposal/LITERATURE_NOTES.md)). None studies the question of
-this thesis: supplier proximity and equity risk in listed fashion retail. Three come closest.
+[proposal/LITERATURE_NOTES.md](proposal/LITERATURE_NOTES.md)). None of the ten studies exactly this question (supplier proximity and equity risk in listed
+fashion retail), but several are close, and the search was limited (see the end of this section). Three come closest.
 
 * **Jain and Wu (2023)** build sourcing measures from import records, including lead time,
   for US-listed firms and find that they predict returns. This is the nearest design to a
@@ -115,7 +115,7 @@ concentration and idiosyncratic volatility; supplier-customer proximity and risk
 so they may bear on the question. Whoever reads them should check this section against them.
 
 **What can and cannot be said.** Within these ten papers, the combination of fashion retail,
-supplier proximity and equity risk is not studied. The search behind this is described in
+supplier proximity and equity risk was not found. The search behind this is described in
 [proposal/NOVELTY_CHECK.md](proposal/NOVELTY_CHECK.md); it was shallow and US-only, so the
 statement is limited to what was read. The contribution claimed in chapter 1 is correspondingly
 narrow, and it is mainly procedural (section 2.3).

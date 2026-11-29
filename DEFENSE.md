@@ -38,7 +38,7 @@ it is also calmer than comparable European fashion retailers across 2014–2026.
 moves Inditex's share price or volume; that Q2 volume is wedding-driven.
 
 **What it cannot test:** that near-shoring *causes* the lower volatility. Inditex is
-the only large near-shored listed retailer (see Q9 and Q9b).
+the only firm in the peer set classified as mainly near-shored (see Q9 and Q9b).
 
 ## 2. The hard questions
 

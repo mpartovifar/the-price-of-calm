@@ -21,8 +21,8 @@ thesis draft. Exploratory Data Analysis project, Data Science Bootcamp, The Brid
 **One claim survives every round: Inditex is far calmer than Temu's owner (3.0x less volatile
 in 2021-2024, 1.5x on unseen 2025-2026 data) and about 40% less idiosyncratically volatile
 than comparable European fashion retailers.** There is no seasonal return premium (16 seasons),
-the April volume spike is mostly Inditex's ex-dividend date, and Inditex is the only large
-near-shored listed retailer, so the data **cannot say that near-shoring is the reason**.
+the April volume spike is mostly Inditex's ex-dividend date, and Inditex is the only firm in the peer
+set classified as mainly near-shored, so the data **cannot say that near-shoring is the reason**.
 
 ## How the claim was narrowed
 
@@ -114,7 +114,7 @@ that need them are skipped.
 
 This study finds that Inditex exhibits substantially lower stock-return volatility than PDD Holdings, the owner of Temu. The difference is approximately threefold during 2021–2024 and remains significant at around 1.5 times in the unseen 2025–2026 data. Inditex also displays approximately 40% lower idiosyncratic volatility than comparable European fashion retailers. The persistence of these results across four rounds of increasingly stringent testing provides evidence that Inditex's lower volatility is a robust descriptive finding rather than an artefact of a single specification.
 
-However, the findings do not establish that near-shoring causes this greater stability. In an exploratory split made after seeing the data (not one of the registered tests), only approximately 48% of the volatility difference between Inditex and PDD appears specific to Inditex, suggesting that differences between the two types of businesses account for a substantial part of the observed gap. Furthermore, Inditex is the only large listed retailer in the comparison with a clearly identified near-shoring model, preventing the independent effect of sourcing geography from being isolated.
+However, the findings do not establish that near-shoring causes this greater stability. In an exploratory split made after seeing the data (not one of the registered tests), only approximately 48% of the volatility difference between Inditex and PDD appears specific to Inditex, suggesting that differences between the two types of businesses account for a substantial part of the observed gap. Furthermore, Inditex is the only firm in the comparison classified as mainly near-shored, preventing the independent effect of sourcing geography from being isolated.
 
 The study also finds no evidence of a seasonal stock-return premium associated with the Spanish wedding season across the 16 seasons examined. The observed April trading-volume increase is largely explained by Inditex's ex-dividend date rather than a seasonal business effect. Nevertheless, the statistical power of the seasonal tests is limited, meaning that the absence of a detected premium should not be interpreted as definitive evidence that no such effect exists.
 

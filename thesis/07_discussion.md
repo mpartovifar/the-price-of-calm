@@ -34,7 +34,7 @@ The supply-chain exposure result points in the direction of the operations liter
 | **Idiosyncratic volatility from a four-factor model** | Mis-specification of factors for ADRs (North American factors for Chinese firms) |
 | **Bootstrap ignores factor-loading error** | Intervals for C1 and C2 are slightly too narrow |
 | **GSCPI revisions** | The frozen vintage is the one used; later revisions could differ |
-| **Data from Yahoo Finance** | Checked against published factors and event dates, but a vendor series |
+| **Data from Yahoo Finance** | Checked against published factors and event dates, but a vendor series. The files are not redistributed, so reproducing the numbers needs a fresh download, which may differ slightly because Yahoo revises history |
 | **Researcher degrees of freedom** | Universe and sourcing classification are the author's judgement; exploratory work is labelled |
 | **Git shows order, not time** | The pre-registration proves sequence, not the gap between commits |
 | **Literature read in part** | Ten papers were read through abstracts, introductions, measures and main results, not line by line; five more were never obtained (paywalled). Their findings are as stated there |

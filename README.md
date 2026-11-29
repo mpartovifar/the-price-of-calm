@@ -61,8 +61,8 @@ Every file and folder is reachable from here (data, reports and thesis chapters 
 | [`src/app.py`](src/app.py) | Streamlit dashboard for business teams (English, Spanish, German, Dutch): the answer, calm, seasonality, evidence, limits |
 | [`src/memoria.ipynb`](src/memoria.ipynb) | Executed report notebook (Spanish) |
 | [`src/notebooks/01_sandbox.ipynb`](src/notebooks/01_sandbox.ipynb) | Sandbox notebook |
-| [`src/data/`](src/data/) | Frozen, checksummed CSVs: raw, holdout, panel, processed, sourcing |
-| [`tests/`](tests/) | Test suite, no network needed |
+| [`src/data/`](src/data/) | CSVs with SHA-256 sums: factors, supply-chain index, INE, calendars, sourcing. The Yahoo Finance price files are **not** included; `make download` fetches them |
+| [`tests/`](tests/) | Test suite; tests that need the Yahoo price files are skipped without them |
 | [`reports/`](reports/) | Generated tables and figures |
 | [`thesis/`](thesis/) | Manuscript chapters, proposal folder, references, PDF builder |
 | [`thesis/tools/check_references.py`](thesis/tools/check_references.py) | Checks the references against Crossref |
@@ -84,7 +84,8 @@ Every file and folder is reachable from here (data, reports and thesis chapters 
 python -m venv .venv
 source .venv/bin/activate            # Windows Git Bash: source .venv/Scripts/activate
 python -m pip install -r requirements.txt     # exact versions: requirements-lock.txt
-python src/main.py --offline         # full pipeline from the frozen data (no network)
+python src/main.py                   # downloads the Yahoo prices once (not in the repo), then runs
+python src/main.py --offline         # later runs from the downloaded files (no network)
 python -m pytest tests/ -q           # the test suite, about one minute
 streamlit run src/app.py             # dashboard
 python presentation/build.py         # decks and infographics in en, es, de
@@ -92,8 +93,10 @@ python thesis/build_pdf.py           # the thesis manuscript as one PDF (needs L
 ```
 
 `make help` lists the shortcuts (`make analysis`, `make panel`, `make holdout`, `make test`,
-`make lint`, `make deck`, `make verify-data`). A test fails if any frozen CSV changes, because
-Yahoo Finance revises history; the numbers above trace to the exact bytes in the repository.
+`make lint`, `make deck`, `make verify-data`). The Yahoo Finance price files are not redistributed
+(see [`DATA_NOTICE.md`](DATA_NOTICE.md)): `make download` fetches them, and `make verify-data` compares the files you have with the
+recorded sums. Yahoo revises history, so a fresh download may differ slightly from the numbers above. Without the files, the tests
+that need them are skipped.
 
 ## Status and limits
 

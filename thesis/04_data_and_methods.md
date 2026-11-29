@@ -12,8 +12,11 @@
 | Spanish marriages by month; clothing retail turnover index | INE (Spain), public API | `src/data/raw/` |
 | Inditex results and ex-dividend dates | Yahoo Finance | `src/data/raw/` |
 
-All inputs are frozen as CSV with SHA-256 checksums, and a test fails if any of them
-changes. Adjusted close is used, because Inditex's ex-dividend dates would otherwise
+The Yahoo Finance price files (the first three rows) are not redistributed with the repository,
+because Yahoo's terms restrict it; `make download` recreates them, and the SHA-256 sums of the
+versions used here are recorded so that a download can be compared. Yahoo revises history, so a
+fresh download may differ slightly. The other inputs are included as CSV with SHA-256 checksums,
+and a test fails if any of them changes. Adjusted close is used, because Inditex's ex-dividend dates would otherwise
 appear as spurious falls in price.
 
 ## 4.2 Returns and calendars

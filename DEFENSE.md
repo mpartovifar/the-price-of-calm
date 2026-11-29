@@ -165,8 +165,8 @@ weaken H1's power. An IBEX-ex-Inditex series is not available on Yahoo.
 
 **Q11. Can the numbers be reproduced?**
 
-* Every raw input is frozen in `src/data/raw/` and `src/data/holdout/`, with
-  SHA-256 checksums enforced by a test.
+* The non-Yahoo inputs are in `src/data/` with SHA-256 checksums enforced by a test. The Yahoo price files
+  are not redistributed (`DATA_NOTICE.md`): `make download` fetches them, and their recorded sums let you compare.
 * `requirements-lock.txt` pins the verified environment.
 * `make analysis` and `make holdout` rebuild every table offline.
 * CI runs the 257 tests on every push.
@@ -199,4 +199,4 @@ weaken H1's power. An IBEX-ex-Inditex series is not available on Yahoo.
 | Regime (post-COVID, 2022 inflation, tariffs) | External | Per-season tables; holdout; a 2010-2026 panel split into two eras | The supply-chain index barely moved before 2020, so Era 1 has little power for B1 |
 | Only one near-shored retailer | Identification | Tests framed as exposure and region-vs-business-model; stated in advance | Near-shoring cannot be separated from other Inditex traits (Q9b) |
 | Researcher degrees of freedom in the panel | Statistical | Tests, universe and decision rules pre-registered before the data; exploratory additions labelled | The universe and the sourcing classification are the author's judgement |
-| Data revisions by Yahoo | Reproducibility | Frozen snapshots, checksums, cross-checks | A fresh download may differ; by design it fails the checksum test |
+| Data revisions by Yahoo | Reproducibility | Recorded checksums, cross-checks; the files are not redistributed | A fresh download may differ and then fails the checksum comparison; the tables in `reports/` hold the published results |

@@ -63,8 +63,8 @@ Cada archivo y carpeta es accesible desde aquí (datos, informes y capítulos de
 | [`src/app.py`](src/app.py) | Panel de Streamlit para equipos de negocio (inglés, español, alemán, neerlandés): respuesta, calma, estacionalidad, evidencia, límites |
 | [`src/memoria.ipynb`](src/memoria.ipynb) | Cuaderno de la memoria, ya ejecutado |
 | [`src/notebooks/01_sandbox.ipynb`](src/notebooks/01_sandbox.ipynb) | Cuaderno sandbox |
-| [`src/data/`](src/data/) | CSV congelados con sumas de control: raw, holdout, panel, processed, sourcing |
-| [`tests/`](tests/) | Batería de pruebas, sin red |
+| [`src/data/`](src/data/) | CSV con sumas SHA-256: factores, índice de cadena de suministro, INE, calendarios, sourcing. Los precios de Yahoo Finance **no** se incluyen; `make download` los descarga |
+| [`tests/`](tests/) | Batería de pruebas; las que necesitan los precios de Yahoo se omiten sin ellos |
 | [`reports/`](reports/) | Tablas y figuras generadas |
 | [`thesis/`](thesis/) | Capítulos del manuscrito, carpeta de propuesta, referencias, generador del PDF |
 | [`thesis/tools/check_references.py`](thesis/tools/check_references.py) | Comprueba las referencias con Crossref |
@@ -86,7 +86,8 @@ Cada archivo y carpeta es accesible desde aquí (datos, informes y capítulos de
 python -m venv .venv
 source .venv/bin/activate            # Windows Git Bash: source .venv/Scripts/activate
 python -m pip install -r requirements.txt     # versiones exactas: requirements-lock.txt
-python src/main.py --offline         # pipeline completo con los datos congelados (sin red)
+python src/main.py                   # descarga los precios de Yahoo una vez (no están en el repo) y ejecuta
+python src/main.py --offline         # ejecuciones posteriores desde los ficheros descargados (sin red)
 python -m pytest tests/ -q           # la batería de pruebas, alrededor de un minuto
 streamlit run src/app.py             # panel interactivo
 python presentation/build.py         # presentaciones e infografías en en, es, de
@@ -94,9 +95,10 @@ python thesis/build_pdf.py           # el manuscrito de la tesis en un PDF (requ
 ```
 
 `make help` lista los atajos (`make analysis`, `make panel`, `make holdout`, `make test`,
-`make lint`, `make deck`, `make verify-data`). Una prueba falla si cambia algún CSV congelado,
-porque Yahoo Finance revisa su historial; las cifras anteriores se rastrean hasta los bytes
-exactos del repositorio.
+`make lint`, `make deck`, `make verify-data`). Los precios de Yahoo Finance no se redistribuyen
+(véase [`DATA_NOTICE.md`](DATA_NOTICE.md)): `make download` los descarga y `make verify-data` compara los ficheros que tenga con las sumas
+registradas. Yahoo revisa su historial, así que una descarga nueva puede diferir algo de las cifras anteriores. Sin los ficheros, las
+pruebas que los necesitan se omiten.
 
 ## Estado y límites
 

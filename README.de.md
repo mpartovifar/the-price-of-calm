@@ -63,8 +63,8 @@ Jede Datei und jeder Ordner ist von hier erreichbar (Daten, Berichte und Thesis-
 | [`src/app.py`](src/app.py) | Streamlit-Dashboard für Fachbereiche (Englisch, Spanisch, Deutsch, Niederländisch): Antwort, Ruhe, Saisonalität, Belege, Grenzen |
 | [`src/memoria.ipynb`](src/memoria.ipynb) | Ausgeführtes Berichts-Notebook (Spanisch) |
 | [`src/notebooks/01_sandbox.ipynb`](src/notebooks/01_sandbox.ipynb) | Sandbox-Notebook |
-| [`src/data/`](src/data/) | Eingefrorene CSV mit Prüfsummen: raw, holdout, panel, processed, sourcing |
-| [`tests/`](tests/) | Testsuite, ohne Netzwerk |
+| [`src/data/`](src/data/) | CSV mit SHA-256-Summen: Faktoren, Lieferketten-Index, INE, Kalender, Sourcing. Die Yahoo-Finance-Kurse sind **nicht** enthalten; `make download` lädt sie |
+| [`tests/`](tests/) | Testsuite; Tests, die die Yahoo-Kurse brauchen, werden ohne sie übersprungen |
 | [`reports/`](reports/) | Erzeugte Tabellen und Abbildungen |
 | [`thesis/`](thesis/) | Manuskript-Kapitel, Vorschlagsordner, Literatur, PDF-Generator |
 | [`thesis/tools/check_references.py`](thesis/tools/check_references.py) | Prüft die Literatur gegen Crossref |
@@ -86,7 +86,8 @@ Jede Datei und jeder Ordner ist von hier erreichbar (Daten, Berichte und Thesis-
 python -m venv .venv
 source .venv/bin/activate            # Windows Git Bash: source .venv/Scripts/activate
 python -m pip install -r requirements.txt     # exakte Versionen: requirements-lock.txt
-python src/main.py --offline         # komplette Pipeline aus den eingefrorenen Daten (ohne Netz)
+python src/main.py                   # lädt die Yahoo-Kurse einmal (nicht im Repo) und läuft dann
+python src/main.py --offline         # spätere Läufe aus den geladenen Dateien (ohne Netz)
 python -m pytest tests/ -q           # die Testsuite, etwa eine Minute
 streamlit run src/app.py             # Dashboard
 python presentation/build.py         # Präsentationen und Infografiken in en, es, de
@@ -94,9 +95,10 @@ python thesis/build_pdf.py           # das Thesis-Manuskript als eine PDF (benö
 ```
 
 `make help` listet die Kurzbefehle (`make analysis`, `make panel`, `make holdout`, `make test`,
-`make lint`, `make deck`, `make verify-data`). Ein Test schlägt fehl, wenn sich eine eingefrorene
-CSV ändert, weil Yahoo Finance seine Historie überarbeitet; die obigen Zahlen lassen sich bis auf
-die exakten Bytes im Repository zurückverfolgen.
+`make lint`, `make deck`, `make verify-data`). Die Yahoo-Finance-Kurse werden nicht weiterverbreitet
+(siehe [`DATA_NOTICE.md`](DATA_NOTICE.md)): `make download` lädt sie, und `make verify-data` vergleicht die vorhandenen Dateien mit den
+registrierten Summen. Yahoo überarbeitet seine Historie, daher kann ein neuer Download leicht von den obigen Zahlen abweichen. Ohne die
+Dateien werden die Tests, die sie brauchen, übersprungen.
 
 ## Stand und Grenzen
 

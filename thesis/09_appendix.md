@@ -4,11 +4,12 @@
 
 ```bash
 make install-locked   # exact pinned versions
-make analysis         # case study v1 and v2, from frozen data, no network
+make download         # fetches the Yahoo price files (not in the repository)
+make analysis         # case study v1 and v2, from the downloaded files, no network
 make holdout          # the pre-registered out-of-sample test
 make panel            # the pre-registered panel study
 make test             # 257 tests, including simulated-market checks
-make verify-data      # SHA-256 sums of every frozen input
+make verify-data      # compares the files you have with the recorded SHA-256 sums
 ```
 
 ## B. Audit the order of events

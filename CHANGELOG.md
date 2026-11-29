@@ -2,6 +2,7 @@
 
 ### Documentation
 
+* regenerate CHANGELOG.md with the tone-down commit ([ad39a57](https://github.com/mpartovifar/the-price-of-calm/commit/ad39a57ab8703284230ff5637ae1fb40c4d0fe4b))
 * tone down novelty and strength claims to what the evidence supports ([bd118f3](https://github.com/mpartovifar/the-price-of-calm/commit/bd118f37e548b7c05e17755e81c2d464d8264998))
 
 ## [0.3.1-preprint](https://github.com/mpartovifar/the-price-of-calm/compare/v0.3.0-preprint...v0.3.1-preprint) (2026-11-29)

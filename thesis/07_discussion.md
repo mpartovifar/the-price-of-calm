@@ -40,7 +40,7 @@ The supply-chain exposure result points in the direction of the operations liter
 | **Literature read in part** | Ten papers were read through abstracts, introductions, measures and main results, not line by line; five more were never obtained (paywalled). Their findings are as stated there |
 | **Shallow novelty search** | A US-only web search, not Google Scholar, SSRN or EconLit; absence of a paper is not evidence it does not exist, so no novelty claim is made beyond the draft in the proposal |
 | **No outside reader** | Nobody outside this project has read the question, the design or the claims; the author's decisions were adopted after the sources had been read (see `thesis/proposal/DECISIONS.md`) |
-| **Sourcing log: one reviewer pair, no outside check** | The classification of each firm's sourcing rests on qualitative statements in 2025 annual reports; none gives a regional percentage. Ten of twelve log rows carry a quote that Claude read in its page context and that the author then reported checking; the author's check is their statement, not independently verified, and nobody outside the project has reviewed it. ASOS is disputed, and the Primark and Zalando proximity rows are still open |
+| **Sourcing log: no outside check** | The classification of each firm's sourcing rests on qualitative statements in 2025 annual reports; none gives a regional percentage. Ten of twelve log rows carry a quote taken from the page text, which the author then reported checking; the author's check is their statement, not independently verified, and nobody outside the project has reviewed it. ASOS is disputed, and the Primark and Zalando proximity rows are still open |
 
 ## 7.4 What it would take to reach doctoral level
 

@@ -1,0 +1,16 @@
+# Static check of the workflow files themselves (template injection, excessive permissions, credential persistence).
+# Reads files only. Same check locally:  pipx run zizmor==1.33.1 .github/workflows
+name: workflow-security
+on:
+  pull_request:
+    paths: [".github/workflows/**", ".github/dependabot.yml"]
+permissions:
+  contents: read
+jobs:
+  zizmor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: pipx run "zizmor==1.33.1" --format=github .github/workflows

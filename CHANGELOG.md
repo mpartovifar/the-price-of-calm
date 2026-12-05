@@ -1,4 +1,4 @@
-## [2.0.0-unreleased](https://github.com/mpartovifar/the-price-of-calm/compare/v0.3.1-preprint...v2.0.0-unreleased) (2026-11-29)
+## [2.0.0-unreleased](https://github.com/mpartovifar/the-price-of-calm/compare/v0.3.1-preprint...v2.0.0-unreleased) (2026-12-05)
 
 ### Features
 
@@ -10,11 +10,14 @@
 
 ### Documentation
 
+* add architecture and workflow docs and credit clause ([c3e250c](https://github.com/mpartovifar/the-price-of-calm/commit/c3e250c2ebf79521cf9166dccd0bf39f55e28622))
 * describe the sourcing-log check without naming the tool, drop 'reviewer pair' ([e1a06a2](https://github.com/mpartovifar/the-price-of-calm/commit/e1a06a2945777dd5cd1120ec16d109579ee57c62))
 * disclose in one sentence that an AI assistant helped with drafting and reading sources ([b0d1e16](https://github.com/mpartovifar/the-price-of-calm/commit/b0d1e16749343bcea78b5050fe17ff77c961e58b))
 * drop 'demonstrably' from the citation metadata, Zenodo description and dashboard line ([3eb9e7e](https://github.com/mpartovifar/the-price-of-calm/commit/3eb9e7ecbf9496cb154a1ad2294c20133c9995bf))
+* link the architecture and workflow docs from the Spanish and German READMEs ([5bdc872](https://github.com/mpartovifar/the-price-of-calm/commit/5bdc872633163786c467ac083e998d3c9e107ac5))
 * point to the new code DOI, add the disclaimer and the yfinance note, trim two notebook outputs ([d74088b](https://github.com/mpartovifar/the-price-of-calm/commit/d74088b90bba42b119f3d10f1083eb22ddd3b7ef))
 * rebuild the thesis PDF with the corrected wording ([924ca38](https://github.com/mpartovifar/the-price-of-calm/commit/924ca381f6fb9f49fe600eaf62839bc61791068c))
+* regenerate CHANGELOG.md with the dashboard button commit ([1c7be98](https://github.com/mpartovifar/the-price-of-calm/commit/1c7be9826aa9ac77cc97e75d30c98c9984efe88e))
 * regenerate CHANGELOG.md with the disclosure commit ([58e23c9](https://github.com/mpartovifar/the-price-of-calm/commit/58e23c9f45df389dc46078532b86fb883b2a0953))
 * regenerate CHANGELOG.md with the DOI and disclaimer commits ([2a2a266](https://github.com/mpartovifar/the-price-of-calm/commit/2a2a2668708f3dd4caab40d4dacd3c8f95a2c75a))
 * regenerate CHANGELOG.md with the metadata commit ([57e1171](https://github.com/mpartovifar/the-price-of-calm/commit/57e117139984d103f2910f7da652e585404e1f34))

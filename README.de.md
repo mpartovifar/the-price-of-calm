@@ -46,6 +46,7 @@ vorgeschlagene 15%-Äquivalenzgrenze bei dieser Größe nicht testbar ist.
 | Datei | Inhalt |
 |---|---|
 | [`KANBAN.md`](KANBAN.md) | Was erledigt ist und was als Nächstes kommt (englisch) |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md), [`WORKFLOW.md`](WORKFLOW.md) | Wie das Repository aufgebaut ist und wie eine Forschungsrunde abläuft (englisch; CC BY 4.0, bei Wiederverwendung ist die Urheberschaft zu nennen) |
 | [`DEFENSE.md`](DEFENSE.md) | Bilanz, Gefahren für die Validität, schwierige Fragen (englisch) |
 | [`thesis/The_Price_of_Calm_thesis.pdf`](thesis/The_Price_of_Calm_thesis.pdf) | Das Manuskript bisher, als eine PDF (englisch) |
 | [`thesis/`](thesis/README.de.md) | Thesis-Entwurf, Literaturnotizen, Neuheitsprüfung, angenommene Entscheidungen |

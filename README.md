@@ -44,6 +44,7 @@ cannot be tested at that size.
 | File | Content |
 |---|---|
 | [`KANBAN.md`](KANBAN.md) | What is done and what is next |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md), [`WORKFLOW.md`](WORKFLOW.md) | How the repository is built and how a research round runs (CC BY 4.0, credit required for reuse) |
 | [`DEFENSE.md`](DEFENSE.md) | Scorecard, threats to validity, hard questions |
 | [`thesis/The_Price_of_Calm_thesis.pdf`](thesis/The_Price_of_Calm_thesis.pdf) | The manuscript so far, as one PDF |
 | [`thesis/`](thesis/README.md) | Manuscript chapters, literature notes, novelty check, adopted decisions, [draft sample list](thesis/proposal/SAMPLE_LIST_DRAFT.md) |

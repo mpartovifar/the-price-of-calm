@@ -46,6 +46,7 @@ del 15% propuesto al principio no se puede contrastar con ese tamaño.
 | Archivo | Contenido |
 |---|---|
 | [`KANBAN.md`](KANBAN.md) | Qué está hecho y qué sigue (en inglés) |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md), [`WORKFLOW.md`](WORKFLOW.md) | Cómo está construido el repositorio y cómo se desarrolla una ronda de investigación (en inglés; CC BY 4.0, con mención de la autoría al reutilizarlo) |
 | [`DEFENSE.md`](DEFENSE.md) | Marcador, amenazas a la validez, preguntas difíciles (en inglés) |
 | [`thesis/The_Price_of_Calm_thesis.pdf`](thesis/The_Price_of_Calm_thesis.pdf) | El manuscrito hasta ahora, en un solo PDF (en inglés) |
 | [`thesis/`](thesis/README.es.md) | Borrador de tesis, notas de literatura, revisión de novedad, decisiones adoptadas |

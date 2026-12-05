@@ -11,8 +11,20 @@ Full legal text: <https://creativecommons.org/licenses/by/4.0/legalcode>
 `reports/figures/`, `reports/tables/`, the READMEs, `DEFENSE.md`, the pre-registrations, `KANBAN.md`
 and `CHANGELOG.md`.
 
+**Repository architecture, workflow and configuration.** The design of this repository is also
+CC BY 4.0: the written description of its architecture (how `src/`, `tests/`, `thesis/`,
+`presentation/`, `reports/` and `refrences/` fit together), the research workflow (pre-registrations,
+`KANBAN.md`, `DEFENSE.md`, the `Makefile` targets, CI in `.github/workflows/`, changelog and Zenodo
+setup) and the configuration conventions that shape structure and code (`ruff.toml`, requirements
+files, `.zenodo.json`, `CITATION.cff`). If you build your own project on this architecture, workflow
+or configuration, or adapt it as a template, you must credit Michael Arman Partovifar, link to
+<https://github.com/mpartovifar/the-price-of-calm>, link to the CC BY 4.0 licence and say what you
+changed. For the `Makefile`, `ruff.toml` and workflow files, which are also code, the MIT notice in
+[`LICENSE`](LICENSE) must be kept as well.
+
 **What it does not cover:**
 * The **source code** (`src/`, `tests/`, `Makefile`, build scripts): MIT, see [`LICENSE`](LICENSE).
+  Where a file is both code and part of the architecture, workflow or configuration above, both apply.
 * The **data** in `src/data/`: it belongs to its providers, see [`DATA_NOTICE.md`](DATA_NOTICE.md).
 * **Quotations** from companies' annual reports, which stay the property of those companies and are
   reproduced briefly with their source in the sourcing log.

@@ -9,6 +9,7 @@
 >
 > **Cite.** Paper (preprint, not peer reviewed): <https://doi.org/10.5281/zenodo.24635861>. Code and data archive: <https://doi.org/10.5281/zenodo.24642247>. See [`CITATION.cff`](CITATION.cff).
 >
+> **External write-up.** [AI Quant Forge](https://aiquantforge.com/articles/the-price-of-calm-supply-chain-proximity-seasonality-and-risk-in-listed-fashion): automated summary with reviewer notes, not peer review.
 > This is research, not investment advice. Nothing here is a recommendation to buy or sell any security.
 
 A pre-registered test of a business story: *does near-shoring (Inditex/Zara) pay off in

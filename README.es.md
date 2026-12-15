@@ -9,6 +9,8 @@
 >
 > **Citar.** Artículo (preprint, sin revisión por pares): <https://doi.org/10.5281/zenodo.24635861>. Archivo del código y los datos: <https://doi.org/10.5281/zenodo.24642247>. Véase [`CITATION.cff`](CITATION.cff).
 >
+> **Reseña externa.** [AI Quant Forge](https://aiquantforge.com/articles/the-price-of-calm-supply-chain-proximity-seasonality-and-risk-in-listed-fashion): resumen automático con notas del revisor, no es revisión por pares.
+> 
 > Esto es investigación, no asesoramiento de inversión. Nada aquí es una recomendación de comprar o vender ningún valor.
 
 Contraste preregistrado de una historia de negocio: *¿el near-shoring (Inditex/Zara) se paga en

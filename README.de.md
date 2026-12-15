@@ -9,6 +9,8 @@
 >
 > **Zitieren.** Aufsatz (Preprint, nicht begutachtet): <https://doi.org/10.5281/zenodo.24635861>. Archiv von Code und Daten: <https://doi.org/10.5281/zenodo.24642247>. Siehe [`CITATION.cff`](CITATION.cff).
 >
+>  **Externe Besprechung.** [AI Quant Forge](https://aiquantforge.com/articles/the-price-of-calm-supply-chain-proximity-seasonality-and-risk-in-listed-fashion): automatische Zusammenfassung mit Anmerkungen des Gutachters, kein Peer-Review.
+> 
 > Dies ist Forschung, keine Anlageberatung. Nichts hier ist eine Empfehlung, ein Wertpapier zu kaufen oder zu verkaufen.
 
 Ein vorregistrierter Test einer Geschäftsgeschichte: *Zahlt sich Near-Shoring (Inditex/Zara) in
